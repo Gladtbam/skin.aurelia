@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add source: 10 paths, 11 browse, 12 name, 13 add path, 14 remove, 18 OK, 19 cancel, 20 content. -->
+<window>
+	<defaultcontrol always="true">10</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1300</width><height>760</height>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="id" value="2"/><param name="width" value="1204"/></include>
+			<include content="DialogList">
+				<param name="id" value="10"/><param name="down" value="12"/><param name="left" value="36"/><param name="top" value="110"/>
+				<param name="width" value="820"/><param name="height" value="380"/>
+				<param name="icon" value="false"/>
+			</include>
+			<control type="group">
+				<left>866</left><top>114</top><height>372</height>
+				<include>Scrollbar</include>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>904</left><top>110</top><width>348</width><height>380</height>
+				<itemgap>12</itemgap>
+				<onleft>10</onleft><ondown>12</ondown>
+				<include content="DialogButton"><param name="id" value="11"/><param name="width" value="348"/><param name="label" value="$LOCALIZE[1024]"/></include>
+				<include content="DialogButton"><param name="id" value="13"/><param name="width" value="348"/><param name="label" value="$LOCALIZE[15019]"/></include>
+				<include content="DialogButton"><param name="id" value="14"/><param name="width" value="348"/><param name="label" value="$LOCALIZE[1210]"/></include>
+			</control>
+			<control type="label">
+				<left>48</left><top>506</top><width>1204</width><height>44</height>
+				<font>f_small_m</font><textcolor>text_dim</textcolor>
+				<label>$LOCALIZE[1022]</label>
+			</control>
+			<control type="edit" id="12">
+				<left>36</left><top>552</top><width>1216</width><height>72</height>
+				<onup>9000</onup><ondown>9001</ondown>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>48</left><top>652</top><width>1204</width>
+				<include>DialogButtonRow</include>
+				<onup>12</onup>
+				<include content="DialogButton"><param name="id" value="20"/><param name="label" value="$LOCALIZE[20333]"/></include>
+				<include content="DialogButton"><param name="id" value="19"/><param name="label" value="$LOCALIZE[222]"/></include>
+				<include content="DialogButton"><param name="id" value="18"/><param name="label" value="$LOCALIZE[186]"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">602</defaultcontrol>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<control type="button">
+			<width>1920</width><height>1080</height>
+			<texturefocus/><texturenofocus/>
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<left>80</left><right>80</right><bottom>34</bottom><height>96</height>
+			<control type="grouplist" id="200">
+				<left>-8</left><width>900</width><height>96</height>
+				<orientation>horizontal</orientation>
+				<usecontrolcoords>true</usecontrolcoords>
+				<itemgap>8</itemgap>
+				<onright>202</onright>
+				<include content="OSDButton"><param name="id" value="600"/><param name="icon" value="$VAR[ic_skip_previous]"/><param name="onclick" value="PlayerControl(Previous)"/></include>
+				<include content="OSDButton"><param name="id" value="602"/><param name="icon" value="$VAR[osd_playpause]"/><param name="size" value="96"/><param name="top" value="0"/><param name="font" value="ic48"/><param name="onclick" value="PlayerControl(Play)"/></include>
+				<include content="OSDButton"><param name="id" value="607"/><param name="icon" value="$VAR[ic_skip_next]"/><param name="onclick" value="PlayerControl(Next)"/></include>
+				<include content="OSDButton"><param name="id" value="603"/><param name="icon" value="$VAR[ic_stop]"/><param name="onclick" value="PlayerControl(Stop)"/></include>
+			</control>
+			<control type="grouplist" id="202">
+				<right>-8</right><top>0</top><width>900</width><height>96</height>
+				<orientation>horizontal</orientation>
+				<usecontrolcoords>true</usecontrolcoords>
+				<align>right</align>
+				<itemgap>8</itemgap>
+				<onleft>200</onleft>
+				<include content="OSDButton"><param name="id" value="710"/><param name="icon" value="$VAR[ic_shuffle]"/><param name="onclick" value="PlayerControl(Random)"/></include>
+				<include content="OSDButton"><param name="id" value="711"/><param name="icon" value="$VAR[osd_repeat]"/><param name="onclick" value="PlayerControl(Repeat)"/></include>
+				<include content="OSDButton"><param name="id" value="712"/><param name="icon" value="$VAR[ic_queue_music]"/><param name="onclick" value="ActivateWindow(musicplaylist)"/></include>
+				<include content="OSDButton"><param name="id" value="713"/><param name="icon" value="$VAR[ic_tune]"/><param name="onclick" value="ActivateWindow(osdaudiosettings)"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

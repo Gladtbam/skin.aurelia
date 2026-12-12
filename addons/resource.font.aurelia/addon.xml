@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="resource.font.aurelia" name="Aurelia Fonts (Noto Sans CJK)" version="2.4.0" provider-name="Gladtbam">
+	<!-- version 2.4.x = Noto Sans CJK 2.004; bump the last digit for packaging-only changes. -->
+	<requires>
+		<import addon="kodi.resource" version="1.0.0"/>
+	</requires>
+	<extension point="kodi.resource.font"/>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Noto Sans CJK in Regular, Medium and Bold for the Aurelia skin</summary>
+		<summary lang="zh_CN">Aurelia 皮肤使用的 Noto Sans CJK 字体（常规、中等、粗体）</summary>
+		<description lang="en_GB">Noto Sans CJK SC 2.004 covering Chinese, Japanese and Korean, as three static TrueType fonts pinned from the official variable font: NotoSansCJKsc-Regular.ttf, NotoSansCJKsc-Medium.ttf and NotoSansCJKsc-Bold.ttf. Kodi draws nothing with the CFF-based .otf releases and always uses the default (Thin) weight of a variable font, so the weights are separate files. Any skin can use them by file name in its Font.xml.</description>
+		<description lang="zh_CN">Noto Sans CJK SC 2.004，完整覆盖中日韩文字。由官方可变字体固化为三个静态 TrueType 字体：NotoSansCJKsc-Regular.ttf、NotoSansCJKsc-Medium.ttf、NotoSansCJKsc-Bold.ttf。Kodi 无法显示 CFF 轮廓的 .otf 版本，使用可变字体时又只能显示默认的最细字重，所以三个字重分成独立文件。任何皮肤都可以在 Font.xml 中按文件名使用。</description>
+		<platform>all</platform>
+		<license>OFL-1.1</license>
+		<source>https://github.com/Gladtbam/skin.aurelia</source>
+		<website>https://github.com/notofonts/noto-cjk</website>
+		<assets>
+			<icon>resources/icon.png</icon>
+		</assets>
+	</extension>
+</addon>

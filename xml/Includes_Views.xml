@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Library views. Kodi's library default view type is "list", so the views that
+	should open by default for a content type are typed "list" and shown only for
+	that content; window <views> order decides which "list" wins:
+	  51 posters  (movies, tv shows, seasons, sets)    default there
+	  53 details  (episodes, music videos)             default there
+	  54 square   (albums, artists)                    default there
+	  50 list     (everything)                         default elsewhere
+	  52 thumbs   (everything, 16:9 cards)
+	Ids are stable: JellyCon stores the chosen view id per content type.
+-->
+<includes>
+	<expression name="content_posters">Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)</expression>
+	<expression name="content_details">Container.Content(episodes) | Container.Content(musicvideos) | Container.Content(movies) | Container.Content(tvshows)</expression>
+	<expression name="content_square">Container.Content(albums) | Container.Content(artists)</expression>
+
+	<include name="Views">
+		<include>View_50_List</include>
+		<include>View_51_Posters</include>
+		<include>View_52_Thumbs</include>
+		<include>View_53_Details</include>
+		<include>View_54_Square</include>
+	</include>
+
+	<!-- ============================================================ media header -->
+	<include name="MediaHeader">
+		<param name="title">$VAR[media_title]</param>
+		<param name="buttons">MediaButtonsCommon</param>
+		<definition>
+			<control type="group">
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>118</height>
+					<texture colordiffuse="bg">common/white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>118</top><width>1920</width><height>40</height>
+					<texture colordiffuse="bg">common/gradient_t.png</texture>
+				</control>
+				<!-- The buttons to the right are right-aligned and can reach x=594 (add-on
+				     browser), so long titles are cut off before they run into them. -->
+				<control type="label">
+					<left>80</left><top>18</top><width>480</width><height>64</height>
+					<font>f_heading</font>
+					<textcolor>text</textcolor>
+					<label>$PARAM[title]</label>
+				</control>
+				<control type="label">
+					<left>82</left><top>78</top><width>1000</width><height>34</height>
+					<font>f_small</font>
+					<textcolor>text_dim</textcolor>
+					<label>$INFO[Container.NumItems,, $LOCALIZE[31046]]</label>
+					<visible>Integer.IsGreater(Container.NumItems,0)</visible>
+				</control>
+				<control type="label">
+					<right>80</right><top>24</top><width>220</width><height>56</height>
+					<align>right</align>
+					<font>f_clock</font>
+					<textcolor>text_2</textcolor>
+					<label>$INFO[System.Time]</label>
+					<visible>!Skin.HasSetting(hide_clock)</visible>
+				</control>
+				<control type="grouplist" id="9000">
+					<right>320</right><top>24</top><width>1100</width><height>56</height>
+					<orientation>horizontal</orientation>
+					<align>right</align>
+					<itemgap>12</itemgap>
+					<ondown>SetFocus(50)</ondown>
+					<onback>SetFocus(50)</onback>
+					<include>$PARAM[buttons]</include>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="MediaButtonsAddons">
+		<include>MediaButtonsCommon</include>
+		<control type="button" id="9">
+			<include>PillButton</include>
+			<label>$LOCALIZE[24034]</label>
+		</control>
+		<control type="button" id="5">
+			<include>PillButton</include>
+			<label>$LOCALIZE[5]</label>
+		</control>
+	</include>
+	<include name="MediaButtonsPlaylist">
+		<control type="button" id="23">
+			<include>PillButton</include>
+			<label>$LOCALIZE[208]</label>
+		</control>
+		<control type="togglebutton" id="20">
+			<include>PillToggle</include>
+			<width>200</width>
+			<label>$LOCALIZE[191]</label>
+		</control>
+		<control type="button" id="26">
+			<include>PillButton</include>
+		</control>
+		<control type="button" id="21">
+			<include>PillButton</include>
+			<label>$LOCALIZE[190]</label>
+		</control>
+		<control type="button" id="22">
+			<include>PillButton</include>
+			<label>$LOCALIZE[192]</label>
+		</control>
+	</include>
+	<include name="MediaButtonsEventLog">
+		<control type="button" id="4">
+			<include>PillButton</include>
+			<label>$INFO[Container.SortOrder]</label>
+		</control>
+		<control type="button" id="21">
+			<include>PillButton</include>
+		</control>
+		<control type="togglebutton" id="22">
+			<include>PillToggle</include>
+			<width>300</width>
+		</control>
+		<control type="button" id="20">
+			<include>PillButton</include>
+			<label>$LOCALIZE[192]</label>
+		</control>
+	</include>
+	<!-- Pill toggle: filled accent outline when on. -->
+	<include name="PillToggle">
+		<height>56</height>
+		<font>f_small_m</font>
+		<textoffsetx>26</textoffsetx>
+		<align>center</align>
+		<aligny>center</aligny>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<texturenofocus border="24" colordiffuse="surface_hi">common/box_r24.png</texturenofocus>
+		<texturefocus border="24" colordiffuse="accent">common/box_r24.png</texturefocus>
+		<alttexturenofocus border="24" colordiffuse="FF0E4A61">common/box_r24.png</alttexturenofocus>
+		<alttexturefocus border="24" colordiffuse="accent">common/box_r24.png</alttexturefocus>
+	</include>
+	<include name="PillButton">
+		<width>auto</width>
+		<height>56</height>
+		<font>f_small_m</font>
+		<textoffsetx>26</textoffsetx>
+		<align>center</align>
+		<aligny>center</aligny>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<texturenofocus border="24" colordiffuse="surface_hi">common/box_r24.png</texturenofocus>
+		<texturefocus border="24" colordiffuse="accent">common/box_r24.png</texturefocus>
+	</include>
+	<!-- Kodi labels buttons 2, 3 and 10 itself ("View: …", "Sort by: …", watched mode). -->
+	<include name="MediaButtonsCommon">
+		<control type="button" id="2">
+			<include>PillButton</include>
+		</control>
+		<control type="button" id="3">
+			<include>PillButton</include>
+		</control>
+		<control type="button" id="4">
+			<include>PillButton</include>
+			<label>$INFO[Container.SortOrder]</label>
+		</control>
+	</include>
+	<include name="MediaButtonsVideo">
+		<include>MediaButtonsCommon</include>
+		<control type="button" id="10">
+			<include>PillButton</include>
+		</control>
+		<control type="button" id="8">
+			<include>PillButton</include>
+			<label>$LOCALIZE[137]</label>
+		</control>
+	</include>
+	<include name="MediaButtonsMusic">
+		<include>MediaButtonsCommon</include>
+		<control type="button" id="8">
+			<include>PillButton</include>
+			<label>$LOCALIZE[137]</label>
+		</control>
+	</include>
+
+	<!-- Container defaults shared by all views. -->
+	<include name="ViewCommon">
+		<onup>9000</onup>
+		<onback>noop</onback>
+		<preloaditems>2</preloaditems>
+		<scrolltime tween="cubic" easing="out">280</scrolltime>
+	</include>
+
+	<!-- ============================================================ 50 list -->
+	<include name="View_50_List">
+		<control type="group">
+			<visible>Control.IsVisible(50)</visible>
+			<include>Anim_WindowFade</include>
+			<!-- Right info panel for the focused item. -->
+			<control type="group">
+				<left>1160</left><top>150</top><width>680</width><height>880</height>
+				<control type="image">
+					<left>0</left><top>0</top><width>680</width><height>383</height>
+					<aspectratio>scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true" diffuse="masks/landscape.png">$VAR[art_landscape]</texture>
+					<visible>!String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(tvshow.fanart)) | String.IsEqual(ListItem.DBType,episode)</visible>
+				</control>
+				<!-- No backdrop: show the icon instead. Kodi's white Default*.png fallbacks are
+				     dimmed; real artwork (add-on icons and the like) keeps its colours. -->
+				<control type="image">
+					<left>190</left><top>40</top><width>300</width><height>300</height>
+					<texture colordiffuse="text_off">$INFO[ListItem.Icon]</texture>
+					<visible>String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(tvshow.fanart)) + !String.IsEqual(ListItem.DBType,episode) + String.StartsWith(ListItem.Icon,Default)</visible>
+				</control>
+				<control type="image">
+					<left>190</left><top>40</top><width>300</width><height>300</height>
+					<aspectratio>keep</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true">$INFO[ListItem.Icon]</texture>
+					<visible>String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(tvshow.fanart)) + !String.IsEqual(ListItem.DBType,episode) + !String.StartsWith(ListItem.Icon,Default)</visible>
+				</control>
+				<control type="label">
+					<left>0</left><top>405</top><width>680</width><height>56</height>
+					<font>f_title</font>
+					<textcolor>text</textcolor>
+					<label>$VAR[card_title]</label>
+				</control>
+				<control type="label">
+					<left>0</left><top>462</top><width>680</width><height>38</height>
+					<font>f_small</font>
+					<textcolor>text_dim</textcolor>
+					<label>$VAR[info_line]</label>
+				</control>
+				<control type="textbox">
+					<left>0</left><top>516</top><width>680</width><height>350</height>
+					<font>f_body</font>
+					<textcolor>text_2</textcolor>
+					<label>$INFO[ListItem.Plot]$INFO[ListItem.Property(Addon.Description)]</label>
+				</control>
+			</control>
+			<control type="list" id="50">
+				<left>66</left><top>140</top><width>1040</width><height>930</height>
+				<orientation>vertical</orientation>
+				<include>ViewCommon</include>
+				<pagecontrol>60</pagecontrol>
+				<viewtype label="31050">list</viewtype>
+				<itemlayout width="1040" height="84">
+					<include content="ListRow"><param name="focused" value="false"/></include>
+				</itemlayout>
+				<focusedlayout width="1040" height="84">
+					<include content="ListRow"><param name="focused" value="true"/></include>
+				</focusedlayout>
+			</control>
+			<control type="group">
+				<left>1120</left><top>150</top><height>900</height>
+				<include>Scrollbar</include>
+			</control>
+		</control>
+	</include>
+	<include name="ListRow">
+		<control type="image">
+			<left>14</left><top>4</top><width>1012</width><height>76</height>
+			<texture border="12" colordiffuse="accent">common/box_r12.png</texture>
+			<visible>$PARAM[focused] + Control.HasFocus(50)</visible>
+		</control>
+		<control type="image">
+			<left>34</left><top>16</top><width>52</width><height>52</height>
+			<aspectratio>keep</aspectratio>
+			<texture background="true">$INFO[ListItem.Icon]</texture>
+		</control>
+		<control type="label">
+			<include content="CardTextFocus" condition="$PARAM[focused]"/>
+			<left>108</left><top>4</top><width>560</width><height>76</height>
+			<font>f_list</font>
+			<textcolor>text_2</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>680</left><top>4</top><width>320</width><height>76</height>
+			<align>right</align>
+			<font>f_small</font>
+			<textcolor>text_dim</textcolor>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+		<control type="label">
+			<left>960</left><top>4</top><width>48</width><height>76</height>
+			<align>right</align>
+			<font>ic28</font>
+			<textcolor>accent</textcolor>
+			<label>$VAR[ic_check_circle]</label>
+			<visible>Integer.IsGreater(ListItem.PlayCount,0) + String.IsEmpty(ListItem.Label2)</visible>
+		</control>
+	</include>
+
+	<!-- ============================================================ 51 posters -->
+	<include name="View_51_Posters">
+		<control type="panel" id="51">
+			<left>78</left><top>132</top><width>1764</width><height>948</height>
+			<orientation>vertical</orientation>
+			<include>ViewCommon</include>
+			<viewtype label="31051">list</viewtype>
+			<visible>$EXP[content_posters]</visible>
+			<include>Anim_WindowFade</include>
+			<itemlayout width="252" height="452">
+				<include content="CardPoster">
+					<param name="list_id" value="51"/>
+					<param name="cw" value="224"/><param name="ch" value="336"/>
+					<param name="top" value="14"/><param name="text_top" value="362"/><param name="sub_top" value="400"/>
+				</include>
+			</itemlayout>
+			<focusedlayout width="252" height="452">
+				<include content="CardPoster">
+					<param name="list_id" value="51"/><param name="focused" value="true"/>
+					<param name="cw" value="224"/><param name="ch" value="336"/>
+					<param name="top" value="14"/><param name="text_top" value="362"/><param name="sub_top" value="400"/>
+				</include>
+			</focusedlayout>
+		</control>
+	</include>
+
+	<!-- ============================================================ 52 thumbs -->
+	<include name="View_52_Thumbs">
+		<control type="panel" id="52">
+			<left>104</left><top>132</top><width>1712</width><height>948</height>
+			<orientation>vertical</orientation>
+			<include>ViewCommon</include>
+			<viewtype label="31052">icon</viewtype>
+			<include>Anim_WindowFade</include>
+			<itemlayout width="428" height="340">
+				<include content="CardLandscape">
+					<param name="list_id" value="52"/>
+					<param name="top" value="14"/><param name="text_top" value="251"/><param name="sub_top" value="289"/>
+				</include>
+			</itemlayout>
+			<focusedlayout width="428" height="340">
+				<include content="CardLandscape">
+					<param name="list_id" value="52"/><param name="focused" value="true"/>
+					<param name="top" value="14"/><param name="text_top" value="251"/><param name="sub_top" value="289"/>
+				</include>
+			</focusedlayout>
+		</control>
+	</include>
+
+	<!-- ============================================================ 53 details -->
+	<!-- Jellyfin's episode list: still, title, info line and overview per row. -->
+	<include name="View_53_Details">
+		<control type="list" id="53">
+			<left>66</left><top>132</top><width>1788</width><height>948</height>
+			<orientation>vertical</orientation>
+			<include>ViewCommon</include>
+			<viewtype label="31053">list</viewtype>
+			<visible>$EXP[content_details]</visible>
+			<include>Anim_WindowFade</include>
+			<itemlayout width="1788" height="236">
+				<include content="DetailRow"><param name="focused" value="false"/></include>
+			</itemlayout>
+			<focusedlayout width="1788" height="236">
+				<include content="DetailRow"><param name="focused" value="true"/></include>
+			</focusedlayout>
+		</control>
+	</include>
+	<include name="DetailRow">
+		<control type="image">
+			<left>4</left><top>4</top><width>1780</width><height>228</height>
+			<texture border="16" colordiffuse="surface_hi">common/box_r16.png</texture>
+			<visible>$PARAM[focused] + Control.HasFocus(53)</visible>
+		</control>
+		<control type="group">
+			<left>14</left><top>18</top><width>356</width><height>200</height>
+			<control type="image">
+				<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+			</control>
+			<include>CardPlaceholder</include>
+			<control type="image">
+				<aspectratio>scale</aspectratio>
+				<fadetime>150</fadetime>
+				<texture background="true" diffuse="masks/landscape.png">$VAR[art_landscape]</texture>
+			</control>
+			<include>CardBadges</include>
+			<include content="CardFrame" condition="$PARAM[focused]"><param name="list_id" value="53"/></include>
+		</control>
+		<control type="label">
+			<left>400</left><top>22</top><width>1360</width><height>48</height>
+			<font>f_title</font>
+			<textcolor>text</textcolor>
+			<label>$INFO[ListItem.Episode,,. ]$INFO[ListItem.Title]</label>
+		</control>
+		<control type="label">
+			<left>400</left><top>70</top><width>1360</width><height>36</height>
+			<font>f_small</font>
+			<textcolor>text_dim</textcolor>
+			<label>$VAR[info_line]$INFO[ListItem.Rating,  •  ★ ]</label>
+		</control>
+		<control type="textbox">
+			<left>400</left><top>112</top><width>1360</width><height>108</height>
+			<font>f_body</font>
+			<textcolor>text_2</textcolor>
+			<label>$INFO[ListItem.Plot]</label>
+			<autoscroll>false</autoscroll>
+		</control>
+	</include>
+
+	<!-- ============================================================ 54 square -->
+	<include name="View_54_Square">
+		<control type="panel" id="54">
+			<left>78</left><top>132</top><width>1764</width><height>948</height>
+			<orientation>vertical</orientation>
+			<include>ViewCommon</include>
+			<viewtype label="31054">list</viewtype>
+			<visible>$EXP[content_square]</visible>
+			<include>Anim_WindowFade</include>
+			<itemlayout width="252" height="340">
+				<include content="CardSquare">
+					<param name="list_id" value="54"/><param name="cw" value="224"/>
+					<param name="top" value="14"/><param name="text_top" value="250"/><param name="sub_top" value="288"/>
+				</include>
+			</itemlayout>
+			<focusedlayout width="252" height="340">
+				<include content="CardSquare">
+					<param name="list_id" value="54"/><param name="focused" value="true"/><param name="cw" value="224"/>
+					<param name="top" value="14"/><param name="text_top" value="250"/><param name="sub_top" value="288"/>
+				</include>
+			</focusedlayout>
+		</control>
+	</include>
+
+	<!-- Empty folder message. -->
+	<include name="EmptyFolder">
+		<control type="label">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1200</width><height>60</height>
+			<align>center</align>
+			<font>f_title</font>
+			<textcolor>text_dim</textcolor>
+			<label>$LOCALIZE[31119]</label>
+			<visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating + !Window.IsActive(busydialog)</visible>
+		</control>
+	</include>
+
+	<!-- Whole media window body. -->
+	<include name="MediaWindow">
+		<param name="buttons">MediaButtonsCommon</param>
+		<definition>
+			<include>Background</include>
+			<include content="Backdrop">
+				<param name="image" value="$VAR[art_fanart]"/>
+				<param name="visible" value="!Skin.HasSetting(views_no_backdrop)"/>
+			</include>
+			<include>Views</include>
+			<include>EmptyFolder</include>
+			<include content="MediaHeader">
+				<param name="buttons" value="$PARAM[buttons]"/>
+			</include>
+		</definition>
+	</include>
+</includes>

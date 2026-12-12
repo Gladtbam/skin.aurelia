@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Building blocks for dialogs: a centred card on a scrim, a heading, pill
+	buttons and list rows. A dialog is usually:
+	  <include>Scrim</include>
+	  <control type="group"> centred, sized
+	    <include content="DialogCard"/> <include content="DialogHeading"/> ...
+-->
+<includes>
+	<!-- Card background with soft shadow; fills its parent group. -->
+	<!-- File browser thumbnail. -->
+	<include name="BrowserThumb">
+		<control type="group">
+			<left>10</left><top>10</top><width>240</width><height>160</height>
+			<control type="image">
+				<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+			</control>
+			<control type="image">
+				<left>8</left><top>8</top><width>224</width><height>144</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$INFO[ListItem.Icon]</texture>
+			</control>
+			<include content="CardFrame" condition="$PARAM[focused]"><param name="list_id" value="451"/></include>
+		</control>
+		<control type="label">
+			<left>10</left><top>176</top><width>240</width><height>40</height>
+			<include content="CardTextFocus" condition="$PARAM[focused]"/>
+			<align>center</align><font>f_small</font><textcolor>text_2</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+	</include>
+	<!-- Profile tile for the login screen and profile settings. -->
+	<include name="ProfileCard">
+		<control type="group">
+			<left>40</left><top>20</top><width>220</width><height>220</height>
+			<control type="image">
+				<texture colordiffuse="surface_hi">common/circle.png</texture>
+			</control>
+			<control type="image">
+				<aspectratio>scale</aspectratio>
+				<texture background="true" diffuse="common/circle.png" fallback="DefaultUser.png">$INFO[ListItem.Icon]</texture>
+			</control>
+			<control type="image">
+				<left>-6</left><top>-6</top><width>232</width><height>232</height>
+				<texture colordiffuse="accent">common/ring.png</texture>
+				<visible>$PARAM[focused] + Control.HasFocus(52) | $PARAM[focused] + Control.HasFocus(2)</visible>
+			</control>
+		</control>
+		<control type="label">
+			<left>10</left><top>262</top><width>280</width><height>50</height>
+			<include content="CardTextFocus" condition="$PARAM[focused]"/>
+			<align>center</align><font>f_title</font><textcolor>text_2</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>10</left><top>310</top><width>280</width><height>40</height>
+			<align>center</align><font>f_small</font><textcolor>text_dim</textcolor>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+	</include>
+	<include name="DialogCard">
+		<control type="image">
+			<left>-32</left><top>-24</top><right>-32</right><bottom>-40</bottom>
+			<texture border="48">common/shadow.png</texture>
+		</control>
+		<control type="image">
+			<texture border="24" colordiffuse="surface">common/box_r24.png</texture>
+		</control>
+	</include>
+
+	<include name="DialogHeading">
+		<param name="id">1</param>
+		<param name="label"/>
+		<param name="width">900</param>
+		<definition>
+			<control type="label" id="$PARAM[id]">
+				<left>48</left><top>34</top><width>$PARAM[width]</width><height>56</height>
+				<font>f_heading</font>
+				<textcolor>text</textcolor>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Pill button. -->
+	<include name="DialogButtonLook">
+		<height>72</height>
+		<font>f_body_m</font>
+		<align>center</align>
+		<aligny>center</aligny>
+		<textoffsetx>32</textoffsetx>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text_on_accent</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<texturenofocus border="32" colordiffuse="surface_top">common/box_r32.png</texturenofocus>
+		<texturefocus border="32" colordiffuse="accent">common/box_r32.png</texturefocus>
+	</include>
+	<include name="DialogButton">
+		<param name="width">auto</param>
+		<param name="label"/>
+		<param name="onclick">noop</param>
+		<param name="visible">true</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<include>DialogButtonLook</include>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- Horizontal button row (Kodi labels/hides buttons it drives itself). -->
+	<include name="DialogButtonRow">
+		<orientation>horizontal</orientation>
+		<itemgap>16</itemgap>
+		<align>right</align>
+		<height>72</height>
+	</include>
+
+	<!-- Single-line list row: icon (optional), label, label2, selected tick. -->
+	<include name="DialogListRow">
+		<param name="focused">false</param>
+		<param name="list_id">3</param>
+		<param name="width">904</param>
+		<param name="height">76</param>
+		<param name="icon">false</param>
+		<param name="text_left">24</param>
+		<definition>
+			<control type="image">
+				<left>0</left><top>2</top><width>$PARAM[width]</width><height>72</height>
+				<texture border="16" colordiffuse="accent">common/box_r16.png</texture>
+				<visible>$PARAM[focused] + Control.HasFocus($PARAM[list_id])</visible>
+			</control>
+			<control type="image">
+				<left>0</left><top>2</top><width>$PARAM[width]</width><height>72</height>
+				<texture border="16" colordiffuse="surface_hi">common/box_r16.png</texture>
+				<visible>$PARAM[focused] + !Control.HasFocus($PARAM[list_id])</visible>
+			</control>
+			<control type="image">
+				<left>22</left><top>16</top><width>44</width><height>44</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$INFO[ListItem.Icon]</texture>
+				<visible>$PARAM[icon]</visible>
+			</control>
+			<control type="label">
+				<include content="CardTextFocus" condition="$PARAM[focused]"/>
+				<left>$PARAM[text_left]</left><top>0</top><right>84</right><height>$PARAM[height]</height>
+				<font>f_list</font>
+				<aligny>center</aligny>
+				<textcolor>text_2</textcolor>
+				<selectedcolor>accent</selectedcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>24</left><top>0</top><right>84</right><height>$PARAM[height]</height>
+				<align>right</align>
+				<font>f_small</font>
+				<aligny>center</aligny>
+				<textcolor>text_dim</textcolor>
+				<label>$INFO[ListItem.Label2]</label>
+			</control>
+			<control type="label">
+				<right>24</right><top>0</top><width>48</width><height>$PARAM[height]</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>ic32</font>
+				<textcolor>accent</textcolor>
+				<label>$VAR[ic_check]</label>
+				<visible>ListItem.IsSelected + !$PARAM[focused]</visible>
+			</control>
+			<control type="label">
+				<right>24</right><top>0</top><width>48</width><height>$PARAM[height]</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>ic32</font>
+				<textcolor>text</textcolor>
+				<label>$VAR[ic_check]</label>
+				<visible>ListItem.IsSelected + $PARAM[focused]</visible>
+			</control>
+		</definition>
+	</include>
+
+	<!-- A vertical list of DialogListRow items. -->
+	<include name="DialogList">
+		<param name="down">9001</param>
+		<param name="up"/>
+		<param name="icon">false</param>
+		<param name="text_left">24</param>
+		<param name="width">904</param>
+		<definition>
+			<control type="list" id="$PARAM[id]">
+				<left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[width]</width><height>$PARAM[height]</height>
+				<orientation>vertical</orientation>
+				<pagecontrol>60</pagecontrol>
+				<scrolltime tween="cubic" easing="out">220</scrolltime>
+				<onleft>noop</onleft><onright>60</onright><ondown>$PARAM[down]</ondown><onup>$PARAM[up]</onup>
+				<itemlayout width="$PARAM[width]" height="76">
+					<include content="DialogListRow">
+						<param name="list_id" value="$PARAM[id]"/><param name="width" value="$PARAM[width]"/><param name="icon" value="$PARAM[icon]"/>
+						<param name="text_left" value="$PARAM[text_left]"/>
+					</include>
+				</itemlayout>
+				<focusedlayout width="$PARAM[width]" height="76">
+					<include content="DialogListRow">
+						<param name="list_id" value="$PARAM[id]"/><param name="width" value="$PARAM[width]"/><param name="icon" value="$PARAM[icon]"/>
+						<param name="text_left" value="$PARAM[text_left]"/>
+						<param name="focused" value="true"/>
+					</include>
+				</focusedlayout>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Menu row with a Material icon from ListItem.Property(icon). -->
+	<include name="MenuRow">
+		<control type="image">
+			<left>0</left><top>2</top><right>0</right><height>72</height>
+			<texture border="16" colordiffuse="accent">common/box_r16.png</texture>
+			<visible>$PARAM[focused]</visible>
+		</control>
+		<control type="label">
+			<left>24</left><top>0</top><width>48</width><height>76</height>
+			<font>ic32</font><align>center</align><aligny>center</aligny>
+			<textcolor>text_2</textcolor>
+			<label>$INFO[ListItem.Property(icon)]</label>
+		</control>
+		<control type="label">
+			<left>92</left><top>0</top><right>24</right><height>76</height>
+			<font>f_list</font><aligny>center</aligny>
+			<textcolor>text_2</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+	</include>
+
+	<!-- Keyboard / numeric pad key. -->
+	<include name="KeyLook">
+		<align>center</align>
+		<aligny>center</aligny>
+		<textoffsetx>0</textoffsetx>
+		<textcolor>text</textcolor>
+		<focusedcolor>text_on_accent</focusedcolor>
+		<texturenofocus border="12" colordiffuse="surface_top">common/box_r12.png</texturenofocus>
+		<texturefocus border="12" colordiffuse="accent">common/box_r12.png</texturefocus>
+	</include>
+
+	<!-- Thick progress bar used by progress / busy dialogs. -->
+	<include name="DialogProgress">
+		<param name="info"/>
+		<definition>
+			<control type="progress" id="$PARAM[id]">
+				<height>10</height>
+				<info>$PARAM[info]</info>
+				<texturebg border="5" colordiffuse="track">common/box_r8.png</texturebg>
+				<lefttexture/>
+				<midtexture border="5" colordiffuse="accent">common/box_r8.png</midtexture>
+				<righttexture/>
+			</control>
+		</definition>
+	</include>
+</includes>

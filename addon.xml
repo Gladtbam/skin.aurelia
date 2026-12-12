@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.aurelia" version="0.1.0" name="Aurelia" provider-name="Gladtbam">
+	<requires>
+		<!-- 5.17.0 = Kodi 21 Omega. Kodi 22 Piers ships xbmc.gui 5.18.0 with abi 5.17.0, so this also installs there. -->
+		<import addon="xbmc.gui" version="5.17.0"/>
+		<!-- Noto Sans CJK, shipped separately (about 39 MB) so skin updates stay small. -->
+		<import addon="resource.font.aurelia" version="2.4.0"/>
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">A Jellyfin-web inspired skin for Jellyfin for Kodi and JellyCon</summary>
+		<summary lang="zh_CN">仿 Jellyfin 网页端风格的皮肤，适配 Jellyfin for Kodi 与 JellyCon</summary>
+		<description lang="en_GB">Dark, poster-row home screen in the style of the Jellyfin web client. Works with the Jellyfin for Kodi add-on (synced library), the JellyCon add-on, or a plain Kodi library. Fonts: Noto Sans CJK (full Chinese, Japanese and Korean coverage, installed with the skin as the Aurelia Fonts add-on) and Material Symbols.</description>
+		<description lang="zh_CN">深色、横向海报行的首页，风格接近 Jellyfin 网页端。支持 Jellyfin for Kodi 插件（同步媒体库）、JellyCon 插件，也可只用 Kodi 本地媒体库。字体：Noto Sans CJK（完整覆盖中日韩，作为 Aurelia Fonts 插件随皮肤一起安装）与 Material Symbols。</description>
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/Gladtbam/skin.aurelia</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+	</extension>
+</addon>

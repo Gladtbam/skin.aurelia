@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Library search, for Jellyfin for Kodi (synced library) and plain Kodi libraries.
+	JellyCon opens its own search instead (see action_search). The term lives in
+	Skin.String(search_term); the rows below filter the library on it.
+-->
+<window type="window" id="1107">
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<backgroundcolor>FF101010</backgroundcolor>
+	<onload condition="String.IsEmpty(Skin.String(search_term))">Skin.SetString(search_term)</onload>
+	<controls>
+		<include>Background</include>
+		<include content="TopBar"><param name="title" value="$LOCALIZE[137]"/><param name="buttons" value="false"/></include>
+		<control type="grouplist" id="9000">
+			<left>0</left><top>110</top><width>1920</width><height>970</height>
+			<orientation>vertical</orientation>
+			<usecontrolcoords>true</usecontrolcoords>
+			<itemgap>0</itemgap>
+			<include>Anim_WindowFade</include>
+			<!-- The grouplist chains its children by id, so this group needs one for Up to reach it. -->
+			<control type="group" id="101">
+				<width>1920</width><height>140</height>
+				<control type="button" id="100">
+					<left>80</left><top>20</top><width>1760</width><height>88</height>
+					<font>f_list</font>
+					<textoffsetx>96</textoffsetx>
+					<aligny>center</aligny>
+					<textcolor>text</textcolor>
+					<focusedcolor>text</focusedcolor>
+					<texturenofocus border="32" colordiffuse="surface_hi">common/box_r32.png</texturenofocus>
+					<texturefocus border="32" colordiffuse="surface_top">common/box_r32.png</texturefocus>
+					<label>$VAR[search_field]</label>
+					<onclick>Skin.SetString(search_term)</onclick>
+					<onup>noop</onup>
+					<ondown condition="Control.IsVisible(1201)">1201</ondown>
+					<ondown condition="!Control.IsVisible(1201) + Control.IsVisible(1202)">1202</ondown>
+					<ondown condition="!Control.IsVisible(1201) + !Control.IsVisible(1202) + Control.IsVisible(1203)">1203</ondown>
+					<ondown condition="!Control.IsVisible(1201) + !Control.IsVisible(1202) + !Control.IsVisible(1203)">1204</ondown>
+				</control>
+				<control type="image">
+					<left>76</left><top>16</top><width>1768</width><height>96</height>
+					<texture border="32" colordiffuse="accent">common/frame_pill.png</texture>
+					<visible>Control.HasFocus(100)</visible>
+				</control>
+				<control type="label">
+					<left>112</left><top>20</top><width>48</width><height>88</height>
+					<font>ic40</font><aligny>center</aligny><textcolor>text_2</textcolor>
+					<label>$VAR[ic_search]</label>
+				</control>
+			</control>
+			<include content="HomeRowPoster">
+				<param name="id" value="1201"/>
+				<param name="label" value="$LOCALIZE[20342]$INFO[Container(1201).NumItems, (,)]"/>
+				<param name="hiddenfocus" value="true"/><param name="visible" value="!String.IsEmpty(Skin.String(search_term))"/>
+				<param name="path" value="$VAR[path_search_movies]"/>
+			</include>
+			<include content="HomeRowPoster">
+				<param name="id" value="1202"/>
+				<param name="label" value="$LOCALIZE[20343]$INFO[Container(1202).NumItems, (,)]"/>
+				<param name="hiddenfocus" value="true"/><param name="visible" value="!String.IsEmpty(Skin.String(search_term))"/>
+				<param name="path" value="$VAR[path_search_tvshows]"/>
+			</include>
+			<include content="HomeRowLandscape">
+				<param name="id" value="1203"/>
+				<param name="label" value="$LOCALIZE[20360]$INFO[Container(1203).NumItems, (,)]"/>
+				<param name="hiddenfocus" value="true"/><param name="visible" value="!String.IsEmpty(Skin.String(search_term))"/>
+				<param name="path" value="$VAR[path_search_episodes]"/>
+			</include>
+			<include content="HomeRowLandscape">
+				<param name="id" value="1204"/>
+				<param name="label" value="$LOCALIZE[20389]$INFO[Container(1204).NumItems, (,)]"/>
+				<param name="hiddenfocus" value="true"/><param name="visible" value="!String.IsEmpty(Skin.String(search_term))"/>
+				<param name="path" value="$VAR[path_search_musicvideos]"/>
+			</include>
+		</control>
+		<control type="label">
+			<left>0</left><top>420</top><width>1920</width><height>60</height>
+			<align>center</align><font>f_body</font><textcolor>text_dim</textcolor>
+			<label>$LOCALIZE[284]</label>
+			<visible>!String.IsEmpty(Skin.String(search_term)) + $EXP[search_idle] + $EXP[search_empty]</visible>
+		</control>
+	</controls>
+</window>

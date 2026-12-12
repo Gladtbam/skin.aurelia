@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<control type="group">
+			<right>80</right><bottom>80</bottom><width>96</width><height>96</height>
+			<visible>!Window.IsActive(startup)</visible>
+			<control type="image">
+				<texture colordiffuse="E6202020">common/circle.png</texture>
+			</control>
+			<control type="group">
+				<left>20</left><top>20</top>
+				<include content="Spinner"><param name="size" value="56"/></include>
+			</control>
+			<control type="progress" id="10">
+				<left>-40</left><top>110</top><width>176</width><height>6</height>
+				<info>System.Progressbar</info>
+				<texturebg border="3" colordiffuse="track">common/box_r4.png</texturebg>
+				<midtexture border="3" colordiffuse="accent">common/box_r4.png</midtexture>
+				<visible>Integer.IsGreater(System.Progressbar,0)</visible>
+			</control>
+		</control>
+	</controls>
+</window>

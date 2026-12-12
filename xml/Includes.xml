@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include file="Defaults.xml"/>
+	<include file="Variables.xml"/>
+	<include file="Includes_Icons.xml"/>
+	<include file="Includes_Libraries.xml"/>
+	<include file="Includes_Cards.xml"/>
+	<include file="Includes_Home.xml"/>
+	<include file="Includes_Views.xml"/>
+	<include file="Includes_Info.xml"/>
+	<include file="Includes_Settings.xml"/>
+	<include file="Includes_Dialogs.xml"/>
+	<include file="Includes_OSD.xml"/>
+
+	<!-- ============================================================ sources -->
+	<!-- Which back end feeds the home rows. Skin.String(source): (empty)=auto, jellyfin, jellycon, library. -->
+	<expression name="src_jellyfin">String.IsEqual(Skin.String(source),jellyfin) | [String.IsEmpty(Skin.String(source)) + System.HasAddon(plugin.video.jellyfin)]</expression>
+	<expression name="src_jellycon">String.IsEqual(Skin.String(source),jellycon) | [String.IsEmpty(Skin.String(source)) + System.HasAddon(plugin.video.jellycon) + !System.HasAddon(plugin.video.jellyfin)]</expression>
+	<expression name="src_library">!$EXP[src_jellyfin] + !$EXP[src_jellycon]</expression>
+	<!-- Show plain Kodi library tiles when no Jellyfin add-on has published its libraries. -->
+	<expression name="mymedia_native">$EXP[src_library] | [$EXP[src_jellyfin] + String.IsEmpty(Window(Home).Property(Jellyfin.nodes.0.title))] | [$EXP[src_jellycon] + String.IsEmpty(Window(Home).Property(plugin.video.jellycon-view_item.0.id))]</expression>
+	<expression name="jellyfin_syncing">$EXP[src_jellyfin] + String.IsEqual(Window(Home).Property(jellyfin_sync),true)</expression>
+	<expression name="motion">!Skin.HasSetting(reduce_motion)</expression>
+
+
+	<!-- ============================================================ animations -->
+	<include name="Anim_WindowFade">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="220" tween="sine" easing="out"/>
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="160" tween="sine" easing="in"/>
+		</animation>
+	</include>
+	<include name="Anim_Dialog">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="180" tween="sine" easing="out"/>
+			<effect type="zoom" start="94" end="100" center="auto" time="220" tween="cubic" easing="out" condition="$EXP[motion]"/>
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="140" tween="sine" easing="in"/>
+			<effect type="zoom" start="100" end="96" center="auto" time="140" tween="sine" easing="in" condition="$EXP[motion]"/>
+		</animation>
+	</include>
+	<include name="Anim_SlideUp">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="200"/>
+			<effect type="slide" start="0,60" end="0,0" time="260" tween="cubic" easing="out" condition="$EXP[motion]"/>
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="160"/>
+			<effect type="slide" start="0,0" end="0,60" time="200" tween="cubic" easing="in" condition="$EXP[motion]"/>
+		</animation>
+	</include>
+	<include name="Anim_Spin">
+		<animation effect="rotate" end="-360" center="auto" time="900" loop="true" reversible="false" condition="true">Conditional</animation>
+	</include>
+
+	<!-- ============================================================ backgrounds -->
+	<include name="Background">
+		<control type="image">
+			<left>0</left><top>0</top><width>1920</width><height>1080</height>
+			<texture colordiffuse="bg">common/white.png</texture>
+		</control>
+	</include>
+	<!-- Dimmed full screen backdrop, as with Jellyfin web's "Backdrops" option. -->
+	<include name="Backdrop">
+		<param name="image">$INFO[ListItem.Art(fanart)]</param>
+		<param name="visible">true</param>
+		<definition>
+			<control type="group">
+				<visible>$PARAM[visible]</visible>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<aspectratio>scale</aspectratio>
+					<fadetime>500</fadetime>
+					<texture background="true">$PARAM[image]</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>1080</height>
+					<texture colordiffuse="CC101010">common/white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>580</top><width>1920</width><height>500</height>
+					<texture colordiffuse="FF101010">common/gradient_b.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="Scrim">
+		<control type="image">
+			<left>0</left><top>0</top><width>1920</width><height>1080</height>
+			<texture colordiffuse="scrim">common/white.png</texture>
+			<include>Anim_WindowFade</include>
+		</control>
+	</include>
+
+	<!-- ============================================================ header -->
+	<include name="TopBar">
+		<param name="title"/>
+		<param name="buttons">true</param>
+		<definition>
+			<control type="group">
+				<left>0</left><top>0</top>
+				<control type="image">
+					<left>0</left><top>0</top><width>1920</width><height>100</height>
+					<texture colordiffuse="bg">common/white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>100</top><width>1920</width><height>70</height>
+					<texture colordiffuse="bg">common/gradient_t.png</texture>
+				</control>
+				<control type="label">
+					<left>80</left><top>24</top><width>1100</width><height>64</height>
+					<font>f_heading</font>
+					<textcolor>text</textcolor>
+					<label>$PARAM[title]</label>
+				</control>
+				<control type="label">
+					<right>80</right><top>24</top><width>220</width><height>64</height>
+					<align>right</align>
+					<font>f_clock</font>
+					<textcolor>text_2</textcolor>
+					<label>$INFO[System.Time]</label>
+					<visible>!Skin.HasSetting(hide_clock)</visible>
+				</control>
+				<include content="TopBarButtons" condition="$PARAM[buttons]"/>
+			</control>
+		</definition>
+	</include>
+	<include name="TopBarButtons">
+		<control type="grouplist" id="9100">
+			<right>300</right><top>20</top><width>420</width><height>72</height>
+			<orientation>horizontal</orientation>
+			<align>right</align>
+			<itemgap>12</itemgap>
+			<ondown>9000</ondown>
+			<onback>9000</onback>
+			<include content="IconButton">
+				<param name="id" value="9101"/>
+				<param name="icon" value="$VAR[ic_search]"/>
+				<param name="action" value="$VAR[action_search]"/>
+			</include>
+			<include content="IconButton">
+				<param name="id" value="9102"/>
+				<param name="icon" value="$VAR[ic_star]"/>
+				<param name="action" value="ActivateWindow(FavouritesBrowser)"/>
+			</include>
+			<include content="IconButton">
+				<param name="id" value="9103"/>
+				<param name="icon" value="$VAR[ic_settings]"/>
+				<param name="action" value="ActivateWindow(Settings)"/>
+			</include>
+			<include content="IconButton">
+				<param name="id" value="9104"/>
+				<param name="icon" value="$VAR[ic_power_settings_new]"/>
+				<param name="action" value="ActivateWindow(ShutdownMenu)"/>
+			</include>
+		</control>
+	</include>
+	<include name="IconButton">
+		<param name="size">72</param>
+		<param name="font">ic40</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>$PARAM[size]</width><height>$PARAM[size]</height>
+				<font>$PARAM[font]</font>
+				<label>$PARAM[icon]</label>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>0</textoffsetx>
+				<textcolor>text_2</textcolor>
+				<focusedcolor>text_on_accent</focusedcolor>
+				<texturefocus colordiffuse="accent">common/circle.png</texturefocus>
+				<texturenofocus/>
+				<onclick>$PARAM[action]</onclick>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ busy spinner -->
+	<include name="Spinner">
+		<param name="size">64</param>
+		<param name="color">accent</param>
+		<definition>
+			<control type="image">
+				<width>$PARAM[size]</width><height>$PARAM[size]</height>
+				<texture colordiffuse="$PARAM[color]">common/spinner.png</texture>
+				<include>Anim_Spin</include>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ misc widgets -->
+	<!-- Thin progress bar with rounded track. -->
+	<include name="ProgressBar">
+		<param name="info">ListItem.PercentPlayed</param>
+		<param name="height">6</param>
+		<definition>
+			<control type="progress">
+				<height>$PARAM[height]</height>
+				<info>$PARAM[info]</info>
+				<texturebg border="3" colordiffuse="track">common/box_r4.png</texturebg>
+				<lefttexture/>
+				<midtexture border="3" colordiffuse="accent">common/box_r4.png</midtexture>
+				<righttexture/>
+			</control>
+		</definition>
+	</include>
+	<include name="Pill">
+		<param name="color">surface_top</param>
+		<definition>
+			<texture border="24" colordiffuse="$PARAM[color]">common/box_r24.png</texture>
+		</definition>
+	</include>
+	<include name="Scrollbar">
+		<param name="id">60</param>
+		<definition>
+			<control type="scrollbar" id="$PARAM[id]">
+				<width>8</width>
+				<texturesliderbackground border="4" colordiffuse="divider">common/box_r4.png</texturesliderbackground>
+				<texturesliderbar border="4" colordiffuse="text_off">common/box_r4.png</texturesliderbar>
+				<texturesliderbarfocus border="4" colordiffuse="accent">common/box_r4.png</texturesliderbarfocus>
+				<orientation>vertical</orientation>
+				<showonepage>false</showonepage>
+			</control>
+		</definition>
+	</include>
+</includes>

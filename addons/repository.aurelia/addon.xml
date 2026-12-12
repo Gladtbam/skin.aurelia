@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.aurelia" name="Aurelia Repository" version="1.0.0" provider-name="Gladtbam">
+	<!-- tools/build_repo.py rewrites the three URLs below to the base URL it is given
+	     (on GitHub, the Pages URL), so these are only the defaults. -->
+	<extension point="xbmc.addon.repository" name="Aurelia Repository">
+		<dir>
+			<info compressed="false">https://gladtbam.github.io/skin.aurelia/addons.xml</info>
+			<checksum>https://gladtbam.github.io/skin.aurelia/addons.xml.md5</checksum>
+			<datadir zip="true">https://gladtbam.github.io/skin.aurelia/</datadir>
+			<hashes>sha256</hashes>
+		</dir>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Installs and updates the Aurelia skin and its fonts</summary>
+		<summary lang="zh_CN">安装并自动更新 Aurelia 皮肤及其字体</summary>
+		<description lang="en_GB">Repository for Aurelia, a Jellyfin-web inspired skin for Kodi 21 and 22, and for its Noto Sans CJK font add-on.</description>
+		<description lang="zh_CN">Aurelia 的插件仓库：仿 Jellyfin 网页端的 Kodi 21/22 皮肤，以及它使用的 Noto Sans CJK 字体插件。</description>
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/Gladtbam/skin.aurelia</source>
+		<assets>
+			<icon>icon.png</icon>
+		</assets>
+	</extension>
+</addon>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Album or artist details: 8 play, 12 artist info, 7 rating, 6 refresh, 10 art, 50 songs/discography. -->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<control type="image">
+			<texture colordiffuse="bg">common/white.png</texture>
+		</control>
+		<control type="image">
+			<aspectratio>scale</aspectratio>
+			<fadetime>400</fadetime>
+			<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+		</control>
+		<control type="image">
+			<texture colordiffuse="CC101010">common/white.png</texture>
+		</control>
+		<control type="image">
+			<width>1500</width>
+			<texture colordiffuse="bg">common/gradient_l.png</texture>
+		</control>
+		<control type="group">
+			<left>120</left><top>120</top><width>420</width><height>420</height>
+			<control type="image">
+				<texture border="20" colordiffuse="card_empty">common/box_r24.png</texture>
+			</control>
+			<control type="image">
+				<aspectratio>scale</aspectratio>
+				<texture background="true" diffuse="masks/square.png">$INFO[ListItem.Art(thumb)]</texture>
+			</control>
+		</control>
+		<control type="label">
+			<left>600</left><top>110</top><width>1200</width><height>90</height>
+			<font>f_hero</font><textcolor>text</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>600</left><top>204</top><width>1200</width><height>48</height>
+			<font>f_body_m</font><textcolor>text_2</textcolor>
+			<label>$INFO[ListItem.Artist]$INFO[ListItem.Year,  •  ,]$INFO[ListItem.Genre,  •  ,]$INFO[ListItem.Property(Artist_Born),  •  ,]</label>
+		</control>
+		<control type="textbox">
+			<left>600</left><top>270</top><width>1200</width><height>200</height>
+			<font>f_body</font><textcolor>text_2</textcolor>
+			<autoscroll delay="8000" time="2400" repeat="10000">true</autoscroll>
+			<label>$INFO[ListItem.Property(Album_Description)]$INFO[ListItem.Property(Artist_Description)]</label>
+		</control>
+		<control type="grouplist" id="9000">
+			<left>600</left><top>490</top><width>1200</width>
+			<align>left</align>
+			<include>DialogButtonRow</include>
+			<ondown>50</ondown>
+			<include content="DialogButton"><param name="id" value="8"/><param name="label" value="$LOCALIZE[208]"/></include>
+			<include content="DialogButton"><param name="id" value="12"/></include>
+			<include content="DialogButton"><param name="id" value="7"/></include>
+			<include content="DialogButton"><param name="id" value="10"/><param name="visible" value="Control.IsEnabled(10)"/></include>
+			<include content="DialogButton"><param name="id" value="6"/></include>
+		</control>
+		<include content="DialogList">
+			<param name="id" value="50"/><param name="down" value="50"/><param name="up" value="9000"/><param name="left" value="584"/><param name="top" value="600"/>
+			<param name="width" value="1216"/><param name="height" value="380"/>
+		</include>
+		<control type="group">
+			<left>1808</left><top>604</top><height>372</height>
+			<include>Scrollbar</include>
+		</control>
+	</controls>
+</window>

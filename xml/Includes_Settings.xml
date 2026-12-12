@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Templates Kodi clones for settings windows and dialogs:
+	  3 category grouplist, 5 settings grouplist, 2 heading, 6 description,
+	  7 button, 8 radiobutton, 9 spin, 10 category button, 11 separator,
+	  12 edit, 13 slider, 14 label, 15 colour button, 28/29/30 ok/cancel/reset.
+-->
+<includes>
+	<include name="SettingRowLook">
+		<height>76</height>
+		<font>f_list</font>
+		<textoffsetx>28</textoffsetx>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text_on_accent</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<texturefocus border="16" colordiffuse="accent">common/box_r16.png</texturefocus>
+		<texturenofocus/>
+	</include>
+	<include name="SettingsTemplates">
+		<param name="width">1000</param>
+		<param name="radiox">900</param>
+		<definition>
+			<control type="button" id="7">
+				<width>$PARAM[width]</width>
+				<include>SettingRowLook</include>
+			</control>
+			<control type="radiobutton" id="8">
+				<width>$PARAM[width]</width>
+				<include>SettingRowLook</include>
+				<radioposx>$PARAM[radiox]</radioposx>
+				<radiowidth>72</radiowidth><radioheight>40</radioheight>
+			</control>
+			<control type="spincontrolex" id="9">
+				<width>$PARAM[width]</width>
+				<include>SettingRowLook</include>
+				<spinposx>28</spinposx>
+			</control>
+			<control type="image" id="11">
+				<width>$PARAM[width]</width><height>2</height>
+				<texture colordiffuse="divider">common/white.png</texture>
+			</control>
+			<control type="edit" id="12">
+				<width>$PARAM[width]</width>
+				<include>SettingRowLook</include>
+			</control>
+			<control type="sliderex" id="13">
+				<width>$PARAM[width]</width>
+				<include>SettingRowLook</include>
+				<sliderwidth>300</sliderwidth>
+			</control>
+			<control type="label" id="14">
+				<width>$PARAM[width]</width><height>64</height>
+				<font>f_small_m</font>
+				<textoffsetx>28</textoffsetx>
+				<aligny>bottom</aligny>
+				<textcolor>accent</textcolor>
+			</control>
+			<control type="colorbutton" id="15">
+				<width>$PARAM[width]</width>
+				<include>SettingRowLook</include>
+				<colorposx>$PARAM[radiox]</colorposx>
+				<colorwidth>56</colorwidth><colorheight>40</colorheight>
+				<texturecolormask>common/circle.png</texturecolormask>
+				<texturecolordisabledmask>common/circle.png</texturecolordisabledmask>
+			</control>
+		</definition>
+	</include>
+	<!-- Category button template (left column). -->
+	<include name="SettingsCategoryTemplate">
+		<control type="button" id="10">
+			<width>$PARAM[width]</width><height>76</height>
+			<font>f_list</font>
+			<textoffsetx>28</textoffsetx>
+			<textcolor>text_dim</textcolor>
+			<focusedcolor>text_on_accent</focusedcolor>
+			<texturefocus border="16" colordiffuse="accent">common/box_r16.png</texturefocus>
+			<texturenofocus/>
+			<alttexturefocus border="16" colordiffuse="accent">common/box_r16.png</alttexturefocus>
+		</control>
+	</include>
+	<!-- Rows of the skin's own settings window. -->
+	<include name="SettingRow">
+		<width>1100</width>
+		<include>SettingRowLook</include>
+		<radioposx>1000</radioposx>
+		<radiowidth>72</radiowidth><radioheight>40</radioheight>
+		<textcolor>text</textcolor>
+	</include>
+	<include name="SettingSection">
+		<font>f_small_m</font>
+		<textoffsetx>28</textoffsetx>
+		<aligny>bottom</aligny>
+		<textcolor>accent</textcolor>
+	</include>
+	<include name="CategoryRow">
+		<param name="focused">false</param>
+		<definition>
+			<control type="image">
+				<left>0</left><top>4</top><width>440</width><height>76</height>
+				<texture border="16" colordiffuse="accent">common/box_r16.png</texture>
+				<visible>$PARAM[focused] + Control.HasFocus($PARAM[list_id])</visible>
+			</control>
+			<control type="image">
+				<left>0</left><top>4</top><width>440</width><height>76</height>
+				<texture border="16" colordiffuse="surface_hi">common/box_r16.png</texture>
+				<visible>$PARAM[focused] + !Control.HasFocus($PARAM[list_id])</visible>
+			</control>
+			<control type="label">
+				<left>24</left><top>4</top><width>48</width><height>76</height>
+				<font>ic32</font><align>center</align><aligny>center</aligny>
+				<textcolor>text_dim</textcolor>
+				<label>$INFO[ListItem.Property(icon)]</label>
+			</control>
+			<control type="label">
+				<left>92</left><top>4</top><width>330</width><height>76</height>
+				<font>f_list</font><aligny>center</aligny>
+				<textcolor>text_2</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+		</definition>
+	</include>
+	<!-- Settings hub tile. -->
+	<include name="SettingsTile">
+		<control type="group">
+			<left>14</left><top>14</top><width>329</width><height>208</height>
+			<control type="image">
+				<texture border="24" colordiffuse="surface">common/box_r24.png</texture>
+			</control>
+			<control type="image">
+				<texture border="24" colordiffuse="accent">common/box_r24.png</texture>
+				<visible>$PARAM[focused] + Control.HasFocus(9000)</visible>
+			</control>
+			<control type="label">
+				<left>32</left><top>30</top><width>80</width><height>80</height>
+				<font>ic48</font><aligny>center</aligny>
+				<textcolor>accent</textcolor>
+				<label>$INFO[ListItem.Property(icon)]</label>
+				<visible>!$PARAM[focused] | !Control.HasFocus(9000)</visible>
+			</control>
+			<control type="label">
+				<left>32</left><top>30</top><width>80</width><height>80</height>
+				<font>ic48</font><aligny>center</aligny>
+				<textcolor>text_on_accent</textcolor>
+				<label>$INFO[ListItem.Property(icon)]</label>
+				<visible>$PARAM[focused] + Control.HasFocus(9000)</visible>
+			</control>
+			<control type="label">
+				<left>32</left><top>130</top><width>270</width><height>52</height>
+				<font>f_title</font>
+				<textcolor>text</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+		</control>
+	</include>
+
+	<include name="SysInfoButton">
+		<control type="button" id="$PARAM[id]">
+			<width>440</width><height>76</height>
+			<font>f_list</font>
+			<textoffsetx>28</textoffsetx>
+			<textcolor>text_2</textcolor>
+			<focusedcolor>text_on_accent</focusedcolor>
+			<label>$LOCALIZE[$PARAM[label]]</label>
+			<texturefocus border="16" colordiffuse="accent">common/box_r16.png</texturefocus>
+			<texturenofocus/>
+		</control>
+	</include>
+	<include name="SysInfoLine">
+		<width>1200</width><height>52</height>
+		<font>f_body</font>
+		<textcolor>text_2</textcolor>
+	</include>
+	<include name="SysInfoMeter">
+		<param name="visible">true</param>
+		<definition>
+			<control type="group">
+				<top>$PARAM[top]</top>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<width>480</width><height>40</height>
+					<font>f_small</font><textcolor>text_dim</textcolor>
+					<label>$PARAM[label]</label>
+				</control>
+				<control type="progress">
+					<left>500</left><top>15</top><width>680</width><height>10</height>
+					<info>$PARAM[info]</info>
+					<texturebg border="4" colordiffuse="track">common/box_r8.png</texturebg>
+					<midtexture border="4" colordiffuse="accent">common/box_r8.png</midtexture>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<variable name="source_label">
+		<value condition="String.IsEqual(Skin.String(source),jellyfin)">$LOCALIZE[31063]</value>
+		<value condition="String.IsEqual(Skin.String(source),jellycon)">$LOCALIZE[31064]</value>
+		<value condition="String.IsEqual(Skin.String(source),library)">$LOCALIZE[31065]</value>
+		<value condition="$EXP[src_jellyfin]">$LOCALIZE[31062] ($LOCALIZE[31063])</value>
+		<value condition="$EXP[src_jellycon]">$LOCALIZE[31062] ($LOCALIZE[31064])</value>
+		<value>$LOCALIZE[31062] ($LOCALIZE[31065])</value>
+	</variable>
+	<variable name="source_hint">
+		<value condition="String.IsEqual(Skin.String(source),jellyfin) + !System.HasAddon(plugin.video.jellyfin)">[COLOR star]$LOCALIZE[31063]: $LOCALIZE[31147][/COLOR]</value>
+		<value condition="String.IsEqual(Skin.String(source),jellycon) + !System.HasAddon(plugin.video.jellycon)">[COLOR star]$LOCALIZE[31064]: $LOCALIZE[31147][/COLOR]</value>
+		<value>$LOCALIZE[31074]</value>
+	</variable>
+
+	<!-- OK / Cancel / Reset row of a settings dialog. -->
+	<include name="SettingsDialogButtons">
+		<include content="DialogButton"><param name="id" value="30"/></include>
+		<include content="DialogButton"><param name="id" value="29"/></include>
+		<include content="DialogButton"><param name="id" value="28"/></include>
+	</include>
+</includes>

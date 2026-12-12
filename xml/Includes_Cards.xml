@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Card layouts shared by home rows and library views.
+	Each card is a group whose top-left sits 14 px inside the item, leaving room
+	for the focus zoom. Params:
+	  list_id   container id (focus frame only shows while that container has focus)
+	  focused   true inside <focusedlayout>
+	  top       y of the artwork inside the item
+	  text_top  y of the title line (top + artwork height + 12)
+-->
+<includes>
+	<include name="CardFocusAnim">
+		<animation type="Focus" reversible="false" condition="$EXP[motion]">
+			<effect type="zoom" start="100" end="105" time="180" tween="cubic" easing="out" center="auto"/>
+		</animation>
+		<animation type="Unfocus" reversible="false" condition="$EXP[motion]">
+			<effect type="zoom" start="105" end="100" time="140" tween="cubic" easing="out" center="auto"/>
+		</animation>
+	</include>
+
+	<include name="CardFrame">
+		<control type="image">
+			<left>-4</left><top>-4</top><right>-4</right><bottom>-4</bottom>
+			<texture border="16" colordiffuse="accent">common/frame_r16.png</texture>
+			<visible>Control.HasFocus($PARAM[list_id])</visible>
+		</control>
+	</include>
+
+	<!-- Watched tick, unwatched-episode count and resume progress, laid over the artwork. -->
+	<!-- Type icon (or the folder/back icon) shown until, or instead of, artwork. -->
+	<include name="CardPlaceholder">
+		<control type="image">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>88</width><height>88</height>
+			<aspectratio>keep</aspectratio>
+			<texture colordiffuse="text_off">$INFO[ListItem.Icon]</texture>
+		</control>
+	</include>
+
+	<include name="CardBadges">
+		<control type="group">
+			<right>8</right><top>8</top><width>44</width><height>44</height>
+			<visible>Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</visible>
+			<control type="image">
+				<texture colordiffuse="accent">common/circle.png</texture>
+			</control>
+			<control type="label">
+				<font>ic28</font>
+				<align>center</align>
+				<textcolor>text</textcolor>
+				<label>$VAR[ic_check]</label>
+			</control>
+		</control>
+		<control type="group">
+			<right>8</right><top>8</top><width>44</width><height>44</height>
+			<visible>Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)]</visible>
+			<control type="image">
+				<texture colordiffuse="accent">common/circle.png</texture>
+			</control>
+			<control type="label">
+				<font>f_small_m</font>
+				<align>center</align>
+				<textcolor>text</textcolor>
+				<label>$INFO[ListItem.Property(UnWatchedEpisodes)]</label>
+			</control>
+		</control>
+		<control type="group">
+			<left>12</left><right>12</right><bottom>14</bottom><height>6</height>
+			<visible>Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)</visible>
+			<include>ProgressBar</include>
+		</control>
+	</include>
+
+	<include name="CardText">
+		<param name="title">$VAR[card_title]</param>
+		<param name="subtitle">$VAR[card_subtitle]</param>
+		<param name="align">center</param>
+		<definition>
+			<control type="label">
+				<include content="CardTextFocus" condition="$PARAM[focused]"/>
+				<left>14</left><top>$PARAM[text_top]</top><width>$PARAM[width]</width><height>40</height>
+				<font>f_body_m</font>
+				<align>$PARAM[align]</align>
+				<textcolor>text_2</textcolor>
+				<label>$PARAM[title]</label>
+			</control>
+			<control type="label">
+				<left>14</left><top>$PARAM[sub_top]</top><width>$PARAM[width]</width><height>34</height>
+				<font>f_small</font>
+				<align>$PARAM[align]</align>
+				<textcolor>text_dim</textcolor>
+				<label>$PARAM[subtitle]</label>
+			</control>
+		</definition>
+	</include>
+	<!-- Kodi reads the first tag of a name, so include this above the label's own colours. -->
+	<include name="CardTextFocus">
+		<scroll>true</scroll>
+		<textcolor>text</textcolor>
+		<selectedcolor>text</selectedcolor>
+	</include>
+
+	<!-- ============================================================ poster 2:3 -->
+	<include name="CardPoster">
+		<param name="focused">false</param>
+		<param name="title">$VAR[card_title]</param>
+		<param name="subtitle">$VAR[card_subtitle]</param>
+		<param name="top">78</param>
+		<param name="text_top">444</param>
+		<param name="sub_top">484</param>
+		<param name="cw">236</param>
+		<param name="ch">354</param>
+		<definition>
+			<control type="group">
+				<left>14</left><top>$PARAM[top]</top><width>$PARAM[cw]</width><height>$PARAM[ch]</height>
+				<include condition="$PARAM[focused]">CardFocusAnim</include>
+				<control type="image">
+					<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+				</control>
+				<include>CardPlaceholder</include>
+				<control type="image">
+					<aspectratio>scale</aspectratio>
+					<fadetime>150</fadetime>
+					<texture background="true" diffuse="masks/poster.png">$VAR[art_poster]</texture>
+				</control>
+				<include>CardBadges</include>
+				<include content="CardFrame" condition="$PARAM[focused]">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+			</control>
+			<include content="CardText">
+				<param name="title" value="$PARAM[title]"/>
+				<param name="subtitle" value="$PARAM[subtitle]"/>
+				<param name="focused" value="$PARAM[focused]"/>
+				<param name="text_top" value="$PARAM[text_top]"/>
+				<param name="sub_top" value="$PARAM[sub_top]"/>
+				<param name="width" value="$PARAM[cw]"/>
+			</include>
+		</definition>
+	</include>
+
+	<!-- ============================================================ landscape 16:9 -->
+	<include name="CardLandscape">
+		<param name="focused">false</param>
+		<param name="title">$VAR[card_title]</param>
+		<param name="subtitle">$VAR[card_subtitle]</param>
+		<param name="top">78</param>
+		<param name="text_top">315</param>
+		<param name="sub_top">355</param>
+		<param name="cw">400</param>
+		<param name="ch">225</param>
+		<definition>
+			<control type="group">
+				<left>14</left><top>$PARAM[top]</top><width>$PARAM[cw]</width><height>$PARAM[ch]</height>
+				<include condition="$PARAM[focused]">CardFocusAnim</include>
+				<control type="image">
+					<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+				</control>
+				<include>CardPlaceholder</include>
+				<control type="label">
+					<left>20</left><right>20</right>
+					<font>f_body_m</font>
+					<align>center</align>
+					<textcolor>text_dim</textcolor>
+					<label>$VAR[card_title]</label>
+				</control>
+				<control type="image">
+					<aspectratio>scale</aspectratio>
+					<fadetime>150</fadetime>
+					<texture background="true" diffuse="masks/landscape.png">$VAR[art_landscape]</texture>
+				</control>
+				<include>CardBadges</include>
+				<include content="CardFrame" condition="$PARAM[focused]">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+			</control>
+			<include content="CardText">
+				<param name="title" value="$PARAM[title]"/>
+				<param name="subtitle" value="$PARAM[subtitle]"/>
+				<param name="focused" value="$PARAM[focused]"/>
+				<param name="text_top" value="$PARAM[text_top]"/>
+				<param name="sub_top" value="$PARAM[sub_top]"/>
+				<param name="width" value="$PARAM[cw]"/>
+			</include>
+		</definition>
+	</include>
+
+	<!-- ============================================================ square 1:1 -->
+	<include name="CardSquare">
+		<param name="focused">false</param>
+		<param name="title">$VAR[card_title]</param>
+		<param name="subtitle">$VAR[card_subtitle]</param>
+		<param name="top">78</param>
+		<param name="text_top">326</param>
+		<param name="sub_top">366</param>
+		<param name="cw">236</param>
+		<definition>
+			<control type="group">
+				<left>14</left><top>$PARAM[top]</top><width>$PARAM[cw]</width><height>$PARAM[cw]</height>
+				<include condition="$PARAM[focused]">CardFocusAnim</include>
+				<control type="image">
+					<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+				</control>
+				<include>CardPlaceholder</include>
+				<control type="image">
+					<centerleft>50%</centerleft><centertop>50%</centertop><width>96</width><height>96</height>
+					<texture colordiffuse="text_off">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="image">
+					<aspectratio>scale</aspectratio>
+					<fadetime>150</fadetime>
+					<texture background="true" diffuse="masks/square.png">$VAR[art_square]</texture>
+				</control>
+				<include content="CardFrame" condition="$PARAM[focused]">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+			</control>
+			<include content="CardText">
+				<param name="title" value="$PARAM[title]"/>
+				<param name="subtitle" value="$PARAM[subtitle]"/>
+				<param name="focused" value="$PARAM[focused]"/>
+				<param name="text_top" value="$PARAM[text_top]"/>
+				<param name="sub_top" value="$PARAM[sub_top]"/>
+				<param name="width" value="$PARAM[cw]"/>
+			</include>
+		</definition>
+	</include>
+
+	<!-- ============================================================ library tile -->
+	<!-- "My Media": library artwork, or a tinted tile with the collection-type glyph. -->
+	<include name="CardLibrary">
+		<param name="focused">false</param>
+		<definition>
+			<control type="group">
+				<left>14</left><top>78</top><width>400</width><height>225</height>
+				<include condition="$PARAM[focused]">CardFocusAnim</include>
+				<control type="image">
+					<texture border="12" colordiffuse="FF1E3A4A">common/box_r12.png</texture>
+				</control>
+				<control type="label">
+					<font>ic96</font>
+					<align>center</align>
+					<textcolor>80FFFFFF</textcolor>
+					<label>$VAR[library_glyph]</label>
+				</control>
+				<control type="image">
+					<aspectratio>scale</aspectratio>
+					<fadetime>150</fadetime>
+					<texture background="true" diffuse="masks/landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+				</control>
+				<include content="CardFrame" condition="$PARAM[focused]">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+			</control>
+			<control type="label">
+				<include content="CardTextFocus" condition="$PARAM[focused]"/>
+				<left>14</left><top>315</top><width>400</width><height>40</height>
+				<font>f_body_m</font>
+				<align>center</align>
+				<textcolor>text_2</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+		</definition>
+	</include>
+</includes>

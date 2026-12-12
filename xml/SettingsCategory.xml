@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kodi's own settings sections (Player, Media, Interface, Services, System, PVR, Games). -->
+<window>
+	<defaultcontrol always="true">3</defaultcontrol>
+	<backgroundcolor>FF101010</backgroundcolor>
+	<controls>
+		<include>Background</include>
+		<include content="TopBar"><param name="title" value="$LOCALIZE[31013]"/><param name="buttons" value="false"/></include>
+		<control type="label" id="2">
+			<left>80</left><top>110</top><width>1000</width><height>56</height>
+			<font>f_section</font><textcolor>text</textcolor>
+		</control>
+		<control type="group">
+			<left>80</left><top>190</top>
+			<include>Anim_WindowFade</include>
+			<control type="grouplist" id="3">
+				<left>0</left><top>0</top><width>440</width><height>690</height>
+				<itemgap>4</itemgap>
+				<onright>5</onright>
+				<ondown>20</ondown>
+			</control>
+			<control type="button" id="20">
+				<left>0</left><top>720</top><width>440</width><height>72</height>
+				<include>DialogButtonLook</include>
+				<font>f_small_m</font>
+				<onup>3</onup><onright>5</onright>
+			</control>
+			<control type="image">
+				<left>500</left><top>0</top><width>2</width><height>800</height>
+				<texture colordiffuse="divider">common/white.png</texture>
+			</control>
+			<control type="grouplist" id="5">
+				<left>540</left><top>0</top><width>1180</width><height>660</height>
+				<itemgap>0</itemgap>
+				<pagecontrol>60</pagecontrol>
+				<onleft>3</onleft><onright>60</onright>
+			</control>
+			<control type="group">
+				<left>1740</left><top>10</top><height>640</height>
+				<include>Scrollbar</include>
+			</control>
+			<control type="image">
+				<left>540</left><top>680</top><width>1180</width><height>2</height>
+				<texture colordiffuse="divider">common/white.png</texture>
+			</control>
+			<control type="textbox" id="6">
+				<left>568</left><top>700</top><width>1130</width><height>110</height>
+				<font>f_small</font><textcolor>text_dim</textcolor>
+			</control>
+			<include content="SettingsTemplates"><param name="width" value="1180"/><param name="radiox" value="1080"/></include>
+			<include content="SettingsCategoryTemplate"><param name="width" value="440"/></include>
+		</control>
+	</controls>
+</window>

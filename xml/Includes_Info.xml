@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Video info dialog (Jellyfin item details page). -->
+<includes>
+	<!-- Rows below the details. Paths are empty unless they apply, so rows stay hidden. -->
+	<variable name="info_seasons_path">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.DBID)">videodb://tvshows/titles/$INFO[ListItem.DBID]/</value>
+	</variable>
+	<variable name="info_episodes_path">
+		<value condition="[String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.TvShowDBID) + !String.IsEmpty(ListItem.Season)">videodb://tvshows/titles/$INFO[ListItem.TvShowDBID]/$INFO[ListItem.Season]/</value>
+	</variable>
+	<variable name="info_set_path">
+		<value condition="String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.SetId,0)">videodb://movies/sets/$INFO[ListItem.SetId]/</value>
+	</variable>
+
+	<!--
+		Library rows. A content list keeps its old items when its path turns empty,
+		so each row is also gated by the condition its path was built from.
+		Kodi refuses to open a window under a modal dialog, so clicks close it first.
+	-->
+	<include name="InfoRowHeader">
+		<control type="group" id="$PARAM[id]0">
+			<left>0</left><top>0</top><width>1920</width><height>1</height>
+			<visible>$PARAM[condition] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+			<control type="label">
+				<left>80</left><top>10</top><width>1500</width><height>56</height>
+				<font>f_section</font>
+				<textcolor>text</textcolor>
+				<label>$PARAM[label]</label>
+			</control>
+		</control>
+	</include>
+	<include name="InfoRowList">
+		<left>66</left><top>0</top><width>1854</width>
+		<orientation>horizontal</orientation>
+		<visible>$PARAM[condition] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+		<scrolltime tween="cubic" easing="out">320</scrolltime>
+		<onclick>Dialog.Close(all,true)</onclick>
+		<onclick>$PARAM[onclick]</onclick>
+		<content target="videos">$PARAM[path]</content>
+	</include>
+	<include name="InfoRowPoster">
+		<include content="InfoRowHeader">
+			<param name="id" value="$PARAM[id]"/><param name="label" value="$PARAM[label]"/>
+			<param name="condition" value="$PARAM[condition]"/>
+		</include>
+		<control type="list" id="$PARAM[id]">
+			<height>530</height>
+			<include content="InfoRowList">
+				<param name="id" value="$PARAM[id]"/><param name="path" value="$PARAM[path]"/>
+				<param name="condition" value="$PARAM[condition]"/><param name="onclick" value="$PARAM[onclick]"/>
+			</include>
+			<itemlayout width="264" height="530">
+				<include content="CardPoster"><param name="list_id" value="$PARAM[id]"/></include>
+			</itemlayout>
+			<focusedlayout width="264" height="530">
+				<include content="CardPoster"><param name="list_id" value="$PARAM[id]"/><param name="focused" value="true"/></include>
+			</focusedlayout>
+		</control>
+	</include>
+	<include name="InfoRowLandscape">
+		<include content="InfoRowHeader">
+			<param name="id" value="$PARAM[id]"/><param name="label" value="$PARAM[label]"/>
+			<param name="condition" value="$PARAM[condition]"/>
+		</include>
+		<control type="list" id="$PARAM[id]">
+			<height>405</height>
+			<include content="InfoRowList">
+				<param name="id" value="$PARAM[id]"/><param name="path" value="$PARAM[path]"/>
+				<param name="condition" value="$PARAM[condition]"/><param name="onclick" value="$PARAM[onclick]"/>
+			</include>
+			<itemlayout width="428" height="405">
+				<include content="CardLandscape"><param name="list_id" value="$PARAM[id]"/></include>
+			</itemlayout>
+			<focusedlayout width="428" height="405">
+				<include content="CardLandscape"><param name="list_id" value="$PARAM[id]"/><param name="focused" value="true"/></include>
+			</focusedlayout>
+		</control>
+	</include>
+	<expression name="info_has_seasons">String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.DBID)</expression>
+	<expression name="info_has_episodes">[String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.TvShowDBID) + !String.IsEmpty(ListItem.Season)</expression>
+	<expression name="info_has_set">String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.SetId,0)</expression>
+	<variable name="info_episodes_label">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$LOCALIZE[31131]$INFO[ListItem.Season, $LOCALIZE[20373] ]</value>
+		<value>$LOCALIZE[31027]</value>
+	</variable>
+	<variable name="info_cast_label">
+		<value condition="String.IsEqual(ListItem.DBType,set)">$LOCALIZE[31015]</value>
+		<value>$LOCALIZE[31028]</value>
+	</variable>
+
+	<variable name="info_overline">
+		<value condition="String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.TVShowTitle]</value>
+		<value condition="String.IsEqual(ListItem.DBType,musicvideo)">$INFO[ListItem.Artist]</value>
+	</variable>
+	<variable name="info_title">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="info_primary">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode,:E]$INFO[ListItem.Premiered,  •  ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Property(TotalEpisodes),, $LOCALIZE[31027]]$INFO[ListItem.Property(UnWatchedEpisodes),  •  , $LOCALIZE[31045]]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Property(TotalSeasons),  •  , $LOCALIZE[31026]]$INFO[ListItem.Property(TotalEpisodes),  •  , $LOCALIZE[31027]]</value>
+		<value>$INFO[ListItem.Year]</value>
+	</variable>
+	<expression name="info_is_folder">String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)</expression>
+	<variable name="info_button_hint">
+		<value condition="Control.HasFocus(11)">$LOCALIZE[31032]</value>
+		<value condition="Control.HasFocus(14)">$LOCALIZE[31043]</value>
+		<value condition="Control.HasFocus(15)">$LOCALIZE[31044]</value>
+		<value condition="ControlGroup(5101).HasFocus()">$LOCALIZE[31130]</value>
+		<value condition="Control.HasFocus(5110)">$INFO[ListItem.Set]</value>
+		<value condition="Control.HasFocus(6)">$LOCALIZE[184]</value>
+	</variable>
+
+	<variable name="info_resolution">
+		<value condition="String.IsEqual(ListItem.VideoResolution,4K) | String.IsEqual(ListItem.VideoResolution,8K)">$INFO[ListItem.VideoResolution]</value>
+		<value condition="String.IsEqual(ListItem.VideoResolution,1080) | String.IsEqual(ListItem.VideoResolution,720)">$INFO[ListItem.VideoResolution,,p]</value>
+		<value>SD</value>
+	</variable>
+	<variable name="info_videocodec">
+		<value condition="String.IsEqual(ListItem.VideoCodec,hevc) | String.IsEqual(ListItem.VideoCodec,h265)">HEVC</value>
+		<value condition="String.IsEqual(ListItem.VideoCodec,h264) | String.IsEqual(ListItem.VideoCodec,avc1)">H.264</value>
+		<value condition="String.IsEqual(ListItem.VideoCodec,av1)">AV1</value>
+		<value condition="String.IsEqual(ListItem.VideoCodec,vp9)">VP9</value>
+		<value condition="String.IsEqual(ListItem.VideoCodec,mpeg2video)">MPEG-2</value>
+		<value>$INFO[ListItem.VideoCodec]</value>
+	</variable>
+	<variable name="info_audiocodec">
+		<value condition="String.IsEqual(ListItem.AudioCodec,truehd)">TrueHD</value>
+		<value condition="String.StartsWith(ListItem.AudioCodec,dtshd)">DTS-HD</value>
+		<value condition="String.IsEqual(ListItem.AudioCodec,dts)">DTS</value>
+		<value condition="String.IsEqual(ListItem.AudioCodec,eac3)">E-AC3</value>
+		<value condition="String.IsEqual(ListItem.AudioCodec,ac3)">AC3</value>
+		<value condition="String.IsEqual(ListItem.AudioCodec,aac)">AAC</value>
+		<value condition="String.IsEqual(ListItem.AudioCodec,flac)">FLAC</value>
+		<value condition="String.IsEqual(ListItem.AudioCodec,opus)">Opus</value>
+		<value condition="String.IsEqual(ListItem.AudioCodec,mp3)">MP3</value>
+		<value>$INFO[ListItem.AudioCodec]</value>
+	</variable>
+	<variable name="info_audio">
+		<value condition="Integer.IsEqual(ListItem.AudioChannels,8)">$VAR[info_audiocodec] 7.1</value>
+		<value condition="Integer.IsEqual(ListItem.AudioChannels,6)">$VAR[info_audiocodec] 5.1</value>
+		<value condition="Integer.IsEqual(ListItem.AudioChannels,2)">$VAR[info_audiocodec] $LOCALIZE[31134]</value>
+		<value>$VAR[info_audiocodec]</value>
+	</variable>
+
+	<!-- Small outlined tag: rating certificate, resolution, codecs. -->
+	<include name="InfoTag">
+		<control type="button">
+			<width>auto</width><height>40</height>
+			<font>f_tiny_m</font>
+			<textoffsetx>14</textoffsetx>
+			<align>center</align><aligny>center</aligny>
+			<textcolor>text_2</textcolor>
+			<disabledcolor>text_2</disabledcolor>
+			<texturenofocus border="8" colordiffuse="divider">common/box_r8.png</texturenofocus>
+			<texturefocus border="8" colordiffuse="divider">common/box_r8.png</texturefocus>
+			<enable>false</enable>
+			<label>$PARAM[label]</label>
+			<visible>!String.IsEmpty($PARAM[info])</visible>
+		</control>
+	</include>
+
+	<!--
+		Buttons sit in groups (icon over button), and Kodi only follows the focused
+		control's own navigation, so each button names its neighbour groups; hidden
+		groups are skipped through the grouplist's own chain.
+	-->
+	<include name="InfoButtonsDown">
+		<ondown condition="Control.IsVisible(51)">51</ondown>
+		<ondown condition="!Control.IsVisible(51) + Control.IsVisible(52)">52</ondown>
+		<ondown condition="!Control.IsVisible(51) + !Control.IsVisible(52) + Control.IsVisible(50)">50</ondown>
+		<ondown condition="!Control.IsVisible(51) + !Control.IsVisible(52) + !Control.IsVisible(50)">53</ondown>
+	</include>
+
+	<!-- Primary pill (icon + label) for Resume / Play. -->
+	<include name="InfoPrimaryButton">
+		<control type="group" id="$PARAM[group_id]">
+			<width>$PARAM[width]</width><height>80</height>
+			<visible>$PARAM[visible]</visible>
+			<control type="button" id="$PARAM[id]">
+				<width>$PARAM[width]</width><height>80</height>
+				<font>f_list_m</font>
+				<textoffsetx>86</textoffsetx>
+				<textwidth>$PARAM[textwidth]</textwidth>
+				<aligny>center</aligny>
+				<textcolor>text</textcolor>
+				<focusedcolor>bg</focusedcolor>
+				<texturenofocus border="32" colordiffuse="$PARAM[color]">common/box_r32.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="text">common/box_r32.png</texturefocus>
+				<label>$PARAM[label]</label>
+				<onleft>$PARAM[prev]</onleft>
+				<onright>$PARAM[next]</onright>
+				<onup>noop</onup>
+				<include>InfoButtonsDown</include>
+			</control>
+			<control type="label">
+				<left>26</left><top>0</top><width>48</width><height>80</height>
+				<font>ic40</font>
+				<align>center</align><aligny>center</aligny>
+				<textcolor>text</textcolor>
+				<label>$PARAM[icon]</label>
+				<visible>!Control.HasFocus($PARAM[id])</visible>
+			</control>
+			<control type="label">
+				<left>26</left><top>0</top><width>48</width><height>80</height>
+				<font>ic40</font>
+				<align>center</align><aligny>center</aligny>
+				<textcolor>bg</textcolor>
+				<label>$PARAM[icon]</label>
+				<visible>Control.HasFocus($PARAM[id])</visible>
+			</control>
+		</control>
+	</include>
+
+	<!-- Round icon button; its name shows under the row while focused. -->
+	<include name="InfoRoundButton">
+		<param name="onclick">noop</param>
+		<param name="onclick2">noop</param>
+		<definition>
+			<control type="group" id="$PARAM[group_id]">
+				<width>80</width><height>80</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="button" id="$PARAM[id]">
+					<width>80</width><height>80</height>
+					<label></label>
+					<texturenofocus colordiffuse="surface_top">common/circle.png</texturenofocus>
+					<texturefocus colordiffuse="text">common/circle.png</texturefocus>
+					<onclick>$PARAM[onclick]</onclick>
+					<onclick>$PARAM[onclick2]</onclick>
+					<onleft>$PARAM[prev]</onleft>
+					<onright>$PARAM[next]</onright>
+					<onup>noop</onup>
+					<include>InfoButtonsDown</include>
+				</control>
+				<control type="label">
+					<width>80</width><height>80</height>
+					<font>ic40</font>
+					<align>center</align><aligny>center</aligny>
+					<textcolor>text</textcolor>
+					<label>$PARAM[icon]</label>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="label">
+					<width>80</width><height>80</height>
+					<font>ic40</font>
+					<align>center</align><aligny>center</aligny>
+					<textcolor>bg</textcolor>
+					<label>$PARAM[icon]</label>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="InfoCredit">
+		<control type="label">
+			<width>1240</width><height>42</height>
+			<font>f_small</font>
+			<textcolor>text_2</textcolor>
+			<label>[COLOR text_dim]$LOCALIZE[$PARAM[title]][/COLOR]   $INFO[$PARAM[info]]</label>
+			<visible>!String.IsEmpty($PARAM[info])</visible>
+		</control>
+	</include>
+
+	<!-- Cast list (or movies of a set): filled by Kodi into container 50. -->
+	<include name="InfoCastRow">
+		<control type="group" id="500">
+			<left>0</left><top>0</top><width>1920</width><height>1</height>
+			<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+			<control type="label">
+				<left>80</left><top>10</top><width>1500</width><height>56</height>
+				<font>f_section</font>
+				<textcolor>text</textcolor>
+				<label>$VAR[info_cast_label]</label>
+			</control>
+		</control>
+		<control type="list" id="50">
+			<left>66</left><top>0</top><width>1854</width><height>520</height>
+			<orientation>horizontal</orientation>
+			<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+			<scrolltime tween="cubic" easing="out">320</scrolltime>
+			<itemlayout width="236" height="520">
+				<include content="CardPoster">
+					<param name="list_id" value="50"/>
+					<param name="cw" value="208"/><param name="ch" value="312"/>
+					<param name="text_top" value="402"/><param name="sub_top" value="440"/>
+					<param name="title" value="$INFO[ListItem.Label]"/>
+					<param name="subtitle" value="$VAR[info_cast_subtitle]"/>
+				</include>
+			</itemlayout>
+			<focusedlayout width="236" height="520">
+				<include content="CardPoster">
+					<param name="list_id" value="50"/><param name="focused" value="true"/>
+					<param name="cw" value="208"/><param name="ch" value="312"/>
+					<param name="text_top" value="402"/><param name="sub_top" value="440"/>
+					<param name="title" value="$INFO[ListItem.Label]"/>
+					<param name="subtitle" value="$VAR[info_cast_subtitle]"/>
+				</include>
+			</focusedlayout>
+		</control>
+	</include>
+	<variable name="info_cast_subtitle">
+		<value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
+		<value>$INFO[ListItem.Year]</value>
+	</variable>
+</includes>

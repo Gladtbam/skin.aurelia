@@ -1,0 +1,230 @@
+# Aurelia
+
+[English](README.md) | 简体中文
+
+> [!IMPORTANT]
+> Aurelia 仍处于早期开发阶段（0.1.0 版）：可能有 bug，部分窗口[尚未实现](#尚未实现)，皮肤设置也可能在版本之间变化。目前只在 Kodi 21.3（macOS）上测试过。
+
+一款适用于 Kodi 21（Omega）/ Kodi 22（Piers）的皮肤，外观接近 Jellyfin 网页端：深色背景、横向海报行、强调色 `#00A4DC`。
+支持 **Jellyfin for Kodi**（`plugin.video.jellyfin`）、**JellyCon**（`plugin.video.jellycon`），也可以只用 Kodi 本地媒体库。
+
+皮肤从零编写，不是 Estuary 的分支，所有贴图都由脚本生成。
+名字取自海月水母的属名 *Aurelia*，呼应 Jellyfin 名字里的 jelly（水母）。
+
+| 插件 | ID | 说明 |
+|---|---|---|
+| Aurelia | `skin.aurelia` | 皮肤本体（1920×1080，`xbmc.gui` 5.17.0） |
+| Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK 常规 / 中等 / 粗体，随皮肤一起安装 |
+| Aurelia Repository | `repository.aurelia` | 插件仓库，负责安装和更新上面两个插件 |
+
+## 功能
+
+- **Jellyfin 风格的首页**：顶栏（搜索、收藏、设置、电源、时钟）加横向行：
+  - 我的媒体
+  - 继续观看、下一集
+  - 最新电影、最新剧集
+  - 收藏、收藏的剧集
+  - 为你推荐、最新音乐
+
+  获得焦点的条目的背景图会淡入作为背景；每一行都可以单独隐藏。
+- **可选内容来源**（皮肤设置 → 常规 → 内容来源）：
+  - **自动**（默认）：装了 Jellyfin for Kodi 就用它，否则用 JellyCon，再否则用 Kodi 媒体库。
+  - **Jellyfin for Kodi**：各行读取同步到 Kodi 的数据库，"我的媒体"列出插件同步的媒体库。
+  - **JellyCon**：各行使用 JellyCon 的 `WIDGET_CONTENT` 小部件，搜索打开 JellyCon 自己的搜索。
+  - **仅 Kodi 媒体库**。
+- **媒体视图**：海报、列表、详情列表、缩略图、方形（音乐）。顶栏胶囊按钮可以切换视图、排序字段、排序方向和筛选。
+- **详情页**：电影 / 剧集 / 音乐详情，带标签、演职员行，以及版本 / 花絮管理。
+- **播放**：
+  - OSD 控制条：进度条、章节、音轨 / 字幕快速切换、书签。
+  - 拖动进度时显示进度条，暂停时显示暂停图标。
+  - 播放中 5 秒后自动隐藏 OSD；暂停或打开子对话框时保持显示，也可以关闭自动隐藏。
+- **搜索窗口**（`Custom_1107_Search.xml`）：用智能播放列表查询，同时搜索电影、剧集、单集和音乐视频。
+- **完整的系统窗口和对话框**：
+  - 设置、插件浏览器与详情、文件管理器、媒体源、智能播放列表、配置文件。
+  - 屏幕校准、事件日志、键盘与数字键盘、选择 / 确认 / 进度对话框、颜色选择、滑块等。
+- **字体**：
+  - Noto Sans CJK：泛 CJK，完整覆盖中日韩，带真正的常规 / 中等 / 粗体三个字重。字体作为独立插件发布，皮肤更新时不用重新下载字体（皮肤约 1.4 MB，字体约 22 MB）。
+  - Material Symbols Rounded 图标（实心与线框），包含在皮肤里。
+- **界面语言**：英文、简体中文。
+
+## 运行要求
+
+- Kodi 21.x Omega 或 Kodi 22 Piers。Kodi 22 通过向下兼容的 ABI 接受 `xbmc.gui` 5.17.0 依赖。
+- 可选：[Jellyfin for Kodi](https://github.com/jellyfin/jellyfin-kodi) 或 [JellyCon](https://github.com/jellyfin/jellycon)。两个都没装时，皮肤设置的"插件"页会提供安装按钮。
+
+## 安装
+
+### 通过仓库安装（推荐）
+
+仓库就是 GitHub Pages 上的一个网页目录：<https://gladtbam.github.io/skin.aurelia/>，Kodi 可以把它当作文件源。
+
+1. **设置 → 文件管理 → 添加源**：选中 `<无>`，输入 `https://gladtbam.github.io/skin.aurelia/`，源名称填 `Aurelia`，确定。
+2. **设置 → 插件 → 从 zip 文件安装 → Aurelia**，选择 `repository.aurelia-x.y.z.zip`。
+   第一次操作时 Kodi 会提示允许 **未知来源**：允许之后再重复这一步。
+3. **从库安装 → Aurelia Repository → 界面外观 → 皮肤 → Aurelia → 安装**。
+   Kodi 会把 **Aurelia Fonts** 作为依赖一起装上，然后询问是否切换到这个皮肤。
+
+之后皮肤和字体都会像官方仓库里的插件一样自动更新。
+
+### 不使用仓库
+
+在同一个源里分别进入 `resource.font.aurelia/` 和 `skin.aurelia/`，用 **从 zip 文件安装** 装两个 zip。
+**必须先装字体。** 缺少依赖、又没有已安装的仓库能提供它时，Kodi 会拒绝安装皮肤。用这种方式安装的插件不会自动更新。
+
+### 开发（软链接）
+
+把皮肤和字体插件链接到 Kodi 的插件目录。
+
+macOS：
+
+```bash
+ln -s "$PWD" ~/Library/Application\ Support/Kodi/addons/skin.aurelia
+```
+
+```bash
+ln -s "$PWD/addons/resource.font.aurelia" ~/Library/Application\ Support/Kodi/addons/resource.font.aurelia
+```
+
+Linux 的目录是 `~/.kodi/addons/`。重启 Kodi 后在 **插件 → 我的插件** 里启用两者：字体在 **界面外观 → 字体**，皮肤在 **界面外观 → 皮肤**。
+字体插件也可以直接从仓库安装，不用链接。修改 XML 时，给某个按键绑定 `ReloadSkin()`，就能不重启 Kodi 直接重载皮肤。
+
+## 发布仓库（GitHub Pages）
+
+每次推送到 `main`，`.github/workflows/publish.yml` 都会用 `tools/build_repo.py` 生成仓库，并通过 GitHub Pages 发布。
+
+- **一次性设置**：在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
+- **地址**：工作流会把站点的实际地址传给 `build_repo.py`，仓库插件里写的就是这个地址；使用自定义域名也一样。
+  用户装上仓库插件后，地址就固定在里面了，所以发布之后不要再更换站点地址。
+- **发布更新**：只有 `version` 变大，Kodi 才会更新插件。
+  - 改了皮肤：调高 `addon.xml` 里的 `version`。
+  - 改了字体：调高 `addons/resource.font.aurelia/addon.xml`。目前用 2.4.x 对应 Noto Sans CJK 2.004，只改打包时调最后一位。如果皮肤需要新字体，皮肤里 `<import addon="resource.font.aurelia" …/>` 的版本号也要一起调高。
+  - 改仓库插件本身（很少需要）：调高 `addons/repository.aurelia/addon.xml`。
+- **站点结构**：
+
+  ```
+  index.html                          目录页（Kodi 和浏览器都读它）
+  addons.xml, addons.xml.md5          仓库索引
+  repository.aurelia-1.0.0.zip      放在顶层的副本，方便"从 zip 文件安装"
+  <id>/<id>-<version>.zip             各插件的 zip，旁边各有一个 .sha256
+  <id>/icon.png, <id>/resources/…     Kodi 插件浏览器里显示的图标和背景图
+  ```
+
+- **本地预览**：
+
+  ```bash
+  python3 tools/build_repo.py --out build/repo --base-url http://127.0.0.1:8000/
+  ```
+
+  然后用支持 HTTP Range 请求的服务器提供 `build/repo`：Kodi 读取 zip 时会用到 Range，而 Python 自带的 `http.server` 不支持。最后在 Kodi 里把 `http://127.0.0.1:8000/` 添加为源。
+
+## 皮肤设置
+
+| 页面 | 设置 | 皮肤变量 |
+|---|---|---|
+| 常规 | 内容来源 | `Skin.String(source)`：空 / `jellyfin` / `jellycon` / `library` |
+| 常规 | 显示时钟 | `hide_clock` |
+| 常规 | 媒体库显示背景图 | `views_no_backdrop` |
+| 常规 | 减少动画 | `reduce_motion` |
+| 首页 | 首页显示背景图、逐行显示 / 隐藏 | `home_no_backdrop`、`hide_row_<id>` |
+| 播放 | 显示暂停图标、自动隐藏播放控制条 | `osd_no_pause_icon`、`osd_no_autoclose` |
+| 插件 | Jellyfin for Kodi / JellyCon 的设置、同步、切换用户、清除缓存等 | — |
+
+## 目录结构
+
+```
+addon.xml                         皮肤清单（skin.aurelia）
+xml/                              皮肤窗口与 include（Includes_*.xml、Variables.xml、Defaults.xml …）
+colors/defaults.xml               配色（强调色 #00A4DC）
+fonts/                            Material Symbols（静态 TTF）
+media/                            贴图（脚本生成）
+resources/                        皮肤图标与背景图（脚本生成）
+language/                         en_gb / zh_cn 字符串
+playlists/                        首页各行用到的智能播放列表
+addons/resource.font.aurelia/   字体插件：resources/NotoSansCJKsc-{Regular,Medium,Bold}.ttf
+addons/repository.aurelia/      仓库插件
+tools/                            生成与打包脚本
+.github/workflows/publish.yml     生成仓库并通过 GitHub Pages 发布
+```
+
+### 生成与打包脚本
+
+部分文件由脚本生成。要修改它们，请改脚本后重新运行，不要直接改输出文件。
+
+| 脚本 | 生成内容 |
+|---|---|
+| `tools/gen_xml.py` | `Font.xml`、`Includes_Icons.xml`、`Includes_Libraries.xml`、`language/*/strings.po` |
+| `tools/gen_windows.py` | `DialogKeyboard.xml`、`DialogNumeric.xml`、`SkinSettings.xml`（网格状、手写导航很繁琐的窗口） |
+| `tools/gen_media.py` | `media/` 下的全部贴图，以及三个插件的图标和背景图（需要 Pillow） |
+| `tools/build_fonts.py` | `fonts/` 里的图标字体，以及字体插件里的 CJK 字体（需要 fontTools 和 skia-pathops，详见下文） |
+| `tools/build_repo.py` | 仓库站点：zip、`addons.xml`、校验文件、目录页（只用 Python 标准库） |
+
+```bash
+python3 tools/gen_xml.py
+```
+
+```bash
+python3 tools/gen_windows.py
+```
+
+```bash
+python3 tools/gen_media.py
+```
+
+`build_fonts.py` 以官方字体为输入：
+
+- [Material Symbols](https://github.com/google/material-design-icons/tree/master/variablefont)：`MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf`
+- [Noto Sans CJK](https://github.com/notofonts/noto-cjk/tree/main/Sans/Variable/TTF)：`Sans/Variable/TTF/NotoSansCJKsc-VF.ttf`
+
+```bash
+python3 tools/build_fonts.py icons 'MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf'
+```
+
+```bash
+python3 tools/build_fonts.py cjk NotoSansCJKsc-VF.ttf
+```
+
+Kodi 如何处理字体，以及字体为什么这样制作：
+
+- **皮肤按文件名选字体。** `Font.xml` 里每个字体都指定一个 `.ttf` 文件。Kodi 打开文件后只用默认实例，从不设置可变字体的轴。`<style>bold</style>` 是把轮廓加粗的伪粗体。
+- **Material Symbols**：固化为实心和线框两个静态实例，皮肤按码位引用图标。固化时会合并互相重叠的轮廓，否则 FreeType 会在重叠处画出细缝。
+- **Noto Sans CJK**：
+  - 静态版只有 CFF 轮廓的 `.otf`，Kodi 21 能加载但一个字也画不出来。
+  - 唯一的 TrueType 版是可变字体，默认实例又是最细的 Thin。
+  - 所以把可变字体固化成常规、中等、粗体三个文件，每个约 13 MB，三个加起来和可变字体本身差不多大。Kodi 用不到的排版特性同时去掉。
+- **Kodi 查找字体文件的顺序**：先找皮肤的 `fonts/`，再找 `special://home/media/Fonts/` 和 `special://xbmc/media/Fonts/`，最后找每个已安装的 `kodi.resource.font` 插件的 `resources/` 目录。皮肤就是这样找到独立字体插件里的字体的。
+
+## 开发中总结的 Kodi 注意事项
+
+这些坑在开发中遇到过，很容易再踩。
+
+### 皮肤
+
+- **同名标签只认第一个。** 一个控件里有两个同名标签时，Kodi 只读第一个，所以覆盖值必须写在 `<include>` **之前**。
+- **标签里的数字。** 纯数字的 `<label>` 会被当成字符串编号；要显示数字本身，用 `$NUMBER[1]`。
+- **grouplist 子控件的 id。** `grouplist` 里夹在可获得焦点控件之间的子控件都需要 `id`，标签、图片也不例外；缺了 id 会切断上下导航链。
+- **空容器和隐藏容器。** 空容器不能获得焦点，Kodi 也不会刷新隐藏的列表。需要在隐藏状态下加载的列表，要用 `<visible allowhiddenfocus="true">`。
+- **滑块。**
+  - 默认方向是垂直。
+  - 圆点按"控件高度 ÷ 轨道贴图高度"缩放，所以轨道贴图和圆点等高（`media/slider/bar.png`）。
+
+### 通过 HTTP 提供插件
+
+- **链接文字。** Kodi 只认链接文字和 `href` 完全相同的链接；文件夹以 `/` 结尾，链接后面还必须跟着一些文字。
+- **目录页必须列全。** Kodi 列出过一个目录后，凡是不在列表里的文件都直接当作不存在：这是目录缓存，根本不发请求。所以每个 `index.html` 都列出目录里的*全部*文件，包括 `addons.xml.md5` 和 `.sha256`。否则用户浏览过这个源之后，仓库更新或插件下载就会失败。
+- **Range 请求。** Kodi 用 HTTP Range 请求读取 zip。GitHub Pages 支持，Python 的 `http.server` 不支持。
+
+## 尚未实现
+
+- 天气（`MyWeather.xml`）
+- 游戏（`GameOSD`、`DialogGameControllers`）
+- PVR / 直播电视窗口
+
+测试环境为 Kodi 21.3（macOS），Kodi 22 还没有在真机上测过。
+
+## 许可证
+
+- 皮肤代码与贴图：GPL-2.0-or-later（[`LICENSE`](LICENSE)）。
+- Noto Sans CJK：SIL Open Font License 1.1（`addons/resource.font.aurelia/LICENSE.txt`）。
+- Material Symbols：Apache License 2.0（`fonts/MaterialSymbols-LICENSE.txt`）。
+
+本项目与 Jellyfin 项目无关，提到 "Jellyfin" 只是为了说明它适配的插件。

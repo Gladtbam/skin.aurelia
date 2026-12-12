@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<backgroundcolor>FF101010</backgroundcolor>
+	<controls>
+		<include>Background</include>
+		<include content="Backdrop">
+			<param name="image" value="$VAR[art_fanart]"/>
+			<param name="visible" value="!Skin.HasSetting(home_no_backdrop)"/>
+		</include>
+
+		<control type="grouplist" id="9000">
+			<left>0</left><top>110</top><width>1920</width><height>970</height>
+			<orientation>vertical</orientation>
+			<usecontrolcoords>true</usecontrolcoords>
+			<itemgap>0</itemgap>
+			<onup>9100</onup>
+			<include>Anim_WindowFade</include>
+
+			<include content="HomeRowLibraries">
+				<param name="id" value="9001"/>
+				<param name="label" value="$LOCALIZE[31000]"/>
+			</include>
+			<include content="HomeRowLandscape">
+				<param name="id" value="9002"/>
+				<param name="label" value="$LOCALIZE[31001]"/>
+				<param name="path" value="$VAR[path_continue]"/>
+			</include>
+			<include content="HomeRowLandscape">
+				<param name="id" value="9003"/>
+				<param name="label" value="$LOCALIZE[31002]"/>
+				<param name="path" value="$VAR[path_nextup]"/>
+			</include>
+			<include content="HomeRowPoster">
+				<param name="id" value="9004"/>
+				<param name="label" value="$LOCALIZE[31003]"/>
+				<param name="path" value="$VAR[path_latest_movies]"/>
+			</include>
+			<include content="HomeRowLandscape">
+				<param name="id" value="9005"/>
+				<param name="label" value="$LOCALIZE[31004]"/>
+				<param name="path" value="$VAR[path_latest_episodes]"/>
+			</include>
+			<include content="HomeRowPoster">
+				<param name="id" value="9006"/>
+				<param name="label" value="$VAR[label_favourites]"/>
+				<param name="path" value="$VAR[path_favourites]"/>
+			</include>
+			<include content="HomeRowPoster">
+				<param name="id" value="9007"/>
+				<param name="label" value="$LOCALIZE[31006]"/>
+				<param name="path" value="$VAR[path_fav_shows]"/>
+			</include>
+			<include content="HomeRowPoster">
+				<param name="id" value="9008"/>
+				<param name="label" value="$LOCALIZE[31007]"/>
+				<param name="path" value="$VAR[path_recommended]"/>
+			</include>
+			<include content="HomeRowSquare">
+				<param name="id" value="9009"/>
+				<param name="label" value="$LOCALIZE[31008]"/>
+				<param name="path" value="$VAR[path_latest_music]"/>
+			</include>
+		</control>
+
+		<include>HomeEmpty</include>
+		<include content="TopBar">
+			<param name="title" value="$LOCALIZE[31010]"/>
+		</include>
+		<include>SyncIndicator</include>
+	</controls>
+</window>

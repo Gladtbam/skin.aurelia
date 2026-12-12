@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Info key while playing: the seek bar shows details; select opens the OSD. -->
+<window>
+	<defaultcontrol always="true">999</defaultcontrol>
+	<controls>
+		<control type="button" id="999">
+			<width>1920</width><height>1080</height>
+			<texturefocus/><texturenofocus/>
+			<onclick>Dialog.Close(fullscreeninfo,true)</onclick>
+			<onclick>OSD</onclick>
+		</control>
+	</controls>
+</window>

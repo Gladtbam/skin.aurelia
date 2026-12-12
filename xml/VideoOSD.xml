@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Buttons under the seek bar (DialogSeekBar draws the bar while this is open). -->
+<window>
+	<defaultcontrol always="true">602</defaultcontrol>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<control type="button">
+			<width>1920</width><height>1080</height>
+			<texturefocus/><texturenofocus/>
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<left>80</left><right>80</right><bottom>34</bottom><height>96</height>
+			<visible>![Window.IsVisible(sliderdialog) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(videobookmarks) | Window.IsVisible(subtitlesearch) | Window.IsVisible(playerprocessinfo)]</visible>
+			<control type="grouplist" id="200">
+				<left>-8</left><top>0</top><width>900</width><height>96</height>
+				<orientation>horizontal</orientation>
+				<usecontrolcoords>true</usecontrolcoords>
+				<itemgap>8</itemgap>
+				<onright>202</onright>
+				<include content="OSDButton">
+					<param name="id" value="600"/><param name="icon" value="$VAR[ic_skip_previous]"/>
+					<param name="onclick" value="PlayerControl(Previous)"/>
+					<param name="visible" value="Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | Player.HasSceneMarkers"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="601"/><param name="icon" value="$VAR[ic_replay_10]"/>
+					<param name="onclick" value="Seek(-10)"/>
+					<param name="visible" value="Player.SeekEnabled"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="602"/><param name="icon" value="$VAR[osd_playpause]"/>
+					<param name="size" value="96"/><param name="top" value="0"/><param name="font" value="ic48"/>
+					<param name="onclick" value="PlayerControl(Play)"/>
+					<param name="visible" value="Player.PauseEnabled"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="606"/><param name="icon" value="$VAR[ic_forward_30]"/>
+					<param name="onclick" value="Seek(30)"/>
+					<param name="visible" value="Player.SeekEnabled"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="607"/><param name="icon" value="$VAR[ic_skip_next]"/>
+					<param name="onclick" value="PlayerControl(Next)"/>
+					<param name="visible" value="Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | Player.HasSceneMarkers"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="603"/><param name="icon" value="$VAR[ic_stop]"/>
+					<param name="onclick" value="PlayerControl(Stop)"/>
+				</include>
+			</control>
+			<control type="grouplist" id="202">
+				<right>-8</right><top>0</top><width>900</width><height>96</height>
+				<orientation>horizontal</orientation>
+				<usecontrolcoords>true</usecontrolcoords>
+				<align>right</align>
+				<itemgap>8</itemgap>
+				<onleft>200</onleft>
+				<include content="OSDButton">
+					<param name="id" value="700"/><param name="icon" value="$VAR[ic_subtitles]"/>
+					<param name="onclick" value="ActivateWindow(osdsubtitlesettings)"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="701"/><param name="icon" value="$VAR[ic_audiotrack]"/>
+					<param name="onclick" value="ActivateWindow(osdaudiosettings)"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="702"/><param name="icon" value="$VAR[ic_tune]"/>
+					<param name="onclick" value="ActivateWindow(osdvideosettings)"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="703"/><param name="icon" value="$VAR[ic_bookmarks]"/>
+					<param name="onclick" value="ActivateWindow(videobookmarks)"/>
+					<param name="visible" value="!VideoPlayer.Content(livetv)"/>
+				</include>
+				<include content="OSDButton">
+					<param name="id" value="704"/><param name="icon" value="$VAR[ic_info]"/>
+					<param name="onclick" value="ActivateWindow(playerprocessinfo)"/>
+				</include>
+			</control>
+			<!-- Name of the focused button. -->
+			<control type="label">
+				<left>0</left><top>-48</top><right>0</right><height>40</height>
+				<align>center</align>
+				<font>f_small</font>
+				<textcolor>text_dim</textcolor>
+				<label>$VAR[osd_hint]</label>
+			</control>
+		</control>
+	</controls>
+</window>

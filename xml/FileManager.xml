@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two panes: 20/21 lists, 101/102 paths, 12/13 counts. Kodi's context menu holds the file actions. -->
+<window>
+	<defaultcontrol always="true">20</defaultcontrol>
+	<backgroundcolor>FF101010</backgroundcolor>
+	<controls>
+		<include>Background</include>
+		<include content="TopBar"><param name="title" value="$LOCALIZE[31110]"/><param name="buttons" value="false"/></include>
+		<control type="group">
+			<include>Anim_WindowFade</include>
+		<control type="group">
+			<left>80</left><top>150</top><width>860</width><height>870</height>
+			<control type="image">
+				<texture border="24" colordiffuse="surface">common/box_r24.png</texture>
+			</control>
+			<control type="label" id="101">
+				<left>32</left><top>18</top><width>640</width><height>52</height>
+				<font>f_small_m</font><textcolor>text_2</textcolor>
+				<label>-</label>
+			</control>
+			<control type="label" id="12">
+				<right>32</right><top>18</top><width>180</width><height>52</height>
+				<align>right</align><font>f_small</font><textcolor>text_dim</textcolor>
+			</control>
+			<control type="image">
+				<left>24</left><top>76</top><width>812</width><height>2</height>
+				<texture colordiffuse="divider">common/white.png</texture>
+			</control>
+			<control type="list" id="20">
+				<left>16</left><top>90</top><width>808</width><height>760</height>
+				<pagecontrol>60</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<onleft>60</onleft><onright>21</onright>
+				<itemlayout width="808" height="76">
+					<include content="DialogListRow"><param name="list_id" value="20"/><param name="width" value="808"/><param name="icon" value="true"/><param name="text_left" value="86"/></include>
+				</itemlayout>
+				<focusedlayout width="808" height="76">
+					<include content="DialogListRow"><param name="list_id" value="20"/><param name="width" value="808"/><param name="icon" value="true"/><param name="text_left" value="86"/><param name="focused" value="true"/></include>
+				</focusedlayout>
+			</control>
+			<control type="group">
+				<left>836</left><top>96</top><height>748</height>
+				<include content="Scrollbar"><param name="id" value="60"/></include>
+			</control>
+		</control>
+		<control type="group">
+			<left>980</left><top>150</top><width>860</width><height>870</height>
+			<control type="image">
+				<texture border="24" colordiffuse="surface">common/box_r24.png</texture>
+			</control>
+			<control type="label" id="102">
+				<left>32</left><top>18</top><width>640</width><height>52</height>
+				<font>f_small_m</font><textcolor>text_2</textcolor>
+				<label>-</label>
+			</control>
+			<control type="label" id="13">
+				<right>32</right><top>18</top><width>180</width><height>52</height>
+				<align>right</align><font>f_small</font><textcolor>text_dim</textcolor>
+			</control>
+			<control type="image">
+				<left>24</left><top>76</top><width>812</width><height>2</height>
+				<texture colordiffuse="divider">common/white.png</texture>
+			</control>
+			<control type="list" id="21">
+				<left>16</left><top>90</top><width>808</width><height>760</height>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<onleft>20</onleft><onright>61</onright>
+				<itemlayout width="808" height="76">
+					<include content="DialogListRow"><param name="list_id" value="21"/><param name="width" value="808"/><param name="icon" value="true"/><param name="text_left" value="86"/></include>
+				</itemlayout>
+				<focusedlayout width="808" height="76">
+					<include content="DialogListRow"><param name="list_id" value="21"/><param name="width" value="808"/><param name="icon" value="true"/><param name="text_left" value="86"/><param name="focused" value="true"/></include>
+				</focusedlayout>
+			</control>
+			<control type="group">
+				<left>836</left><top>96</top><height>748</height>
+				<include content="Scrollbar"><param name="id" value="61"/></include>
+			</control>
+		</control>
+		</control>
+	</controls>
+</window>

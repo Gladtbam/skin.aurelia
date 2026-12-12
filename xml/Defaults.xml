@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Control defaults: every control of a type starts from these values. -->
+<includes>
+	<default type="label">
+		<font>f_body</font>
+		<textcolor>text_2</textcolor>
+		<shadowcolor>00000000</shadowcolor>
+		<aligny>center</aligny>
+	</default>
+	<default type="fadelabel">
+		<font>f_body</font>
+		<textcolor>text_2</textcolor>
+		<scrollspeed>40</scrollspeed>
+		<pauseatend>2500</pauseatend>
+	</default>
+	<default type="textbox">
+		<font>f_body</font>
+		<textcolor>text_2</textcolor>
+		<autoscroll delay="6000" time="3000" repeat="8000">!Control.HasFocus(61)</autoscroll>
+	</default>
+	<default type="button">
+		<height>72</height>
+		<font>f_list</font>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>32</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="12" colordiffuse="accent">common/box_r12.png</texturefocus>
+		<texturenofocus/>
+		<pulseonselect>false</pulseonselect>
+	</default>
+	<default type="togglebutton">
+		<height>72</height>
+		<font>f_list</font>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<textoffsetx>32</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="12" colordiffuse="accent">common/box_r12.png</texturefocus>
+		<texturenofocus/>
+		<alttexturefocus border="12" colordiffuse="accent">common/box_r12.png</alttexturefocus>
+		<alttexturenofocus/>
+		<pulseonselect>false</pulseonselect>
+	</default>
+	<default type="radiobutton">
+		<height>72</height>
+		<font>f_list</font>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>32</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="12" colordiffuse="accent">common/box_r12.png</texturefocus>
+		<texturenofocus/>
+		<textureradioonfocus colordiffuse="text">toggle/on.png</textureradioonfocus>
+		<textureradioonnofocus colordiffuse="accent">toggle/on.png</textureradioonnofocus>
+		<textureradioofffocus colordiffuse="text">toggle/off.png</textureradioofffocus>
+		<textureradiooffnofocus colordiffuse="text_off">toggle/off.png</textureradiooffnofocus>
+		<textureradioondisabled colordiffuse="text_off">toggle/on.png</textureradioondisabled>
+		<textureradiooffdisabled colordiffuse="text_off">toggle/off.png</textureradiooffdisabled>
+		<radiowidth>72</radiowidth>
+		<radioheight>40</radioheight>
+		<radioposx>-24</radioposx>
+		<pulseonselect>false</pulseonselect>
+	</default>
+	<default type="spincontrolex">
+		<height>72</height>
+		<font>f_list</font>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>32</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="12" colordiffuse="accent">common/box_r12.png</texturefocus>
+		<texturenofocus/>
+		<spinposx>-24</spinposx>
+		<spinwidth>40</spinwidth>
+		<spinheight>40</spinheight>
+		<textureup colordiffuse="text_dim">arrows/up.png</textureup>
+		<textureupfocus colordiffuse="text">arrows/up.png</textureupfocus>
+		<texturedown colordiffuse="text_dim">arrows/down.png</texturedown>
+		<texturedownfocus colordiffuse="text">arrows/down.png</texturedownfocus>
+		<textureupdisabled colordiffuse="text_off">arrows/up.png</textureupdisabled>
+		<texturedowndisabled colordiffuse="text_off">arrows/down.png</texturedowndisabled>
+		<pulseonselect>false</pulseonselect>
+	</default>
+	<default type="edit">
+		<height>72</height>
+		<font>f_list</font>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>32</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="12" colordiffuse="accent">common/box_r12.png</texturefocus>
+		<texturenofocus border="12" colordiffuse="surface_hi">common/box_r12.png</texturenofocus>
+		<pulseonselect>false</pulseonselect>
+	</default>
+	<default type="sliderex">
+		<aligny>center</aligny>
+		<orientation>horizontal</orientation>
+		<height>72</height>
+		<font>f_list</font>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>32</textoffsetx>
+		<texturefocus border="12" colordiffuse="accent">common/box_r12.png</texturefocus>
+		<texturenofocus/>
+		<sliderwidth>300</sliderwidth>
+		<sliderheight>28</sliderheight>
+		<texturesliderbar border="8,0,8,0" colordiffuse="track">slider/bar.png</texturesliderbar>
+		<textureslidernib colordiffuse="text">slider/nib.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="text">slider/nib.png</textureslidernibfocus>
+		<pulseonselect>false</pulseonselect>
+	</default>
+	<default type="slider">
+		<orientation>horizontal</orientation>
+		<height>24</height>
+		<texturesliderbar border="8,0,8,0" colordiffuse="track">slider/bar.png</texturesliderbar>
+		<textureslidernib colordiffuse="text">slider/nib.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="accent">slider/nib.png</textureslidernibfocus>
+	</default>
+	<default type="colorbutton">
+		<height>72</height>
+		<font>f_list</font>
+		<textcolor>text_2</textcolor>
+		<focusedcolor>text</focusedcolor>
+		<textoffsetx>32</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="12" colordiffuse="accent">common/box_r12.png</texturefocus>
+		<texturenofocus/>
+		<colorwidth>48</colorwidth>
+		<colorheight>48</colorheight>
+		<colorposx>-28</colorposx>
+		<texturecolormask>common/circle.png</texturecolormask>
+		<texturecolordisabledmask colordiffuse="text_off">common/circle.png</texturecolordisabledmask>
+	</default>
+	<default type="list">
+		<scrolltime tween="cubic" easing="out">260</scrolltime>
+		<preloaditems>2</preloaditems>
+	</default>
+	<default type="panel">
+		<scrolltime tween="cubic" easing="out">260</scrolltime>
+		<preloaditems>2</preloaditems>
+	</default>
+	<default type="fixedlist">
+		<scrolltime tween="cubic" easing="out">260</scrolltime>
+	</default>
+	<default type="wraplist">
+		<scrolltime tween="cubic" easing="out">260</scrolltime>
+	</default>
+	<default type="grouplist">
+		<scrolltime tween="cubic" easing="out">300</scrolltime>
+	</default>
+</includes>

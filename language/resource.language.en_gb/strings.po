@@ -1,0 +1,595 @@
+# Kodi Media Center language file
+# Addon Name: Aurelia
+# Addon id: skin.aurelia
+msgid ""
+msgstr ""
+"Project-Id-Version: skin.aurelia\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#31000"
+msgid "My Media"
+msgstr ""
+
+msgctxt "#31001"
+msgid "Continue Watching"
+msgstr ""
+
+msgctxt "#31002"
+msgid "Next Up"
+msgstr ""
+
+msgctxt "#31003"
+msgid "Latest Movies"
+msgstr ""
+
+msgctxt "#31004"
+msgid "Latest Episodes"
+msgstr ""
+
+msgctxt "#31005"
+msgid "Favourite Movies"
+msgstr ""
+
+msgctxt "#31006"
+msgid "Favourite Shows"
+msgstr ""
+
+msgctxt "#31007"
+msgid "Recommended"
+msgstr ""
+
+msgctxt "#31008"
+msgid "Latest Music"
+msgstr ""
+
+msgctxt "#31009"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#31010"
+msgid "Home"
+msgstr ""
+
+msgctxt "#31011"
+msgid "Search"
+msgstr ""
+
+msgctxt "#31012"
+msgid "Kodi Favourites"
+msgstr ""
+
+msgctxt "#31013"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#31014"
+msgid "Power"
+msgstr ""
+
+msgctxt "#31015"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#31016"
+msgid "TV Shows"
+msgstr ""
+
+msgctxt "#31017"
+msgid "Music"
+msgstr ""
+
+msgctxt "#31018"
+msgid "Music Videos"
+msgstr ""
+
+msgctxt "#31019"
+msgid "Add-ons"
+msgstr ""
+
+msgctxt "#31020"
+msgid "Syncing library…"
+msgstr ""
+
+msgctxt "#31021"
+msgid "Server offline"
+msgstr ""
+
+msgctxt "#31022"
+msgid "Your library is empty"
+msgstr ""
+
+msgctxt "#31023"
+msgid "Install Jellyfin for Kodi or JellyCon, or add a video source."
+msgstr ""
+
+msgctxt "#31024"
+msgid "Open add-on"
+msgstr ""
+
+msgctxt "#31025"
+msgid "Recently Added"
+msgstr ""
+
+msgctxt "#31026"
+msgid "Seasons"
+msgstr ""
+
+msgctxt "#31027"
+msgid "Episodes"
+msgstr ""
+
+msgctxt "#31028"
+msgid "Cast & Crew"
+msgstr ""
+
+msgctxt "#31029"
+msgid "More Like This"
+msgstr ""
+
+msgctxt "#31030"
+msgid "Play"
+msgstr ""
+
+msgctxt "#31031"
+msgid "Resume"
+msgstr ""
+
+msgctxt "#31032"
+msgid "Trailer"
+msgstr ""
+
+msgctxt "#31033"
+msgid "Watched"
+msgstr ""
+
+msgctxt "#31034"
+msgid "Favourite"
+msgstr ""
+
+msgctxt "#31035"
+msgid "More"
+msgstr ""
+
+msgctxt "#31036"
+msgid "Ends at %s"
+msgstr ""
+
+msgctxt "#31037"
+msgid "Directed by"
+msgstr ""
+
+msgctxt "#31038"
+msgid "Written by"
+msgstr ""
+
+msgctxt "#31039"
+msgid "Studio"
+msgstr ""
+
+msgctxt "#31040"
+msgid "Genres"
+msgstr ""
+
+msgctxt "#31041"
+msgid "Browse series"
+msgstr ""
+
+msgctxt "#31042"
+msgid "Remaining"
+msgstr ""
+
+msgctxt "#31043"
+msgid "Version"
+msgstr ""
+
+msgctxt "#31044"
+msgid "Extras"
+msgstr ""
+
+msgctxt "#31045"
+msgid "Unwatched"
+msgstr ""
+
+msgctxt "#31046"
+msgid "items"
+msgstr ""
+
+msgctxt "#31047"
+msgid "Sort"
+msgstr ""
+
+msgctxt "#31048"
+msgid "View"
+msgstr ""
+
+msgctxt "#31049"
+msgid "Filter"
+msgstr ""
+
+msgctxt "#31050"
+msgid "List"
+msgstr ""
+
+msgctxt "#31051"
+msgid "Posters"
+msgstr ""
+
+msgctxt "#31052"
+msgid "Thumbnails"
+msgstr ""
+
+msgctxt "#31053"
+msgid "Details"
+msgstr ""
+
+msgctxt "#31054"
+msgid "Square"
+msgstr ""
+
+msgctxt "#31055"
+msgid "Ascending"
+msgstr ""
+
+msgctxt "#31056"
+msgid "Descending"
+msgstr ""
+
+msgctxt "#31057"
+msgid "Hide watched"
+msgstr ""
+
+msgctxt "#31058"
+msgid "Show all"
+msgstr ""
+
+msgctxt "#31059"
+msgid "Update library"
+msgstr ""
+
+msgctxt "#31060"
+msgid "Skin settings"
+msgstr ""
+
+msgctxt "#31061"
+msgid "Content source"
+msgstr ""
+
+msgctxt "#31062"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#31063"
+msgid "Jellyfin for Kodi"
+msgstr ""
+
+msgctxt "#31064"
+msgid "JellyCon"
+msgstr ""
+
+msgctxt "#31065"
+msgid "Kodi library only"
+msgstr ""
+
+msgctxt "#31066"
+msgid "Show item backdrop on home"
+msgstr ""
+
+msgctxt "#31067"
+msgid "Home rows"
+msgstr ""
+
+msgctxt "#31068"
+msgid "Animations"
+msgstr ""
+
+msgctxt "#31069"
+msgid "Reduce motion"
+msgstr ""
+
+msgctxt "#31070"
+msgid "Show clock"
+msgstr ""
+
+msgctxt "#31071"
+msgid "General"
+msgstr ""
+
+msgctxt "#31072"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#31073"
+msgid "Show progress bar when seeking"
+msgstr ""
+
+msgctxt "#31074"
+msgid "Automatic: Jellyfin for Kodi if installed, otherwise JellyCon, otherwise the Kodi library."
+msgstr ""
+
+msgctxt "#31075"
+msgid "Fonts: switch between Noto Sans CJK and Kodi's Arial in Settings > Interface > Skin > Fonts."
+msgstr ""
+
+msgctxt "#31076"
+msgid "Show Kodi library rows"
+msgstr ""
+
+msgctxt "#31077"
+msgid "Hide this row"
+msgstr ""
+
+msgctxt "#31078"
+msgid "Library"
+msgstr ""
+
+msgctxt "#31079"
+msgid "Use as source"
+msgstr ""
+
+msgctxt "#31080"
+msgid "Now Playing"
+msgstr ""
+
+msgctxt "#31081"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#31082"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#31083"
+msgid "Video settings"
+msgstr ""
+
+msgctxt "#31084"
+msgid "Audio settings"
+msgstr ""
+
+msgctxt "#31085"
+msgid "Playback info"
+msgstr ""
+
+msgctxt "#31086"
+msgid "Bookmarks"
+msgstr ""
+
+msgctxt "#31087"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "#31088"
+msgid "Playlist"
+msgstr ""
+
+msgctxt "#31089"
+msgid "Next"
+msgstr ""
+
+msgctxt "#31090"
+msgid "Up next"
+msgstr ""
+
+msgctxt "#31091"
+msgid "Download subtitles"
+msgstr ""
+
+msgctxt "#31092"
+msgid "Playback speed"
+msgstr ""
+
+msgctxt "#31093"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#31094"
+msgid "Seeking"
+msgstr ""
+
+msgctxt "#31100"
+msgid "Shut down"
+msgstr ""
+
+msgctxt "#31101"
+msgid "Restart"
+msgstr ""
+
+msgctxt "#31102"
+msgid "Exit Kodi"
+msgstr ""
+
+msgctxt "#31103"
+msgid "Sleep"
+msgstr ""
+
+msgctxt "#31104"
+msgid "Switch user"
+msgstr ""
+
+msgctxt "#31105"
+msgid "Reload skin"
+msgstr ""
+
+msgctxt "#31106"
+msgid "Jellyfin settings"
+msgstr ""
+
+msgctxt "#31107"
+msgid "Sync libraries"
+msgstr ""
+
+msgctxt "#31108"
+msgid "Change user"
+msgstr ""
+
+msgctxt "#31109"
+msgid "System info"
+msgstr ""
+
+msgctxt "#31110"
+msgid "File manager"
+msgstr ""
+
+msgctxt "#31111"
+msgid "Event log"
+msgstr ""
+
+msgctxt "#31112"
+msgid "Interface"
+msgstr ""
+
+msgctxt "#31113"
+msgid "Media"
+msgstr ""
+
+msgctxt "#31114"
+msgid "Player"
+msgstr ""
+
+msgctxt "#31115"
+msgid "System"
+msgstr ""
+
+msgctxt "#31116"
+msgid "Services"
+msgstr ""
+
+msgctxt "#31117"
+msgid "Profiles"
+msgstr ""
+
+msgctxt "#31118"
+msgid "Search movies, shows, episodes…"
+msgstr ""
+
+msgctxt "#31119"
+msgid "No results"
+msgstr ""
+
+msgctxt "#31120"
+msgid "Type to search"
+msgstr ""
+
+msgctxt "#31121"
+msgid "Uppercase"
+msgstr ""
+
+msgctxt "#31122"
+msgid "Symbols"
+msgstr ""
+
+msgctxt "#31123"
+msgid "Done"
+msgstr ""
+
+msgctxt "#31124"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#31125"
+msgid "OK"
+msgstr ""
+
+msgctxt "#31126"
+msgid "Yes"
+msgstr ""
+
+msgctxt "#31127"
+msgid "No"
+msgstr ""
+
+msgctxt "#31128"
+msgid "Loading…"
+msgstr ""
+
+msgctxt "#31129"
+msgid "Close"
+msgstr ""
+
+msgctxt "#31130"
+msgid "Play from beginning"
+msgstr ""
+
+msgctxt "#31131"
+msgid "More from"
+msgstr ""
+
+msgctxt "#31132"
+msgid "Collection"
+msgstr ""
+
+msgctxt "#31133"
+msgid "min"
+msgstr ""
+
+msgctxt "#31134"
+msgid "Stereo"
+msgstr ""
+
+msgctxt "#31135"
+msgid "Muted"
+msgstr ""
+
+msgctxt "#31136"
+msgid "Ends at"
+msgstr ""
+
+msgctxt "#31137"
+msgid "Decoder"
+msgstr ""
+
+msgctxt "#31138"
+msgid "Video"
+msgstr ""
+
+msgctxt "#31139"
+msgid "Output"
+msgstr ""
+
+msgctxt "#31140"
+msgid "Show backdrops in libraries"
+msgstr ""
+
+msgctxt "#31141"
+msgid "Show pause icon"
+msgstr ""
+
+msgctxt "#31142"
+msgid "Update libraries"
+msgstr ""
+
+msgctxt "#31143"
+msgid "Manage libraries"
+msgstr ""
+
+msgctxt "#31144"
+msgid "Add user to session"
+msgstr ""
+
+msgctxt "#31145"
+msgid "Clear cache"
+msgstr ""
+
+msgctxt "#31146"
+msgid "Rules"
+msgstr ""
+
+msgctxt "#31147"
+msgid "Not installed"
+msgstr ""
+
+msgctxt "#31148"
+msgid "Stop"
+msgstr ""
+
+msgctxt "#31149"
+msgid "Install"
+msgstr ""
+
+msgctxt "#31150"
+msgid "Hide player controls automatically"
+msgstr ""

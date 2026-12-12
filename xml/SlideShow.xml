@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<controls>
+		<control type="group">
+			<left>80</left><bottom>60</bottom><width>1200</width><height>120</height>
+			<visible>Slideshow.IsPaused | Player.ShowInfo</visible>
+			<animation effect="fade" time="250">VisibleChange</animation>
+			<control type="image">
+				<left>-24</left><top>-16</top><width>1248</width><height>152</height>
+				<texture border="24" colordiffuse="CC000000">common/box_r24.png</texture>
+			</control>
+			<control type="label">
+				<width>1200</width><height>56</height>
+				<font>f_title</font><textcolor>text</textcolor>
+				<label>$INFO[Slideshow.Filename]</label>
+			</control>
+			<control type="label">
+				<top>60</top><width>1200</width><height>44</height>
+				<font>f_small</font><textcolor>text_dim</textcolor>
+				<label>$INFO[Slideshow.Index]$INFO[Container.NumItems, / ,]$INFO[Slideshow.Resolution,  •  ,]$INFO[Slideshow.EXIFTime,  •  ,]</label>
+			</control>
+		</control>
+		<control type="label">
+			<right>80</right><top>60</top><width>160</width><height>160</height>
+			<align>center</align><aligny>center</aligny>
+			<font>ic64</font><textcolor>CCFFFFFF</textcolor>
+			<label>$VAR[ic_pause]</label>
+			<visible>Slideshow.IsPaused</visible>
+		</control>
+	</controls>
+</window>

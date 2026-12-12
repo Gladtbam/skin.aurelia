@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- ============================================================ artwork -->
+	<variable name="art_poster">
+		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="art_landscape">
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="art_square">
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value>$INFO[ListItem.Art(poster)]</value>
+	</variable>
+	<variable name="art_fanart">
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(fanart_image))">$INFO[ListItem.Property(fanart_image)]</value>
+	</variable>
+	<variable name="art_clearlogo">
+		<value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.clearlogo))">$INFO[ListItem.Art(tvshow.clearlogo)]</value>
+	</variable>
+
+	<!-- ============================================================ card text -->
+	<variable name="card_title">
+		<value condition="[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]</value>
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="card_subtitle">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode,:E]$INFO[ListItem.Title, - ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Label]</value>
+		<value condition="String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,song)">$INFO[ListItem.Artist]</value>
+		<value condition="String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Genre]</value>
+		<value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
+		<value>$INFO[ListItem.Label2]</value>
+	</variable>
+
+	<!-- Library tile glyph by Jellyfin collection type. -->
+	<variable name="library_glyph">
+		<value condition="String.IsEqual(ListItem.Property(type),movies)">$VAR[ic_movie]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),tvshows)">$VAR[ic_tv]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),music)">$VAR[ic_library_music]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),musicvideos)">$VAR[ic_music_video]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),homevideos)">$VAR[ic_video_camera_front]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),books)">$VAR[ic_menu_book]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),photos)">$VAR[ic_photo_library]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),playlists)">$VAR[ic_playlist_play]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),livetv)">$VAR[ic_live_tv]</value>
+		<value condition="String.IsEqual(ListItem.Property(type),boxsets) | String.IsEqual(ListItem.Property(type),mixed)">$VAR[ic_video_library]</value>
+		<value>$VAR[ic_folder]</value>
+	</variable>
+
+	<!-- ============================================================ home row paths -->
+	<!-- JellyCon widgets reload when the add-on bumps jellycon_widget_reload: the property is folded into the URL. -->
+	<variable name="jc_reload">
+		<value>&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]</value>
+	</variable>
+	<variable name="path_continue">
+		<value condition="$EXP[src_jellycon]">plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=inprogress_movies$VAR[jc_reload]</value>
+		<value>special://skin/playlists/inprogress_movies.xsp</value>
+	</variable>
+	<variable name="path_nextup">
+		<value condition="$EXP[src_jellycon]">plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=nextup_episodes$VAR[jc_reload]</value>
+		<!-- jf_nextup_path (generated) picks the first synced TV library and falls back to the playlist below. -->
+		<value condition="$EXP[src_jellyfin]">$VAR[jf_nextup_path]</value>
+		<value>special://skin/playlists/inprogress_episodes.xsp</value>
+	</variable>
+	<variable name="path_latest_movies">
+		<value condition="$EXP[src_jellycon]">plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=recent_movies$VAR[jc_reload]</value>
+		<value>videodb://recentlyaddedmovies/</value>
+	</variable>
+	<variable name="path_latest_episodes">
+		<value condition="$EXP[src_jellycon]">plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=recent_episodes$VAR[jc_reload]</value>
+		<value>videodb://recentlyaddedepisodes/</value>
+	</variable>
+	<variable name="path_favourites">
+		<value condition="$EXP[src_jellycon]">plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=favorites_all$VAR[jc_reload]</value>
+		<value condition="$EXP[src_jellyfin]">library://video/jellyfin_Favoritemovies.xml</value>
+	</variable>
+	<variable name="label_favourites">
+		<value condition="$EXP[src_jellycon]">$LOCALIZE[31009]</value>
+		<value>$LOCALIZE[31005]</value>
+	</variable>
+	<variable name="path_fav_shows">
+		<value condition="$EXP[src_jellyfin]">library://video/jellyfin_Favoritetvshows.xml</value>
+	</variable>
+	<variable name="path_recommended">
+		<value condition="$EXP[src_jellycon]">plugin://plugin.video.jellycon/?mode=WIDGET_CONTENT&amp;type=random_movies&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-random-movies-changed)]</value>
+		<value>special://skin/playlists/random_movies.xsp</value>
+	</variable>
+	<variable name="path_latest_music">
+		<value condition="Library.HasContent(music)">musicdb://recentlyaddedalbums/</value>
+	</variable>
+
+	<!-- ============================================================ actions -->
+	<variable name="action_search">
+		<value condition="$EXP[src_jellycon]">ActivateWindow(Videos,plugin://plugin.video.jellycon/?mode=SEARCH,return)</value>
+		<value>ActivateWindow(1107)</value>
+	</variable>
+
+	<!-- ============================================================ media info -->
+	<variable name="volume_icon">
+		<value condition="Player.Muted | Integer.IsEqual(Player.Volume,0)">$VAR[ic_volume_off]</value>
+		<value condition="Integer.IsLess(Player.Volume,50)">$VAR[ic_volume_down]</value>
+		<value>$VAR[ic_volume_up]</value>
+	</variable>
+	<variable name="volume_text">
+		<value condition="Player.Muted">$LOCALIZE[31135]</value>
+		<value>$INFO[Player.Volume]</value>
+	</variable>
+	<variable name="media_title">
+		<value condition="!String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]</value>
+		<value>$INFO[System.CurrentWindow]</value>
+	</variable>
+	<variable name="info_line">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode,:E]$INFO[ListItem.Premiered,  •  ]$INFO[ListItem.Duration(mins),  •  , min]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Mpaa,  •  ]$INFO[ListItem.Property(TotalSeasons),  •  , $LOCALIZE[31026]]$INFO[ListItem.Property(TotalEpisodes),  •  , $LOCALIZE[31027]]</value>
+		<value>$INFO[ListItem.Year]$INFO[ListItem.Mpaa,  •  ]$INFO[ListItem.Duration(mins),  •  , min]</value>
+	</variable>
+	<variable name="info_rating">
+		<value condition="!String.IsEmpty(ListItem.Rating)">$INFO[ListItem.Rating]</value>
+	</variable>
+	<variable name="addon_lifecycle">
+		<value condition="String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24170]) | String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24171])">[COLOR star]$INFO[ListItem.AddonLifecycleType]$INFO[ListItem.AddonLifecycleDesc,: ,][/COLOR][CR][CR]</value>
+	</variable>
+	<!-- Library search (window 1107): smart-playlist filters on the title. Empty term, empty rows. -->
+	<variable name="search_field">
+		<value condition="String.IsEmpty(Skin.String(search_term))">[COLOR text_dim]$LOCALIZE[31118][/COLOR]</value>
+		<value>$INFO[Skin.String(search_term)]</value>
+	</variable>
+	<expression name="search_idle">!Container(1201).IsUpdating + !Container(1202).IsUpdating + !Container(1203).IsUpdating + !Container(1204).IsUpdating</expression>
+	<expression name="search_empty">Integer.IsEqual(Container(1201).NumItems,0) + Integer.IsEqual(Container(1202).NumItems,0) + Integer.IsEqual(Container(1203).NumItems,0) + Integer.IsEqual(Container(1204).NumItems,0)</expression>
+	<variable name="path_search_movies">
+		<value condition="!String.IsEmpty(Skin.String(search_term))">videodb://movies/titles/?xsp={"rules":{"and":[{"field":"title","operator":"contains","value":["$INFO[Skin.String(search_term)]"]}]},"type":"movies"}</value>
+	</variable>
+	<variable name="path_search_tvshows">
+		<value condition="!String.IsEmpty(Skin.String(search_term))">videodb://tvshows/titles/?xsp={"rules":{"and":[{"field":"title","operator":"contains","value":["$INFO[Skin.String(search_term)]"]}]},"type":"tvshows"}</value>
+	</variable>
+	<variable name="path_search_episodes">
+		<value condition="!String.IsEmpty(Skin.String(search_term))">videodb://tvshows/titles/-1/-1/?xsp={"rules":{"and":[{"field":"title","operator":"contains","value":["$INFO[Skin.String(search_term)]"]}]},"type":"episodes"}</value>
+	</variable>
+	<variable name="path_search_musicvideos">
+		<value condition="!String.IsEmpty(Skin.String(search_term))">videodb://musicvideos/titles/?xsp={"rules":{"and":[{"field":"title","operator":"contains","value":["$INFO[Skin.String(search_term)]"]}]},"type":"musicvideos"}</value>
+	</variable>
+</includes>

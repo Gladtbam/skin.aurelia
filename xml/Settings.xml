@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Settings hub: a tile grid like the Jellyfin dashboard. -->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<backgroundcolor>FF101010</backgroundcolor>
+	<controls>
+		<include>Background</include>
+		<include content="TopBar"><param name="title" value="$LOCALIZE[31013]"/></include>
+		<control type="panel" id="9000">
+			<left>66</left><top>150</top><width>1788</width><height>720</height>
+			<onup>9100</onup>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<include>Anim_WindowFade</include>
+			<itemlayout width="357" height="236">
+				<include content="SettingsTile"><param name="focused" value="false"/></include>
+			</itemlayout>
+			<focusedlayout width="357" height="236">
+				<include content="SettingsTile"><param name="focused" value="true"/></include>
+			</focusedlayout>
+			<content>
+					<item>
+						<label>$LOCALIZE[31060]</label>
+						<property name="icon">$VAR[ic_palette]</property>
+						<onclick>ActivateWindow(SkinSettings)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31063]</label>
+						<property name="icon">$VAR[ic_dns]</property>
+						<onclick>Addon.OpenSettings(plugin.video.jellyfin)</onclick>
+						<visible>System.HasAddon(plugin.video.jellyfin)</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31064]</label>
+						<property name="icon">$VAR[ic_dns]</property>
+						<onclick>Addon.OpenSettings(plugin.video.jellycon)</onclick>
+						<visible>System.HasAddon(plugin.video.jellycon)</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31114]</label>
+						<property name="icon">$VAR[ic_play_arrow]</property>
+						<onclick>ActivateWindow(PlayerSettings)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31113]</label>
+						<property name="icon">$VAR[ic_video_library]</property>
+						<onclick>ActivateWindow(MediaSettings)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31112]</label>
+						<property name="icon">$VAR[ic_view_module]</property>
+						<onclick>ActivateWindow(InterfaceSettings)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31116]</label>
+						<property name="icon">$VAR[ic_wifi]</property>
+						<onclick>ActivateWindow(ServiceSettings)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31115]</label>
+						<property name="icon">$VAR[ic_settings]</property>
+						<onclick>ActivateWindow(SystemSettings)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[14204]</label>
+						<property name="icon">$VAR[ic_live_tv]</property>
+						<onclick>ActivateWindow(PVRSettings)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[15016]</label>
+						<property name="icon">$VAR[ic_extension]</property>
+						<onclick>ActivateWindow(GameSettings)</onclick>
+						<visible>System.GetBool(gamesgeneral.enable)</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31117]</label>
+						<property name="icon">$VAR[ic_account_circle]</property>
+						<onclick>ActivateWindow(Profiles)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31019]</label>
+						<property name="icon">$VAR[ic_apps]</property>
+						<onclick>ActivateWindow(AddonBrowser)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31110]</label>
+						<property name="icon">$VAR[ic_folder]</property>
+						<onclick>ActivateWindow(FileManager)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31109]</label>
+						<property name="icon">$VAR[ic_info]</property>
+						<onclick>ActivateWindow(SystemInfo)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31111]</label>
+						<property name="icon">$VAR[ic_history]</property>
+						<onclick>ActivateWindow(EventLog)</onclick>
+					</item>
+			</content>
+		</control>
+		<control type="label">
+			<left>80</left><bottom>48</bottom><width>1760</width><height>48</height>
+			<font>f_small</font><textcolor>text_off</textcolor>
+			<label>$INFO[System.BuildVersionShort,Kodi ,]$INFO[System.FriendlyName,  •  ,]$INFO[System.AddonVersion(skin.aurelia),  •  Aurelia ,]</label>
+		</control>
+	</controls>
+</window>

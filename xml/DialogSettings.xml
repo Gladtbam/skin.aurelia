@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generic settings dialog (OSD video/audio/subtitle settings, network, playlists ...). -->
+<window>
+	<defaultcontrol always="true">5</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="scrim">common/white.png</texture>
+			<visible>!Window.IsActive(fullscreenvideo)</visible>
+		</control>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1200</width><height>960</height>
+			<animation effect="slide" end="300,0" time="0" condition="Window.IsActive(fullscreenvideo)">Conditional</animation>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="id" value="2"/><param name="width" value="1100"/></include>
+			<control type="grouplist" id="5">
+				<left>36</left><top>110</top><width>1128</width><height>640</height>
+				<itemgap>0</itemgap>
+				<pagecontrol>60</pagecontrol>
+				<onright>60</onright>
+				<ondown>9001</ondown>
+			</control>
+			<control type="group">
+				<left>1172</left><top>120</top><height>620</height>
+				<include>Scrollbar</include>
+			</control>
+			<control type="textbox" id="6">
+				<left>48</left><top>768</top><width>1104</width><height>80</height>
+				<font>f_small</font>
+				<textcolor>text_dim</textcolor>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>48</left><top>862</top><width>1104</width>
+				<include>DialogButtonRow</include>
+				<onup>5</onup>
+				<include>SettingsDialogButtons</include>
+			</control>
+			<control type="grouplist" id="3"><visible>false</visible></control>
+			<include content="SettingsTemplates"><param name="width" value="1128"/><param name="radiox" value="1030"/></include>
+			<include content="SettingsCategoryTemplate"><param name="width" value="400"/></include>
+		</control>
+	</controls>
+</window>

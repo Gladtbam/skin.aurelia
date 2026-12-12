@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kodi 21 versions / extras manager: 50 assets, 21 play, 22 add version, 23 add extra,
+     24 rename version, 25 set default, 26 remove, 27 choose art, 28 rename extra. -->
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1400</width><height>860</height>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="id" value="2"/><param name="width" value="1300"/></include>
+			<include content="DialogList">
+				<param name="id" value="50"/><param name="left" value="36"/><param name="top" value="110"/>
+				<param name="width" value="900"/><param name="height" value="700"/>
+				<param name="icon" value="true"/><param name="text_left" value="86"/>
+			</include>
+			<control type="grouplist" id="9001">
+				<left>964</left><top>110</top><width>400</width><height>700</height>
+				<itemgap>12</itemgap>
+				<onleft>50</onleft>
+				<include content="DialogButton"><param name="id" value="21"/><param name="width" value="400"/><param name="label" value="$LOCALIZE[208]"/></include>
+				<include content="DialogButton"><param name="id" value="22"/><param name="width" value="400"/><param name="label" value="$LOCALIZE[40014]"/><param name="visible" value="Window.IsActive(managevideoversions)"/></include>
+				<include content="DialogButton"><param name="id" value="23"/><param name="width" value="400"/><param name="label" value="$LOCALIZE[40015]"/><param name="visible" value="Window.IsActive(managevideoextras)"/></include>
+				<include content="DialogButton"><param name="id" value="24"/><param name="width" value="400"/><param name="label" value="$LOCALIZE[118]"/><param name="visible" value="Window.IsActive(managevideoversions)"/></include>
+				<include content="DialogButton"><param name="id" value="28"/><param name="width" value="400"/><param name="label" value="$LOCALIZE[118]"/><param name="visible" value="Window.IsActive(managevideoextras)"/></include>
+				<include content="DialogButton"><param name="id" value="25"/><param name="width" value="400"/><param name="label" value="$LOCALIZE[40023]"/><param name="visible" value="Window.IsActive(managevideoversions)"/></include>
+				<include content="DialogButton"><param name="id" value="27"/><param name="width" value="400"/><param name="label" value="$LOCALIZE[13511]"/></include>
+				<include content="DialogButton"><param name="id" value="26"/><param name="width" value="400"/><param name="label" value="$LOCALIZE[15015]"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

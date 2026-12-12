@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<zorder>3</zorder>
+	<controls>
+		<control type="group">
+			<right>60</right><top>116</top><width>640</width><height>124</height>
+			<animation type="WindowOpen" reversible="false">
+				<effect type="fade" start="0" end="100" time="200"/>
+				<effect type="slide" start="0,-40" end="0,0" time="260" tween="cubic" easing="out" condition="$EXP[motion]"/>
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="fade" start="100" end="0" time="200"/>
+			</animation>
+			<include>DialogCard</include>
+			<control type="image" id="400">
+				<left>24</left><top>26</top><width>72</width><height>72</height>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="fadelabel" id="401">
+				<left>118</left><top>20</top><width>494</width><height>44</height>
+				<font>f_body_m</font>
+				<textcolor>text</textcolor>
+				<scrollout>false</scrollout><pauseatend>2000</pauseatend>
+				<scrollspeed>90</scrollspeed>
+			</control>
+			<control type="fadelabel" id="402">
+				<left>118</left><top>62</top><width>494</width><height>40</height>
+				<font>f_small</font>
+				<textcolor>text_dim</textcolor>
+				<scrollout>false</scrollout><pauseatend>2000</pauseatend>
+				<scrollspeed>90</scrollspeed>
+			</control>
+		</control>
+	</controls>
+</window>

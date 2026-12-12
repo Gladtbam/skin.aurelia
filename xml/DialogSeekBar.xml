@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kodi opens this whenever the window conditions below are true. 401 is the seek slider. -->
+<window>
+	<visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
+	<visible>!Window.IsActive(sliderdialog) + !Window.IsActive(osdvideosettings) + !Window.IsActive(osdaudiosettings) + !Window.IsActive(osdsubtitlesettings) + !Window.IsActive(videobookmarks) + !Window.IsActive(subtitlesearch)</visible>
+	<visible>$EXP[osd_bar_visible]</visible>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<include>OSDShade</include>
+		<!-- Big pause glyph (in this dialog, not VideoFullScreen, so the video frame cannot cover it). -->
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>176</width><height>176</height>
+			<visible>!Skin.HasSetting(osd_no_pause_icon) + Player.Paused + !Player.Caching + Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + !Window.IsActive(fullscreeninfo)</visible>
+			<control type="image">
+				<texture colordiffuse="99000000">common/circle.png</texture>
+			</control>
+			<control type="label">
+				<align>center</align><aligny>center</aligny>
+				<font>ic96</font>
+				<textcolor>text</textcolor>
+				<label>$VAR[ic_pause]</label>
+			</control>
+		</control>
+		<!-- Clock and end time, top right. -->
+		<control type="group">
+			<visible>Window.IsActive(videoosd) | Player.ShowInfo | Window.IsActive(fullscreeninfo)</visible>
+			<control type="image">
+				<left>0</left><top>0</top><width>1920</width><height>200</height>
+				<texture colordiffuse="99000000">common/gradient_t.png</texture>
+			</control>
+			<control type="label">
+				<right>80</right><top>40</top><width>400</width><height>56</height>
+				<align>right</align>
+				<font>f_clock</font>
+				<textcolor>text</textcolor>
+				<label>$INFO[System.Time]</label>
+			</control>
+		</control>
+		<control type="group">
+			<left>80</left><right>80</right><bottom>134</bottom><height>260</height>
+			<!-- Titles. -->
+			<control type="label">
+				<left>0</left><top>0</top><width>1500</width><height>46</height>
+				<font>f_title</font>
+				<textcolor>text_dim</textcolor>
+				<label>$VAR[osd_overline]</label>
+			</control>
+			<control type="label">
+				<left>0</left><top>40</top><width>1500</width><height>84</height>
+				<font>f_large</font>
+				<textcolor>text</textcolor>
+				<label>$VAR[osd_title]</label>
+			</control>
+			<control type="label">
+				<left>0</left><top>122</top><width>1200</width><height>40</height>
+				<font>f_body</font>
+				<textcolor>text_dim</textcolor>
+				<label>$VAR[osd_subline]</label>
+			</control>
+			<!-- Seek offset while stepping. -->
+			<control type="label">
+				<right>0</right><top>96</top><width>400</width><height>66</height>
+				<align>right</align>
+				<font>f_heading</font>
+				<textcolor>text</textcolor>
+				<label>$INFO[Player.SeekOffset]</label>
+				<visible>Player.Seeking | Player.HasPerformedSeek(3)</visible>
+			</control>
+			<!-- Progress: track, cache, played, chapters, seek nib. -->
+			<control type="group">
+				<left>0</left><top>178</top><right>0</right><height>12</height>
+				<control type="progress">
+					<height>8</height><top>2</top>
+					<info>Player.ProgressCache</info>
+					<texturebg border="4" colordiffuse="40FFFFFF">common/box_r8.png</texturebg>
+					<midtexture border="4" colordiffuse="40FFFFFF">common/box_r8.png</midtexture>
+				</control>
+				<control type="progress">
+					<height>8</height><top>2</top>
+					<info>Player.Progress</info>
+					<texturebg border="4" colordiffuse="00FFFFFF">common/box_r8.png</texturebg>
+					<midtexture border="4" colordiffuse="accent">common/box_r8.png</midtexture>
+				</control>
+				<control type="ranges">
+					<height>8</height><top>2</top>
+					<texturebg colordiffuse="00FFFFFF">common/white.png</texturebg>
+					<lefttexture colordiffuse="00FFFFFF">common/white.png</lefttexture>
+					<midtexture colordiffuse="CC101010">common/white.png</midtexture>
+					<righttexture colordiffuse="00FFFFFF">common/white.png</righttexture>
+					<info>Player.Chapters</info>
+				</control>
+				<control type="slider" id="401">
+					<top>-10</top><height>32</height>
+					<orientation>horizontal</orientation>
+					<!-- The nib is scaled by height / bar texture height, so the bar must be a real 32 px texture. -->
+					<texturesliderbar colordiffuse="00FFFFFF">slider/nib.png</texturesliderbar>
+					<textureslidernib colordiffuse="text">slider/nib.png</textureslidernib>
+					<textureslidernibfocus colordiffuse="text">slider/nib.png</textureslidernibfocus>
+					<visible>Player.SeekEnabled</visible>
+				</control>
+			</control>
+			<!-- Times. -->
+			<control type="label">
+				<left>0</left><top>204</top><width>400</width><height>44</height>
+				<font>f_body_m</font>
+				<textcolor>text</textcolor>
+				<label>$VAR[osd_time]</label>
+			</control>
+			<control type="label">
+				<right>0</right><top>204</top><width>700</width><height>44</height>
+				<align>right</align>
+				<font>f_body</font>
+				<textcolor>text_2</textcolor>
+				<label>$INFO[Player.TimeRemaining,-]$INFO[Player.FinishTime,   •   $LOCALIZE[31136] ]</label>
+				<visible>!VideoPlayer.Content(livetv)</visible>
+			</control>
+		</control>
+	</controls>
+</window>

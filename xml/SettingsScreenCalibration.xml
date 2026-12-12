@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Kodi places and sizes the markers: 8 top-left, 9 bottom-right, 10 subtitles,
+	11 pixel ratio, 12 reset; labels 2 resolution, 3 description, 4 value.
+-->
+<window>
+	<defaultcontrol always="true">8</defaultcontrol>
+	<backgroundcolor>FF000000</backgroundcolor>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft><top>30</top><width>1100</width><height>236</height>
+			<control type="image">
+				<texture border="24" colordiffuse="surface">common/box_r24.png</texture>
+			</control>
+			<control type="label" id="2">
+				<left>40</left><top>24</top><width>1020</width><height>52</height>
+				<align>center</align><font>f_title</font><textcolor>text</textcolor>
+			</control>
+			<control type="label" id="4">
+				<left>40</left><top>84</top><width>1020</width><height>44</height>
+				<align>center</align><font>f_body_m</font><textcolor>accent</textcolor>
+			</control>
+			<control type="label" id="3">
+				<left>40</left><top>128</top><width>1020</width><height>96</height>
+				<align>center</align><aligny>top</aligny><wrapmultiline>true</wrapmultiline>
+				<font>f_small</font><textcolor>text_dim</textcolor>
+			</control>
+		</control>
+		<!-- Kodi puts the reset marker in the bottom-left corner. -->
+		<control type="mover" id="12">
+			<left>0</left><top>980</top><width>100</width><height>100</height>
+			<texturefocus colordiffuse="accent">calibration/reset.png</texturefocus>
+			<texturenofocus colordiffuse="text_dim">calibration/reset.png</texturenofocus>
+		</control>
+		<control type="mover" id="8">
+			<width>128</width><height>128</height>
+			<texturefocus colordiffuse="accent">calibration/corner.png</texturefocus>
+			<texturenofocus colordiffuse="text_dim">calibration/corner.png</texturenofocus>
+		</control>
+		<control type="mover" id="9">
+			<width>128</width><height>128</height>
+			<texturefocus colordiffuse="accent" flipx="true" flipy="true">calibration/corner.png</texturefocus>
+			<texturenofocus colordiffuse="text_dim" flipx="true" flipy="true">calibration/corner.png</texturenofocus>
+		</control>
+		<control type="mover" id="10">
+			<width>800</width><height>64</height>
+			<texturefocus colordiffuse="accent">calibration/subtitles.png</texturefocus>
+			<texturenofocus colordiffuse="text_dim">calibration/subtitles.png</texturenofocus>
+		</control>
+		<control type="resize" id="11">
+			<texturefocus colordiffuse="accent">common/ring.png</texturefocus>
+			<texturenofocus colordiffuse="text_dim">common/ring.png</texturenofocus>
+		</control>
+	</controls>
+</window>

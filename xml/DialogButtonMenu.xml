@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Power menu (ShutdownMenu). -->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>640</width><height>700</height>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="label" value="$LOCALIZE[31014]"/><param name="width" value="544"/></include>
+			<control type="label" id="3100">
+				<right>48</right><top>34</top><width>200</width><height>56</height>
+				<align>right</align><font>f_small</font><textcolor>text_dim</textcolor>
+				<visible>false</visible>
+			</control>
+			<control type="list" id="9000">
+				<left>28</left><top>110</top><width>584</width><height>570</height>
+				<orientation>vertical</orientation>
+				<onback>Dialog.Close(shutdownmenu)</onback>
+				<itemlayout width="584" height="76">
+					<include content="MenuRow"><param name="focused" value="false"/></include>
+				</itemlayout>
+				<focusedlayout width="584" height="76">
+					<include content="MenuRow"><param name="focused" value="true"/></include>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>$LOCALIZE[31100]</label>
+						<property name="icon">$VAR[ic_power_settings_new]</property>
+						<onclick>Powerdown()</onclick>
+						<visible>System.CanPowerDown</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31101]</label>
+						<property name="icon">$VAR[ic_restart_alt]</property>
+						<onclick>Reboot()</onclick>
+						<visible>System.CanReboot</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31103]</label>
+						<property name="icon">$VAR[ic_bedtime]</property>
+						<onclick>Dialog.Close(shutdownmenu)</onclick>
+						<onclick>Suspend()</onclick>
+						<visible>System.CanSuspend</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13010]</label>
+						<property name="icon">$VAR[ic_bedtime]</property>
+						<onclick>Hibernate()</onclick>
+						<visible>System.CanHibernate</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[20150]</label>
+						<property name="icon">$VAR[ic_timer]</property>
+						<onclick>AlarmClock(shutdowntimer,Shutdown())</onclick>
+						<visible>!System.HasAlarm(shutdowntimer) + [System.CanPowerDown | System.CanSuspend | System.CanHibernate]</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[20151]</label>
+						<property name="icon">$VAR[ic_timer]</property>
+						<onclick>CancelAlarm(shutdowntimer)</onclick>
+						<visible>System.HasAlarm(shutdowntimer)</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31104]</label>
+						<property name="icon">$VAR[ic_account_circle]</property>
+						<onclick>System.LogOff</onclick>
+						<visible>System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31105]</label>
+						<property name="icon">$VAR[ic_refresh]</property>
+						<onclick>ReloadSkin()</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31102]</label>
+						<property name="icon">$VAR[ic_logout]</property>
+						<onclick>Quit()</onclick>
+						<visible>System.ShowExitButton</visible>
+					</item>
+				</content>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 15 field, 16 operator, 17 value, 20 browse, 18 OK, 19 cancel. -->
+<window>
+	<defaultcontrol always="true">15</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1100</width><height>560</height>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="id" value="0"/><param name="label" value="$LOCALIZE[21422]"/></include>
+			<control type="grouplist" id="9000">
+				<left>36</left><top>110</top><width>1028</width><height>320</height>
+				<itemgap>8</itemgap>
+				<ondown>9001</ondown>
+				<control type="button" id="15"><include>SettingRowLook</include><width>1028</width></control>
+				<control type="button" id="16"><include>SettingRowLook</include><width>1028</width></control>
+				<control type="edit" id="17"><width>1028</width><onright>20</onright></control>
+				<control type="button" id="20">
+					<include>DialogButtonLook</include>
+					<width>auto</width>
+					<label>$LOCALIZE[1024]</label>
+					<onleft>17</onleft>
+				</control>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>48</left><top>456</top><width>1004</width>
+				<include>DialogButtonRow</include>
+				<onup>9000</onup>
+				<include content="DialogButton"><param name="id" value="19"/><param name="label" value="$LOCALIZE[222]"/></include>
+				<include content="DialogButton"><param name="id" value="18"/><param name="label" value="$LOCALIZE[186]"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

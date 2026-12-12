@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 450 list, 451 thumbs, 411 heading, 412 path, 413 OK, 414 cancel, 415 new folder, 416 flip. -->
+<window>
+	<defaultcontrol always="true">450</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1400</width><height>940</height>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="id" value="411"/><param name="width" value="1300"/></include>
+			<control type="label" id="412">
+				<left>48</left><top>92</top><width>1304</width><height>40</height>
+				<font>f_small</font><textcolor>text_dim</textcolor>
+			</control>
+			<include content="DialogList">
+				<param name="id" value="450"/><param name="up" value="450"/><param name="left" value="36"/><param name="top" value="146"/>
+				<param name="width" value="1300"/><param name="height" value="684"/>
+				<param name="icon" value="true"/><param name="text_left" value="86"/>
+			</include>
+			<control type="panel" id="451">
+				<left>36</left><top>146</top><width>1300</width><height>684</height>
+				<pagecontrol>60</pagecontrol>
+				<onright>60</onright><ondown>9001</ondown>
+				<itemlayout width="260" height="228">
+					<include content="BrowserThumb"><param name="focused" value="false"/></include>
+				</itemlayout>
+				<focusedlayout width="260" height="228">
+					<include content="BrowserThumb"><param name="focused" value="true"/></include>
+				</focusedlayout>
+			</control>
+			<control type="group">
+				<left>1352</left><top>150</top><height>676</height>
+				<include>Scrollbar</include>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>48</left><top>844</top><width>1304</width>
+				<include>DialogButtonRow</include>
+				<onup>450</onup>
+				<include content="DialogButton"><param name="id" value="415"/><param name="label" value="$LOCALIZE[119]"/><param name="visible" value="Control.IsEnabled(415)"/></include>
+				<include content="DialogButton"><param name="id" value="416"/><param name="label" value="$LOCALIZE[749]"/><param name="visible" value="Control.IsEnabled(416)"/></include>
+				<include content="DialogButton"><param name="id" value="414"/><param name="label" value="$LOCALIZE[222]"/></include>
+				<include content="DialogButton"><param name="id" value="413"/><param name="label" value="$LOCALIZE[186]"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

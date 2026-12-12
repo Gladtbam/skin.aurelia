@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 50 browser, 100 playlist, 12/101 headers, 6 load, 7 save, 8 clear. -->
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<backgroundcolor>FF101010</backgroundcolor>
+	<controls>
+		<include>Background</include>
+		<include content="TopBar"><param name="title" value="$LOCALIZE[136]"/><param name="buttons" value="false"/></include>
+		<control type="group">
+			<include>Anim_WindowFade</include>
+		<control type="group">
+			<left>80</left><top>150</top><width>860</width><height>770</height>
+			<control type="image">
+				<texture border="24" colordiffuse="surface">common/box_r24.png</texture>
+			</control>
+			<control type="label" id="12">
+				<left>32</left><top>18</top><width>796</width><height>52</height>
+				<font>f_small_m</font><textcolor>text_2</textcolor>
+			</control>
+			<control type="list" id="50">
+				<left>16</left><top>90</top><width>808</width><height>660</height>
+				<pagecontrol>60</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<onleft>60</onleft><onright>100</onright><onup>9000</onup><ondown>9000</ondown>
+				<itemlayout width="808" height="76">
+					<include content="DialogListRow"><param name="list_id" value="50"/><param name="width" value="808"/><param name="icon" value="true"/><param name="text_left" value="86"/></include>
+				</itemlayout>
+				<focusedlayout width="808" height="76">
+					<include content="DialogListRow"><param name="list_id" value="50"/><param name="width" value="808"/><param name="icon" value="true"/><param name="text_left" value="86"/><param name="focused" value="true"/></include>
+				</focusedlayout>
+			</control>
+			<control type="group">
+				<left>836</left><top>96</top><height>648</height>
+				<include content="Scrollbar"><param name="id" value="60"/></include>
+			</control>
+		</control>
+		<control type="group">
+			<left>980</left><top>150</top><width>860</width><height>770</height>
+			<control type="image">
+				<texture border="24" colordiffuse="surface">common/box_r24.png</texture>
+			</control>
+			<control type="label" id="101">
+				<left>32</left><top>18</top><width>796</width><height>52</height>
+				<font>f_small_m</font><textcolor>text_2</textcolor>
+			</control>
+			<control type="list" id="100">
+				<left>16</left><top>90</top><width>808</width><height>660</height>
+				<pagecontrol>61</pagecontrol>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<onleft>50</onleft><onright>61</onright><onup>9000</onup><ondown>9000</ondown>
+				<itemlayout width="808" height="76">
+					<include content="DialogListRow"><param name="list_id" value="100"/><param name="width" value="808"/><param name="icon" value="true"/><param name="text_left" value="86"/></include>
+				</itemlayout>
+				<focusedlayout width="808" height="76">
+					<include content="DialogListRow"><param name="list_id" value="100"/><param name="width" value="808"/><param name="icon" value="true"/><param name="text_left" value="86"/><param name="focused" value="true"/></include>
+				</focusedlayout>
+			</control>
+			<control type="group">
+				<left>836</left><top>96</top><height>648</height>
+				<include content="Scrollbar"><param name="id" value="61"/></include>
+			</control>
+		</control>
+			<control type="grouplist" id="9000">
+				<left>80</left><top>940</top><width>1760</width>
+				<include>DialogButtonRow</include>
+				<onup>50</onup><ondown>50</ondown>
+				<include content="DialogButton"><param name="id" value="6"/><param name="label" value="$LOCALIZE[502]"/></include>
+				<include content="DialogButton"><param name="id" value="7"/><param name="label" value="$LOCALIZE[190]"/></include>
+				<include content="DialogButton"><param name="id" value="8"/><param name="label" value="$LOCALIZE[192]"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

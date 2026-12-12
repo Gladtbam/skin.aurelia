@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Item details, laid out like the Jellyfin web details page.
+	Kodi ids: 8 play, 9 resume, 11 trailer, 14 versions, 15 extras, 6 refresh,
+	50 cast (or the movies of a set). Rows 51-53 are library containers.
+-->
+<window>
+	<defaultcontrol always="true">5000</defaultcontrol>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="bg">common/white.png</texture>
+		</control>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>400</fadetime>
+			<texture background="true">$VAR[art_fanart]</texture>
+		</control>
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="B3101010">common/white.png</texture>
+		</control>
+		<control type="image">
+			<width>1500</width><height>1080</height>
+			<texture colordiffuse="bg">common/gradient_l.png</texture>
+		</control>
+		<control type="image">
+			<top>580</top><width>1920</width><height>500</height>
+			<texture colordiffuse="bg">common/gradient_b.png</texture>
+		</control>
+
+		<control type="grouplist" id="9000">
+			<left>0</left><top>0</top><width>1920</width><height>1080</height>
+			<usecontrolcoords>true</usecontrolcoords>
+			<itemgap>0</itemgap>
+			<scrolltime tween="cubic" easing="out">360</scrolltime>
+			<onup>noop</onup>
+
+			<!-- ============================================ details -->
+			<control type="group" id="9001">
+				<left>0</left><top>0</top><width>1920</width><height>990</height>
+
+				<!-- Artwork: poster, or the still for episodes. -->
+				<control type="group">
+					<left>80</left><top>120</top><width>400</width><height>600</height>
+					<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
+					<control type="image">
+						<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+					</control>
+					<control type="image">
+						<centerleft>50%</centerleft><centertop>50%</centertop><width>120</width><height>120</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="text_off">$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="image">
+						<aspectratio>scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="masks/poster.png">$VAR[art_poster]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>80</left><top>120</top><width>400</width><height>225</height>
+					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+					<control type="image">
+						<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+					</control>
+					<control type="image">
+						<aspectratio>scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true" diffuse="masks/landscape.png">$VAR[art_landscape]</texture>
+					</control>
+					<control type="group">
+						<left>12</left><right>12</right><bottom>14</bottom><height>6</height>
+						<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+						<include>ProgressBar</include>
+					</control>
+				</control>
+
+				<!-- Text column. -->
+				<control type="grouplist" id="9002">
+					<left>540</left><top>110</top><width>1300</width><height>880</height>
+					<orientation>vertical</orientation>
+					<itemgap>0</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="label">
+						<width>1300</width><height>50</height>
+						<font>f_title</font>
+						<textcolor>text_dim</textcolor>
+						<label>$VAR[info_overline]</label>
+						<visible>!String.IsEmpty(ListItem.TVShowTitle) | String.IsEqual(ListItem.DBType,musicvideo)</visible>
+					</control>
+					<control type="image">
+						<width>640</width><height>170</height>
+						<aspectratio align="left" aligny="center">keep</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+						<visible>!String.IsEmpty(ListItem.Art(clearlogo)) + !String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(ListItem.DBType,season)</visible>
+					</control>
+					<control type="textbox">
+						<width>1300</width><height max="200">auto</height>
+						<font>f_hero</font>
+						<textcolor>text</textcolor>
+						<label>$VAR[info_title]</label>
+						<autoscroll>false</autoscroll>
+						<visible>String.IsEmpty(ListItem.Art(clearlogo)) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)</visible>
+					</control>
+					<!-- Year / episode, certificate, runtime, rating. -->
+					<control type="grouplist">
+						<top>12</top><width>1300</width><height>48</height>
+						<orientation>horizontal</orientation>
+						<itemgap>22</itemgap>
+						<usecontrolcoords>true</usecontrolcoords>
+						<control type="label">
+							<width>auto</width><height>48</height>
+							<font>f_body</font>
+							<textcolor>text_2</textcolor>
+							<label>$VAR[info_primary]</label>
+						</control>
+						<include content="InfoTag">
+							<param name="label" value="$INFO[ListItem.Mpaa]"/>
+							<param name="info" value="ListItem.Mpaa"/>
+						</include>
+						<control type="label">
+							<top>4</top><width>auto</width><height>40</height>
+							<font>f_body</font>
+							<textcolor>text_2</textcolor>
+							<label>$INFO[ListItem.Duration(mins),, $LOCALIZE[31133]]</label>
+							<visible>!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season)</visible>
+						</control>
+						<control type="label">
+							<width>36</width><height>48</height>
+							<font>ic28</font>
+							<align>right</align>
+							<textcolor>star</textcolor>
+							<label>$VAR[ic_star]</label>
+							<visible>!String.IsEmpty(ListItem.Rating)</visible>
+						</control>
+						<control type="label">
+							<left>-14</left><width>auto</width><height>48</height>
+							<font>f_body</font>
+							<textcolor>text_2</textcolor>
+							<label>$INFO[ListItem.Rating]</label>
+						</control>
+						<control type="label">
+							<width>auto</width><height>48</height>
+							<font>f_body</font>
+							<textcolor>text_dim</textcolor>
+							<label>$INFO[ListItem.Status]</label>
+							<visible>String.IsEqual(ListItem.DBType,tvshow)</visible>
+						</control>
+					</control>
+					<control type="label">
+						<top>4</top><width>1300</width><height>44</height>
+						<font>f_body</font>
+						<textcolor>text_dim</textcolor>
+						<label>$INFO[ListItem.Genre]</label>
+						<visible>!String.IsEmpty(ListItem.Genre)</visible>
+					</control>
+					<!-- Media info tags. -->
+					<control type="grouplist">
+						<top>10</top><width>1300</width><height>40</height>
+						<orientation>horizontal</orientation>
+						<itemgap>10</itemgap>
+						<visible>!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.AudioCodec)</visible>
+						<include content="InfoTag">
+							<param name="label" value="$VAR[info_resolution]"/>
+							<param name="info" value="ListItem.VideoResolution"/>
+						</include>
+						<include content="InfoTag">
+							<param name="label" value="$INFO[ListItem.HdrType]"/>
+							<param name="info" value="ListItem.HdrType"/>
+						</include>
+						<include content="InfoTag">
+							<param name="label" value="$VAR[info_videocodec]"/>
+							<param name="info" value="ListItem.VideoCodec"/>
+						</include>
+						<include content="InfoTag">
+							<param name="label" value="$VAR[info_audio]"/>
+							<param name="info" value="ListItem.AudioCodec"/>
+						</include>
+						<include content="InfoTag">
+							<param name="label" value="$INFO[ListItem.SubtitleLanguage,CC ]"/>
+							<param name="info" value="ListItem.SubtitleLanguage"/>
+						</include>
+					</control>
+
+					<!-- Buttons. -->
+					<control type="grouplist" id="5000">
+						<top>34</top><width>1300</width><height>80</height>
+						<orientation>horizontal</orientation>
+						<itemgap>18</itemgap>
+						<include content="InfoPrimaryButton">
+							<param name="group_id" value="5109"/><param name="id" value="9"/>
+							<param name="prev" value="5116"/><param name="next" value="5108"/>
+							<param name="width" value="250"/><param name="textwidth" value="140"/><param name="color" value="accent"/>
+							<param name="label" value="$LOCALIZE[31031]"/>
+							<param name="icon" value="$VAR[ic_play_arrow]"/>
+							<param name="visible" value="Control.IsEnabled(9)"/>
+						</include>
+						<include content="InfoPrimaryButton">
+							<param name="group_id" value="5108"/><param name="id" value="8"/>
+							<param name="prev" value="5109"/><param name="next" value="5107"/>
+							<param name="width" value="230"/><param name="textwidth" value="120"/><param name="color" value="accent"/>
+							<param name="label" value="$LOCALIZE[31030]"/>
+							<param name="icon" value="$VAR[ic_play_arrow]"/>
+							<param name="visible" value="!Control.IsEnabled(9) + !$EXP[info_is_folder]"/>
+						</include>
+						<include content="InfoPrimaryButton">
+							<param name="group_id" value="5107"/><param name="id" value="8"/>
+							<param name="prev" value="5108"/><param name="next" value="5101"/>
+							<param name="width" value="330"/><param name="textwidth" value="220"/><param name="color" value="accent"/>
+							<param name="label" value="$LOCALIZE[31041]"/>
+							<param name="icon" value="$VAR[ic_video_library]"/>
+							<param name="visible" value="$EXP[info_is_folder]"/>
+						</include>
+						<!-- Same id 8 again: with a resume point Kodi's play button starts from the beginning. -->
+						<include content="InfoRoundButton">
+							<param name="group_id" value="5101"/><param name="id" value="8"/>
+							<param name="prev" value="5107"/><param name="next" value="5111"/>
+							<param name="icon" value="$VAR[ic_replay]"/>
+							<param name="visible" value="Control.IsEnabled(9)"/>
+						</include>
+						<include content="InfoRoundButton">
+							<param name="group_id" value="5111"/><param name="id" value="11"/>
+							<param name="prev" value="5101"/><param name="next" value="5114"/>
+							<param name="icon" value="$VAR[ic_theaters]"/>
+							<param name="visible" value="!String.IsEmpty(ListItem.Trailer)"/>
+						</include>
+						<include content="InfoRoundButton">
+							<param name="group_id" value="5114"/><param name="id" value="14"/>
+							<param name="prev" value="5111"/><param name="next" value="5115"/>
+							<param name="icon" value="$VAR[ic_layers]"/>
+							<param name="visible" value="ListItem.HasVideoVersions"/>
+						</include>
+						<include content="InfoRoundButton">
+							<param name="group_id" value="5115"/><param name="id" value="15"/>
+							<param name="prev" value="5114"/><param name="next" value="5116"/>
+							<param name="icon" value="$VAR[ic_video_library]"/>
+							<param name="visible" value="ListItem.HasVideoExtras"/>
+						</include>
+						<include content="InfoRoundButton">
+							<param name="group_id" value="5116"/><param name="id" value="5110"/>
+							<param name="prev" value="5115"/><param name="next" value="5109"/>
+							<param name="icon" value="$VAR[ic_category]"/>
+							<param name="onclick" value="Dialog.Close(all,true)"/>
+							<param name="onclick2" value="ActivateWindow(Videos,videodb://movies/sets/$INFO[ListItem.SetId]/,return)"/>
+							<param name="visible" value="Integer.IsGreater(ListItem.SetId,0) + String.IsEqual(ListItem.DBType,movie)"/>
+						</include>
+					</control>
+					<control type="label">
+						<top>6</top><width>1300</width><height>36</height>
+						<font>f_small</font>
+						<textcolor>text_dim</textcolor>
+						<label>$VAR[info_button_hint]</label>
+					</control>
+
+					<control type="label">
+						<top>6</top><width>1240</width><height>44</height>
+						<font>f_body_m</font>
+						<textcolor>text</textcolor>
+						<label>$INFO[ListItem.Tagline]</label>
+						<visible>!String.IsEmpty(ListItem.Tagline)</visible>
+					</control>
+					<control type="textbox">
+						<top>6</top><width>1240</width><height max="240">auto</height>
+						<font>f_body</font>
+						<textcolor>text_2</textcolor>
+						<label>$INFO[ListItem.Plot]</label>
+						<autoscroll delay="8000" time="3000" repeat="8000">true</autoscroll>
+					</control>
+					<control type="group">
+						<width>1240</width><height>24</height>
+					</control>
+					<include content="InfoCredit"><param name="title" value="31037"/><param name="info" value="ListItem.Director"/></include>
+					<include content="InfoCredit"><param name="title" value="31038"/><param name="info" value="ListItem.Writer"/></include>
+					<include content="InfoCredit"><param name="title" value="31039"/><param name="info" value="ListItem.Studio"/></include>
+				</control>
+			</control>
+
+			<!-- ============================================ rows -->
+			<include content="InfoRowPoster">
+				<param name="id" value="51"/>
+				<param name="label" value="$LOCALIZE[31026]"/>
+				<param name="path" value="$VAR[info_seasons_path]"/>
+				<param name="condition" value="$EXP[info_has_seasons]"/>
+				<param name="onclick" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
+			</include>
+			<include content="InfoRowLandscape">
+				<param name="id" value="52"/>
+				<param name="label" value="$VAR[info_episodes_label]"/>
+				<param name="path" value="$VAR[info_episodes_path]"/>
+				<param name="condition" value="$EXP[info_has_episodes]"/>
+				<param name="onclick" value="PlayMedia($ESCINFO[ListItem.FolderPath])"/>
+			</include>
+			<include>InfoCastRow</include>
+			<include content="InfoRowPoster">
+				<param name="id" value="53"/>
+				<param name="label" value="$INFO[ListItem.Set]"/>
+				<param name="path" value="$VAR[info_set_path]"/>
+				<param name="condition" value="$EXP[info_has_set]"/>
+				<param name="onclick" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
+			</include>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Player UI, laid out like the Jellyfin web player:
+	  DialogSeekBar  title, progress, times    (Kodi shows it while seeking, paused or with the OSD)
+	  VideoOSD       transport and track buttons under the bar
+-->
+<includes>
+	<expression name="osd_bar_visible">Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo) | Player.ShowTime</expression>
+
+	<variable name="osd_overline">
+		<value condition="VideoPlayer.Content(episodes)">$INFO[VideoPlayer.TVShowTitle]</value>
+		<value condition="VideoPlayer.Content(musicvideos) | Player.HasAudio">$INFO[MusicPlayer.Artist]</value>
+		<value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.ChannelName]</value>
+	</variable>
+	<variable name="osd_title">
+		<value condition="VideoPlayer.Content(episodes)">$INFO[VideoPlayer.Season,S]$INFO[VideoPlayer.Episode,:E, - ]$INFO[VideoPlayer.Title]</value>
+		<value condition="Player.HasAudio">$INFO[MusicPlayer.Title]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<variable name="osd_subline">
+		<value condition="VideoPlayer.Content(movies)">$INFO[VideoPlayer.Year]</value>
+		<value condition="Player.HasAudio">$INFO[MusicPlayer.Album]</value>
+		<value condition="Player.ChapterCount">$INFO[Player.ChapterName]</value>
+	</variable>
+	<variable name="osd_playpause">
+		<value condition="Player.Paused | Player.Forwarding | Player.Rewinding">$VAR[ic_play_arrow]</value>
+		<value>$VAR[ic_pause]</value>
+	</variable>
+
+	<variable name="osd_repeat">
+		<value condition="Playlist.IsRepeatOne">$VAR[ic_repeat_one]</value>
+		<value>$VAR[ic_repeat]</value>
+	</variable>
+	<variable name="osd_time">
+		<value condition="Player.Seeking | Player.HasPerformedSeek(3)">$INFO[Player.SeekTime]</value>
+		<value>$INFO[Player.Time]</value>
+	</variable>
+	<variable name="osd_hint">
+		<value condition="Control.HasFocus(600)">$LOCALIZE[210]</value>
+		<value condition="Control.HasFocus(601)">-10 s</value>
+		<value condition="Control.HasFocus(606)">+30 s</value>
+		<value condition="Control.HasFocus(607)">$LOCALIZE[209]</value>
+		<value condition="Control.HasFocus(603)">$LOCALIZE[31148]</value>
+		<value condition="Control.HasFocus(700)">$LOCALIZE[31082]</value>
+		<value condition="Control.HasFocus(701)">$LOCALIZE[31081]</value>
+		<value condition="Control.HasFocus(702)">$LOCALIZE[31083]</value>
+		<value condition="Control.HasFocus(703)">$LOCALIZE[31086]</value>
+		<value condition="Control.HasFocus(704)">$LOCALIZE[31085]</value>
+	</variable>
+
+	<!-- Round OSD button with a Material glyph as its label. -->
+	<include name="OSDButton">
+		<param name="size">80</param>
+		<param name="font">ic40</param>
+		<param name="visible">true</param>
+		<param name="top">8</param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<top>$PARAM[top]</top>
+				<width>$PARAM[size]</width><height>$PARAM[size]</height>
+				<font>$PARAM[font]</font>
+				<label>$PARAM[icon]</label>
+				<align>center</align><aligny>center</aligny>
+				<textoffsetx>0</textoffsetx>
+				<textcolor>text</textcolor>
+				<focusedcolor>bg</focusedcolor>
+				<texturefocus colordiffuse="text">common/circle.png</texturefocus>
+				<texturenofocus/>
+				<onclick>$PARAM[onclick]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+
+	<include name="ProcessRow">
+		<control type="group">
+			<width>828</width><height>68</height>
+			<visible>!String.IsEmpty($PARAM[check])</visible>
+			<control type="label">
+				<width>240</width><height>68</height>
+				<font>f_small</font><textcolor>text_dim</textcolor>
+				<label>$LOCALIZE[$PARAM[label]]</label>
+			</control>
+			<control type="label">
+				<left>250</left><width>578</width><height>68</height>
+				<font>f_small_m</font><textcolor>text</textcolor>
+				<label>$PARAM[info]</label>
+			</control>
+		</control>
+	</include>
+
+	<include name="BookmarkCard">
+		<control type="group">
+			<left>14</left><top>14</top><width>372</width><height>210</height>
+			<control type="image">
+				<texture border="12" colordiffuse="surface_hi">common/box_r12.png</texture>
+			</control>
+			<control type="label">
+				<align>center</align><aligny>center</aligny>
+				<font>ic48</font><textcolor>text_off</textcolor>
+				<label>$VAR[ic_bookmark]</label>
+			</control>
+			<control type="image">
+				<aspectratio>scale</aspectratio>
+				<texture background="true" diffuse="masks/landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+			</control>
+			<include content="CardFrame" condition="$PARAM[focused]"><param name="list_id" value="11"/></include>
+		</control>
+		<control type="label">
+			<left>14</left><top>230</top><width>372</width><height>40</height>
+			<include content="CardTextFocus" condition="$PARAM[focused]"/>
+			<align>center</align><font>f_small_m</font><textcolor>text_2</textcolor>
+			<label>$INFO[ListItem.Label]$INFO[ListItem.Label2,  •  ,]</label>
+		</control>
+	</include>
+
+	<include name="SubtitleRow">
+		<control type="image">
+			<left>0</left><top>2</top><width>1148</width><height>72</height>
+			<texture border="16" colordiffuse="accent">common/box_r16.png</texture>
+			<visible>$PARAM[focused] + Control.HasFocus(120)</visible>
+		</control>
+		<control type="label">
+			<left>24</left><top>0</top><width>200</width><height>76</height>
+			<font>f_small_m</font><aligny>center</aligny><textcolor>text_dim</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<include content="CardTextFocus" condition="$PARAM[focused]"/>
+			<left>230</left><top>0</top><width>740</width><height>76</height>
+			<font>f_list</font><aligny>center</aligny><textcolor>text</textcolor>
+			<label>$INFO[ListItem.Label2]</label>
+		</control>
+		<control type="label">
+			<right>24</right><top>0</top><width>160</width><height>76</height>
+			<align>right</align><font>f_tiny_m</font><aligny>center</aligny><textcolor>text_dim</textcolor>
+			<label>$VAR[subtitle_flags]</label>
+		</control>
+	</include>
+	<variable name="subtitle_flags">
+		<value condition="String.IsEqual(ListItem.Property(sync),true) + String.IsEqual(ListItem.Property(hearing_imp),true)">SYNC  •  CC</value>
+		<value condition="String.IsEqual(ListItem.Property(sync),true)">SYNC</value>
+		<value condition="String.IsEqual(ListItem.Property(hearing_imp),true)">CC</value>
+	</variable>
+
+	<!-- Bottom shade that keeps the white text readable over bright video. -->
+	<include name="OSDShade">
+		<control type="image">
+			<left>0</left><bottom>0</bottom><width>1920</width><height>520</height>
+			<texture colordiffuse="E6000000">common/gradient_b.png</texture>
+		</control>
+	</include>
+</includes>

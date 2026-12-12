@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<timers>
+	<!-- Hide the video OSD after 5 s without input while playing, like the Jellyfin web player. -->
+	<timer>
+		<name>osd_autoclose</name>
+		<start reset="true">Window.IsActive(videoosd) + Player.Playing + !Skin.HasSetting(osd_no_autoclose)</start>
+		<reset>Window.IsActive(videoosd) + !System.IdleTime(1) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(osd_autoclose),1)</reset>
+		<stop>!Window.IsActive(videoosd) | Player.Paused | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(videobookmarks) | Window.IsActive(playerprocessinfo) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(osd_autoclose),5)</stop>
+		<onstop condition="Window.IsActive(videoosd) + Player.Playing + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(osd_autoclose),5)">Dialog.Close(videoosd)</onstop>
+	</timer>
+</timers>

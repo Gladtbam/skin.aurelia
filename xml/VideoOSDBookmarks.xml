@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 11 bookmark thumbnails, 2 add bookmark, 3 clear, 4 add episode bookmark. -->
+<window>
+	<!-- Kodi fills the list after the window opens and an empty list cannot take focus: start on the buttons. -->
+	<defaultcontrol always="true">9001</defaultcontrol>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<control type="image">
+			<left>0</left><bottom>0</bottom><width>1920</width><height>560</height>
+			<texture colordiffuse="F0000000">common/gradient_b.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left><bottom>420</bottom><width>1000</width><height>60</height>
+			<font>f_section</font><textcolor>text</textcolor>
+			<label>$LOCALIZE[31086]</label>
+		</control>
+		<control type="list" id="11">
+			<left>66</left><bottom>140</bottom><width>1788</width><height>280</height>
+			<orientation>horizontal</orientation>
+			<ondown>9001</ondown>
+			<itemlayout width="400" height="280">
+				<include content="BookmarkCard"><param name="focused" value="false"/></include>
+			</itemlayout>
+			<focusedlayout width="400" height="280">
+				<include content="BookmarkCard"><param name="focused" value="true"/></include>
+			</focusedlayout>
+		</control>
+		<control type="label">
+			<left>80</left><bottom>260</bottom><width>1700</width><height>60</height>
+			<font>f_body</font><textcolor>text_dim</textcolor>
+			<label>$LOCALIZE[31119]</label>
+			<visible>Integer.IsEqual(Container(11).NumItems,0)</visible>
+		</control>
+		<control type="grouplist" id="9001">
+			<left>80</left><bottom>48</bottom><width>1760</width><height>72</height>
+			<orientation>horizontal</orientation><itemgap>16</itemgap>
+			<onup>11</onup>
+			<include content="DialogButton"><param name="id" value="2"/><param name="label" value="$LOCALIZE[294]"/></include>
+			<include content="DialogButton"><param name="id" value="4"/><param name="label" value="$LOCALIZE[20406]"/><param name="visible" value="VideoPlayer.Content(episodes)"/></include>
+			<include content="DialogButton"><param name="id" value="3"/><param name="label" value="$LOCALIZE[296]"/></include>
+		</control>
+	</controls>
+</window>

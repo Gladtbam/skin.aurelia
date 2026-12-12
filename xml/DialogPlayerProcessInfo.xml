@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<control type="group">
+			<left>80</left><top>60</top><width>900</width><height>560</height>
+			<control type="image">
+				<texture border="24" colordiffuse="E6181818">common/box_r24.png</texture>
+			</control>
+			<control type="grouplist">
+				<left>36</left><top>28</top><width>828</width><height>510</height>
+				<itemgap>0</itemgap>
+				<include content="ProcessRow"><param name="check" value="Player.Process(videodecoder)"/><param name="label" value="31137"/><param name="info" value="$INFO[Player.Process(videodecoder)]$INFO[Player.Process(videohwdecoder), (HW: ,)]"/></include>
+				<include content="ProcessRow"><param name="check" value="Player.Process(videowidth)"/><param name="label" value="31138"/><param name="info" value="$INFO[Player.Process(videowidth)]$INFO[Player.Process(videoheight),×,]$INFO[Player.Process(videoscantype), ,]$INFO[Player.Process(videofps),  •  , fps]"/></include>
+				<include content="ProcessRow"><param name="check" value="Player.Process(pixformat)"/><param name="label" value="31139"/><param name="info" value="$INFO[Player.Process(pixformat)]$INFO[Player.Process(deintmethod),  •  ,]$INFO[Player.Process(videodar),  •  DAR ,]"/></include>
+				<include content="ProcessRow"><param name="check" value="Player.Process(audiodecoder)"/><param name="label" value="31081"/><param name="info" value="$INFO[Player.Process(audiodecoder)]$INFO[Player.Process(audiochannels),  •  ,]$INFO[Player.Process(audiosamplerate),  •  , Hz]$INFO[Player.Process(audiobitspersample),  •  , bit]"/></include>
+				<include content="ProcessRow"><param name="check" value="Player.CacheLevel"/><param name="label" value="31115"/><param name="info" value="$INFO[Player.CacheLevel,Cache ,%]$INFO[System.CpuUsage,  •  CPU ,]"/></include>
+				<include content="ProcessRow"><param name="check" value="Player.PlaySpeed"/><param name="label" value="31092"/><param name="info" value="$INFO[Player.PlaySpeed,,x]"/></include>
+				<include content="ProcessRow"><param name="check" value="VideoPlayer.SubtitlesLanguage"/><param name="label" value="31082"/><param name="info" value="$INFO[VideoPlayer.SubtitlesLanguage]"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

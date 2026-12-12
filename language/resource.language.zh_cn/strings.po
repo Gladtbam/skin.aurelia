@@ -1,0 +1,595 @@
+# Kodi Media Center language file
+# Addon Name: Aurelia
+# Addon id: skin.aurelia
+msgid ""
+msgstr ""
+"Project-Id-Version: skin.aurelia\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#31000"
+msgid "My Media"
+msgstr "我的媒体"
+
+msgctxt "#31001"
+msgid "Continue Watching"
+msgstr "继续观看"
+
+msgctxt "#31002"
+msgid "Next Up"
+msgstr "下一集"
+
+msgctxt "#31003"
+msgid "Latest Movies"
+msgstr "最新电影"
+
+msgctxt "#31004"
+msgid "Latest Episodes"
+msgstr "最新剧集"
+
+msgctxt "#31005"
+msgid "Favourite Movies"
+msgstr "收藏的电影"
+
+msgctxt "#31006"
+msgid "Favourite Shows"
+msgstr "收藏的剧集"
+
+msgctxt "#31007"
+msgid "Recommended"
+msgstr "为你推荐"
+
+msgctxt "#31008"
+msgid "Latest Music"
+msgstr "最新音乐"
+
+msgctxt "#31009"
+msgid "Favourites"
+msgstr "收藏"
+
+msgctxt "#31010"
+msgid "Home"
+msgstr "首页"
+
+msgctxt "#31011"
+msgid "Search"
+msgstr "搜索"
+
+msgctxt "#31012"
+msgid "Kodi Favourites"
+msgstr "Kodi 收藏夹"
+
+msgctxt "#31013"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "#31014"
+msgid "Power"
+msgstr "电源"
+
+msgctxt "#31015"
+msgid "Movies"
+msgstr "电影"
+
+msgctxt "#31016"
+msgid "TV Shows"
+msgstr "剧集"
+
+msgctxt "#31017"
+msgid "Music"
+msgstr "音乐"
+
+msgctxt "#31018"
+msgid "Music Videos"
+msgstr "音乐视频"
+
+msgctxt "#31019"
+msgid "Add-ons"
+msgstr "插件"
+
+msgctxt "#31020"
+msgid "Syncing library…"
+msgstr "正在同步媒体库…"
+
+msgctxt "#31021"
+msgid "Server offline"
+msgstr "服务器离线"
+
+msgctxt "#31022"
+msgid "Your library is empty"
+msgstr "媒体库还是空的"
+
+msgctxt "#31023"
+msgid "Install Jellyfin for Kodi or JellyCon, or add a video source."
+msgstr "安装 Jellyfin for Kodi 或 JellyCon 插件，或添加视频源。"
+
+msgctxt "#31024"
+msgid "Open add-on"
+msgstr "打开插件"
+
+msgctxt "#31025"
+msgid "Recently Added"
+msgstr "最近添加"
+
+msgctxt "#31026"
+msgid "Seasons"
+msgstr "季"
+
+msgctxt "#31027"
+msgid "Episodes"
+msgstr "集"
+
+msgctxt "#31028"
+msgid "Cast & Crew"
+msgstr "演职人员"
+
+msgctxt "#31029"
+msgid "More Like This"
+msgstr "相似推荐"
+
+msgctxt "#31030"
+msgid "Play"
+msgstr "播放"
+
+msgctxt "#31031"
+msgid "Resume"
+msgstr "继续播放"
+
+msgctxt "#31032"
+msgid "Trailer"
+msgstr "预告片"
+
+msgctxt "#31033"
+msgid "Watched"
+msgstr "已观看"
+
+msgctxt "#31034"
+msgid "Favourite"
+msgstr "收藏"
+
+msgctxt "#31035"
+msgid "More"
+msgstr "更多"
+
+msgctxt "#31036"
+msgid "Ends at %s"
+msgstr "%s 结束"
+
+msgctxt "#31037"
+msgid "Directed by"
+msgstr "导演"
+
+msgctxt "#31038"
+msgid "Written by"
+msgstr "编剧"
+
+msgctxt "#31039"
+msgid "Studio"
+msgstr "制片公司"
+
+msgctxt "#31040"
+msgid "Genres"
+msgstr "类型"
+
+msgctxt "#31041"
+msgid "Browse series"
+msgstr "浏览剧集"
+
+msgctxt "#31042"
+msgid "Remaining"
+msgstr "剩余"
+
+msgctxt "#31043"
+msgid "Version"
+msgstr "版本"
+
+msgctxt "#31044"
+msgid "Extras"
+msgstr "花絮"
+
+msgctxt "#31045"
+msgid "Unwatched"
+msgstr "未观看"
+
+msgctxt "#31046"
+msgid "items"
+msgstr "项"
+
+msgctxt "#31047"
+msgid "Sort"
+msgstr "排序"
+
+msgctxt "#31048"
+msgid "View"
+msgstr "视图"
+
+msgctxt "#31049"
+msgid "Filter"
+msgstr "筛选"
+
+msgctxt "#31050"
+msgid "List"
+msgstr "列表"
+
+msgctxt "#31051"
+msgid "Posters"
+msgstr "海报"
+
+msgctxt "#31052"
+msgid "Thumbnails"
+msgstr "缩略图"
+
+msgctxt "#31053"
+msgid "Details"
+msgstr "详情列表"
+
+msgctxt "#31054"
+msgid "Square"
+msgstr "方形"
+
+msgctxt "#31055"
+msgid "Ascending"
+msgstr "升序"
+
+msgctxt "#31056"
+msgid "Descending"
+msgstr "降序"
+
+msgctxt "#31057"
+msgid "Hide watched"
+msgstr "隐藏已看"
+
+msgctxt "#31058"
+msgid "Show all"
+msgstr "显示全部"
+
+msgctxt "#31059"
+msgid "Update library"
+msgstr "更新媒体库"
+
+msgctxt "#31060"
+msgid "Skin settings"
+msgstr "皮肤设置"
+
+msgctxt "#31061"
+msgid "Content source"
+msgstr "内容来源"
+
+msgctxt "#31062"
+msgid "Automatic"
+msgstr "自动"
+
+msgctxt "#31063"
+msgid "Jellyfin for Kodi"
+msgstr "Jellyfin for Kodi"
+
+msgctxt "#31064"
+msgid "JellyCon"
+msgstr "JellyCon"
+
+msgctxt "#31065"
+msgid "Kodi library only"
+msgstr "仅 Kodi 媒体库"
+
+msgctxt "#31066"
+msgid "Show item backdrop on home"
+msgstr "首页显示背景图"
+
+msgctxt "#31067"
+msgid "Home rows"
+msgstr "首页行"
+
+msgctxt "#31068"
+msgid "Animations"
+msgstr "动画"
+
+msgctxt "#31069"
+msgid "Reduce motion"
+msgstr "减少动画"
+
+msgctxt "#31070"
+msgid "Show clock"
+msgstr "显示时钟"
+
+msgctxt "#31071"
+msgid "General"
+msgstr "常规"
+
+msgctxt "#31072"
+msgid "Playback"
+msgstr "播放"
+
+msgctxt "#31073"
+msgid "Show progress bar when seeking"
+msgstr "快进时显示进度条"
+
+msgctxt "#31074"
+msgid "Automatic: Jellyfin for Kodi if installed, otherwise JellyCon, otherwise the Kodi library."
+msgstr "自动：装了 Jellyfin for Kodi 就用它，否则用 JellyCon，都没有则用 Kodi 媒体库。"
+
+msgctxt "#31075"
+msgid "Fonts: switch between Noto Sans CJK and Kodi's Arial in Settings > Interface > Skin > Fonts."
+msgstr "字体：在 设置 > 界面 > 皮肤 > 字体 中切换 Noto Sans CJK 或 Kodi 内置 Arial。"
+
+msgctxt "#31076"
+msgid "Show Kodi library rows"
+msgstr "显示 Kodi 媒体库行"
+
+msgctxt "#31077"
+msgid "Hide this row"
+msgstr "隐藏此行"
+
+msgctxt "#31078"
+msgid "Library"
+msgstr "媒体库"
+
+msgctxt "#31079"
+msgid "Use as source"
+msgstr "用作来源"
+
+msgctxt "#31080"
+msgid "Now Playing"
+msgstr "正在播放"
+
+msgctxt "#31081"
+msgid "Audio"
+msgstr "音频"
+
+msgctxt "#31082"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "#31083"
+msgid "Video settings"
+msgstr "视频设置"
+
+msgctxt "#31084"
+msgid "Audio settings"
+msgstr "音频设置"
+
+msgctxt "#31085"
+msgid "Playback info"
+msgstr "播放信息"
+
+msgctxt "#31086"
+msgid "Bookmarks"
+msgstr "书签"
+
+msgctxt "#31087"
+msgid "Chapters"
+msgstr "章节"
+
+msgctxt "#31088"
+msgid "Playlist"
+msgstr "播放列表"
+
+msgctxt "#31089"
+msgid "Next"
+msgstr "下一个"
+
+msgctxt "#31090"
+msgid "Up next"
+msgstr "即将播放"
+
+msgctxt "#31091"
+msgid "Download subtitles"
+msgstr "下载字幕"
+
+msgctxt "#31092"
+msgid "Playback speed"
+msgstr "播放速度"
+
+msgctxt "#31093"
+msgid "Paused"
+msgstr "已暂停"
+
+msgctxt "#31094"
+msgid "Seeking"
+msgstr "跳转中"
+
+msgctxt "#31100"
+msgid "Shut down"
+msgstr "关机"
+
+msgctxt "#31101"
+msgid "Restart"
+msgstr "重启"
+
+msgctxt "#31102"
+msgid "Exit Kodi"
+msgstr "退出 Kodi"
+
+msgctxt "#31103"
+msgid "Sleep"
+msgstr "睡眠"
+
+msgctxt "#31104"
+msgid "Switch user"
+msgstr "切换用户"
+
+msgctxt "#31105"
+msgid "Reload skin"
+msgstr "重新加载皮肤"
+
+msgctxt "#31106"
+msgid "Jellyfin settings"
+msgstr "Jellyfin 设置"
+
+msgctxt "#31107"
+msgid "Sync libraries"
+msgstr "同步媒体库"
+
+msgctxt "#31108"
+msgid "Change user"
+msgstr "切换 Jellyfin 用户"
+
+msgctxt "#31109"
+msgid "System info"
+msgstr "系统信息"
+
+msgctxt "#31110"
+msgid "File manager"
+msgstr "文件管理"
+
+msgctxt "#31111"
+msgid "Event log"
+msgstr "事件日志"
+
+msgctxt "#31112"
+msgid "Interface"
+msgstr "界面"
+
+msgctxt "#31113"
+msgid "Media"
+msgstr "媒体"
+
+msgctxt "#31114"
+msgid "Player"
+msgstr "播放器"
+
+msgctxt "#31115"
+msgid "System"
+msgstr "系统"
+
+msgctxt "#31116"
+msgid "Services"
+msgstr "服务"
+
+msgctxt "#31117"
+msgid "Profiles"
+msgstr "配置文件"
+
+msgctxt "#31118"
+msgid "Search movies, shows, episodes…"
+msgstr "搜索电影、剧集、单集…"
+
+msgctxt "#31119"
+msgid "No results"
+msgstr "没有结果"
+
+msgctxt "#31120"
+msgid "Type to search"
+msgstr "输入关键字搜索"
+
+msgctxt "#31121"
+msgid "Uppercase"
+msgstr "大写"
+
+msgctxt "#31122"
+msgid "Symbols"
+msgstr "符号"
+
+msgctxt "#31123"
+msgid "Done"
+msgstr "完成"
+
+msgctxt "#31124"
+msgid "Cancel"
+msgstr "取消"
+
+msgctxt "#31125"
+msgid "OK"
+msgstr "确定"
+
+msgctxt "#31126"
+msgid "Yes"
+msgstr "是"
+
+msgctxt "#31127"
+msgid "No"
+msgstr "否"
+
+msgctxt "#31128"
+msgid "Loading…"
+msgstr "加载中…"
+
+msgctxt "#31129"
+msgid "Close"
+msgstr "关闭"
+
+msgctxt "#31130"
+msgid "Play from beginning"
+msgstr "从头播放"
+
+msgctxt "#31131"
+msgid "More from"
+msgstr "更多来自"
+
+msgctxt "#31132"
+msgid "Collection"
+msgstr "合集"
+
+msgctxt "#31133"
+msgid "min"
+msgstr "分钟"
+
+msgctxt "#31134"
+msgid "Stereo"
+msgstr "立体声"
+
+msgctxt "#31135"
+msgid "Muted"
+msgstr "静音"
+
+msgctxt "#31136"
+msgid "Ends at"
+msgstr "结束于"
+
+msgctxt "#31137"
+msgid "Decoder"
+msgstr "解码器"
+
+msgctxt "#31138"
+msgid "Video"
+msgstr "视频"
+
+msgctxt "#31139"
+msgid "Output"
+msgstr "输出"
+
+msgctxt "#31140"
+msgid "Show backdrops in libraries"
+msgstr "媒体库显示背景图"
+
+msgctxt "#31141"
+msgid "Show pause icon"
+msgstr "显示暂停图标"
+
+msgctxt "#31142"
+msgid "Update libraries"
+msgstr "更新媒体库"
+
+msgctxt "#31143"
+msgid "Manage libraries"
+msgstr "管理媒体库"
+
+msgctxt "#31144"
+msgid "Add user to session"
+msgstr "添加同屏用户"
+
+msgctxt "#31145"
+msgid "Clear cache"
+msgstr "清除缓存"
+
+msgctxt "#31146"
+msgid "Rules"
+msgstr "规则"
+
+msgctxt "#31147"
+msgid "Not installed"
+msgstr "未安装"
+
+msgctxt "#31148"
+msgid "Stop"
+msgstr "停止"
+
+msgctxt "#31149"
+msgid "Install"
+msgstr "安装"
+
+msgctxt "#31150"
+msgid "Hide player controls automatically"
+msgstr "自动隐藏播放控制条"

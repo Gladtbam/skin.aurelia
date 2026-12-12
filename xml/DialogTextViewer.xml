@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">60</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1400</width><height>920</height>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="width" value="1300"/></include>
+			<control type="textbox" id="5">
+				<left>48</left><top>110</top><width>1270</width><height>770</height>
+				<font>f_body</font>
+				<textcolor>text_2</textcolor>
+				<pagecontrol>60</pagecontrol>
+			</control>
+			<control type="group">
+				<left>1350</left><top>110</top><height>770</height>
+				<include>Scrollbar</include>
+			</control>
+		</control>
+	</controls>
+</window>

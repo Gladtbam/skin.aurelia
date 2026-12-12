@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Palette after the Jellyfin web dark theme. Format: AARRGGBB. -->
+<colors>
+	<color name="bg">FF101010</color>
+	<color name="bg_alpha">E6101010</color>
+	<color name="scrim">CC000000</color>
+	<color name="surface">FF1C1C1C</color>
+	<color name="surface_hi">FF292929</color>
+	<color name="surface_top">FF333333</color>
+	<color name="card_empty">FF242424</color>
+	<color name="divider">1FFFFFFF</color>
+
+	<color name="accent">FF00A4DC</color>
+	<color name="accent_hi">FF33B6E3</color>
+	<color name="accent_soft">3300A4DC</color>
+	<color name="purple">FFAA5CC3</color>
+
+	<color name="text">FFFFFFFF</color>
+	<color name="text_2">DEFFFFFF</color>
+	<color name="text_dim">99FFFFFF</color>
+	<color name="text_off">61FFFFFF</color>
+	<color name="text_on_accent">FFFFFFFF</color>
+
+	<color name="track">40FFFFFF</color>
+	<color name="shadow">80000000</color>
+	<color name="good">FF52B54B</color>
+	<color name="warn">FFF2A33A</color>
+	<color name="bad">FFE0533D</color>
+	<color name="star">FFF2B01E</color>
+</colors>

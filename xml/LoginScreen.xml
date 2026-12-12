@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 52 profiles, 2 header, 3 selected profile. -->
+<window>
+	<defaultcontrol always="true">52</defaultcontrol>
+	<backgroundcolor>FF101010</backgroundcolor>
+	<controls>
+		<include>Background</include>
+		<control type="label" id="2">
+			<left>0</left><top>220</top><width>1920</width><height>80</height>
+			<align>center</align><font>f_hero</font><textcolor>text</textcolor>
+		</control>
+		<control type="label" id="3">
+			<left>0</left><top>310</top><width>1920</width><height>48</height>
+			<align>center</align><font>f_body</font><textcolor>text_dim</textcolor>
+		</control>
+		<control type="panel" id="52">
+			<centerleft>50%</centerleft><top>420</top><width>1500</width><height>400</height>
+			<orientation>horizontal</orientation>
+			<include>Anim_WindowFade</include>
+			<itemlayout width="300" height="380">
+				<include content="ProfileCard"><param name="focused" value="false"/></include>
+			</itemlayout>
+			<focusedlayout width="300" height="380">
+				<include content="ProfileCard"><param name="focused" value="true"/></include>
+			</focusedlayout>
+		</control>
+		<control type="label">
+			<right>80</right><top>40</top><width>400</width><height>56</height>
+			<align>right</align><font>f_clock</font><textcolor>text_2</textcolor>
+			<label>$INFO[System.Time]</label>
+		</control>
+	</controls>
+</window>

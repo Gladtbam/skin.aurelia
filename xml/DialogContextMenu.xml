@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kodi clones button 1000 into grouplist 996 and resizes background 999 to fit. -->
+<window>
+	<defaultcontrol>996</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<coordinates><left>0</left><top>0</top></coordinates>
+	<controls>
+		<control type="image">
+			<left>-1920</left><top>-1080</top><width>5760</width><height>3240</height>
+			<texture colordiffuse="99000000">common/white.png</texture>
+		</control>
+		<control type="button">
+			<left>-1920</left><top>-1080</top><width>5760</width><height>3240</height>
+			<texturefocus/><texturenofocus/>
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<control type="image" id="999">
+				<left>0</left><top>0</top><width>520</width><height>828</height>
+				<texture border="24" colordiffuse="surface_hi">common/box_r24.png</texture>
+			</control>
+			<control type="grouplist" id="996">
+				<left>14</left><top>14</top><width>492</width><height max="800">auto</height>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+			</control>
+		</control>
+		<control type="button" id="1000">
+			<width>492</width><height>72</height>
+			<font>f_list</font>
+			<textoffsetx>28</textoffsetx>
+			<aligny>center</aligny>
+			<textcolor>text_2</textcolor>
+			<focusedcolor>text_on_accent</focusedcolor>
+			<texturefocus border="16" colordiffuse="accent">common/box_r16.png</texturefocus>
+			<texturenofocus/>
+		</control>
+	</controls>
+</window>

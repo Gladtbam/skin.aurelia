@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Yes/No, OK and progress dialogs (Kodi hides and labels buttons 10/11/12). -->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1000</width><height>440</height>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="width" value="904"/></include>
+			<control type="textbox" id="9">
+				<left>48</left><top>110</top><width>904</width><height>170</height>
+				<font>f_body</font>
+				<textcolor>text_2</textcolor>
+				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+			<control type="group">
+				<left>48</left><top>292</top><width>904</width>
+				<include content="DialogProgress"><param name="id" value="20"/><param name="info" value="System.Progressbar"/></include>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><top>336</top><width>904</width>
+				<include>DialogButtonRow</include>
+				<include content="DialogButton"><param name="id" value="12"/><param name="width" value="240"/></include>
+				<include content="DialogButton"><param name="id" value="10"/><param name="width" value="240"/></include>
+				<include content="DialogButton"><param name="id" value="11"/><param name="width" value="240"/></include>
+			</control>
+		</control>
+	</controls>
+</window>

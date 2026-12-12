@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 2 profiles, 4 login screen toggle, 5 auto login. -->
+<window>
+	<defaultcontrol always="true">2</defaultcontrol>
+	<backgroundcolor>FF101010</backgroundcolor>
+	<controls>
+		<include>Background</include>
+		<include content="TopBar"><param name="title" value="$LOCALIZE[31117]"/><param name="buttons" value="false"/></include>
+		<control type="group">
+			<left>80</left><top>150</top>
+			<include>Anim_WindowFade</include>
+			<control type="grouplist" id="9000">
+				<left>0</left><top>0</top><width>560</width><height>300</height>
+				<itemgap>8</itemgap>
+				<onright>2</onright>
+				<control type="radiobutton" id="4">
+					<include>SettingRowLook</include><width>560</width>
+					<radioposx>460</radioposx><radiowidth>72</radiowidth><radioheight>40</radioheight>
+					<label>$LOCALIZE[20096]</label>
+				</control>
+				<control type="button" id="5">
+					<include>SettingRowLook</include><width>560</width>
+					<label>$LOCALIZE[33084]</label>
+				</control>
+			</control>
+			<control type="panel" id="2">
+				<left>600</left><top>0</top><width>1160</width><height>820</height>
+				<onleft>9000</onleft>
+				<itemlayout width="290" height="380">
+					<include content="ProfileCard"><param name="focused" value="false"/></include>
+				</itemlayout>
+				<focusedlayout width="290" height="380">
+					<include content="ProfileCard"><param name="focused" value="true"/></include>
+				</focusedlayout>
+			</control>
+		</control>
+	</controls>
+</window>
