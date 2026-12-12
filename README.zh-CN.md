@@ -223,7 +223,7 @@ Kodi 如何处理字体，以及字体为什么这样制作：
 
 ## 许可证
 
-- 皮肤代码与贴图：GPL-2.0-or-later（[`LICENSE`](LICENSE)）。
+- 皮肤代码与贴图：GPL-3.0-only（[`LICENSE`](LICENSE)）。
 - Noto Sans CJK：SIL Open Font License 1.1（`addons/resource.font.aurelia/LICENSE.txt`）。
 - Material Symbols：Apache License 2.0（`fonts/MaterialSymbols-LICENSE.txt`）。
 

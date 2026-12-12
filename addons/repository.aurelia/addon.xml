@@ -16,7 +16,7 @@
 		<description lang="en_GB">Repository for Aurelia, a Jellyfin-web inspired skin for Kodi 21 and 22, and for its Noto Sans CJK font add-on.</description>
 		<description lang="zh_CN">Aurelia 的插件仓库：仿 Jellyfin 网页端的 Kodi 21/22 皮肤，以及它使用的 Noto Sans CJK 字体插件。</description>
 		<platform>all</platform>
-		<license>GPL-2.0-or-later</license>
+		<license>GPL-3.0-only</license>
 		<source>https://github.com/Gladtbam/skin.aurelia</source>
 		<assets>
 			<icon>icon.png</icon>

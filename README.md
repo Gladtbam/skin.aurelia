@@ -221,7 +221,7 @@ Testing was done on Kodi 21.3 (macOS). Kodi 22 has not been tested on a real ins
 
 ## Licences
 
-- Skin code and textures: GPL-2.0-or-later ([`LICENSE`](LICENSE)).
+- Skin code and textures: GPL-3.0-only ([`LICENSE`](LICENSE)).
 - Noto Sans CJK: SIL Open Font License 1.1 (`addons/resource.font.aurelia/LICENSE.txt`).
 - Material Symbols: Apache License 2.0 (`fonts/MaterialSymbols-LICENSE.txt`).
 
