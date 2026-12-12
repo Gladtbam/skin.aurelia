@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Opened by the Install buttons on the Jellyfin settings page of SkinSettings.xml
+	when Kodi has no repository that offers Jellyfin for Kodi or JellyCon: neither is
+	in Kodi's official repository, and InstallAddon does nothing at all for an add-on
+	it cannot find. Explains how to add the Jellyfin repository.
+
+	The steps use Kodi's own strings (File manager, Add source, Install from zip
+	file), so they match the menus in any interface language.
+-->
+<window type="dialog" id="1109">
+	<defaultcontrol always="true">11</defaultcontrol>
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1200</width><height>520</height>
+			<include>DialogCard</include>
+			<include content="DialogHeading"><param name="label" value="$LOCALIZE[31157]"/><param name="width" value="1104"/></include>
+			<control type="textbox">
+				<left>48</left><top>116</top><width>1104</width><height>110</height>
+				<font>f_body</font>
+				<textcolor>text_2</textcolor>
+				<label>$LOCALIZE[31158]</label>
+			</control>
+			<control type="textbox">
+				<left>48</left><top>248</top><width>1104</width><height>150</height>
+				<font>f_body</font>
+				<textcolor>text</textcolor>
+				<label>1.  $LOCALIZE[7] → $LOCALIZE[1026] → https://kodi.jellyfin.org[CR]2.  $LOCALIZE[24041] → $LOCALIZE[31159] → repository.jellyfin.kodi.zip[CR]3.  $LOCALIZE[31160]</label>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><top>408</top><width>1104</width>
+				<include>DialogButtonRow</include>
+				<control type="button" id="10">
+					<width>auto</width>
+					<include>DialogButtonLook</include>
+					<label>$LOCALIZE[15067]</label>
+					<onclick>Dialog.Close(1109)</onclick>
+				</control>
+				<control type="button" id="11">
+					<width>auto</width>
+					<include>DialogButtonLook</include>
+					<label>$LOCALIZE[7]</label>
+					<onclick>Dialog.Close(1109)</onclick>
+					<onclick>ActivateWindow(filemanager)</onclick>
+				</control>
+				<!-- Kodi asks to turn on "Unknown sources" first if it is off. -->
+				<control type="button" id="12">
+					<width>auto</width>
+					<include>DialogButtonLook</include>
+					<label>$LOCALIZE[24041]</label>
+					<onclick>Dialog.Close(1109)</onclick>
+					<onclick>InstallFromZip</onclick>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -617,3 +617,19 @@ msgstr "使用 JellyCon 的小部件和搜索。"
 msgctxt "#31156"
 msgid "Doesn't use the Jellyfin add-ons, only Kodi's own library."
 msgstr "不使用 Jellyfin 插件，只用 Kodi 自己的媒体库。"
+
+msgctxt "#31157"
+msgid "The Jellyfin repository is needed"
+msgstr "需要先安装 Jellyfin 仓库"
+
+msgctxt "#31158"
+msgid "Jellyfin for Kodi and JellyCon aren't in Kodi's official repository. Kodi can install them once the Jellyfin repository is installed (the Aurelia repository offers them too)."
+msgstr "Jellyfin for Kodi 和 JellyCon 不在 Kodi 官方仓库里，要先装好 Jellyfin 仓库，Kodi 才能安装它们（Aurelia 仓库也提供这两个插件）。"
+
+msgctxt "#31159"
+msgid "the source you just added"
+msgstr "刚添加的源"
+
+msgctxt "#31160"
+msgid "Come back here and press Install again."
+msgstr "回到这里，再按一次“安装”。"

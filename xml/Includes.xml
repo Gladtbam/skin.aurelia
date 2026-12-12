@@ -17,6 +17,9 @@
 	<expression name="src_jellyfin">String.IsEqual(Skin.String(source),jellyfin) | [String.IsEmpty(Skin.String(source)) + System.HasAddon(plugin.video.jellyfin)]</expression>
 	<expression name="src_jellycon">String.IsEqual(Skin.String(source),jellycon) | [String.IsEmpty(Skin.String(source)) + System.HasAddon(plugin.video.jellycon) + !System.HasAddon(plugin.video.jellyfin)]</expression>
 	<expression name="src_library">!$EXP[src_jellyfin] + !$EXP[src_jellycon]</expression>
+	<!-- A repository that offers Jellyfin for Kodi and JellyCon is installed: Jellyfin's own,
+	     or Aurelia's from 1.1.0 on. Without one, InstallAddon silently does nothing. -->
+	<expression name="jellyfin_installable">System.HasAddon(repository.jellyfin.kodi) | [System.HasAddon(repository.aurelia) + !String.IsEqual(System.AddonVersion(repository.aurelia),1.0.0)]</expression>
 	<!-- Show plain Kodi library tiles when no Jellyfin add-on has published its libraries. -->
 	<expression name="mymedia_native">$EXP[src_library] | [$EXP[src_jellyfin] + String.IsEmpty(Window(Home).Property(Jellyfin.nodes.0.title))] | [$EXP[src_jellycon] + String.IsEmpty(Window(Home).Property(plugin.video.jellycon-view_item.0.id))]</expression>
 	<expression name="jellyfin_syncing">$EXP[src_jellyfin] + String.IsEqual(Window(Home).Property(jellyfin_sync),true)</expression>

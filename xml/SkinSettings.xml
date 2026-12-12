@@ -222,7 +222,8 @@
 					<include>SettingRow</include>
 					<label>$LOCALIZE[31149]</label>
 					<label2>$LOCALIZE[31147]</label2>
-					<onclick>InstallAddon(plugin.video.jellyfin)</onclick>
+					<onclick condition="$EXP[jellyfin_installable]">InstallAddon(plugin.video.jellyfin)</onclick>
+					<onclick condition="!$EXP[jellyfin_installable]">ActivateWindow(1109)</onclick>
 					<visible>!System.HasAddon(plugin.video.jellyfin)</visible>
 				</control>
 				<control type="label" id="491">
@@ -252,7 +253,8 @@
 					<include>SettingRow</include>
 					<label>$LOCALIZE[31149]</label>
 					<label2>$LOCALIZE[31147]</label2>
-					<onclick>InstallAddon(plugin.video.jellycon)</onclick>
+					<onclick condition="$EXP[jellyfin_installable]">InstallAddon(plugin.video.jellycon)</onclick>
+					<onclick condition="!$EXP[jellyfin_installable]">ActivateWindow(1109)</onclick>
 					<visible>!System.HasAddon(plugin.video.jellycon)</visible>
 				</control>
 			</control>

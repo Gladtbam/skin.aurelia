@@ -184,6 +184,7 @@ def main() -> None:
 <li><b>Install from repository → Aurelia Repository → Look and feel → Skin → Aurelia</b>.
 The font add-on is installed with it.</li>
 </ol>
+<p>The repository also offers Jellyfin for Kodi and JellyCon (<b>Video add-ons</b>), downloaded from Jellyfin's own servers.</p>
 <p>Source and instructions: <a href="https://github.com/Gladtbam/skin.aurelia">GitHub</a></p>"""
     write_indexes(out, "Aurelia for Kodi", intro)
     print(f"wrote {out} for {base_url}")

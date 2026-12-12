@@ -15,7 +15,7 @@
 |---|---|---|
 | Aurelia | `skin.aurelia` | 皮肤本体（1920×1080，`xbmc.gui` 5.17.0） |
 | Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK 常规 / 中等 / 粗体，随皮肤一起安装 |
-| Aurelia Repository | `repository.aurelia` | 插件仓库，负责安装和更新上面两个插件 |
+| Aurelia Repository | `repository.aurelia` | 插件仓库，负责安装和更新上面两个插件。它也提供不在 Kodi 官方仓库里的 Jellyfin for Kodi 和 JellyCon，直接从 Jellyfin 官方服务器下载 |
 
 ## 功能
 
@@ -50,7 +50,7 @@
 ## 运行要求
 
 - Kodi 21.x Omega 或 Kodi 22 Piers。Kodi 22 通过向下兼容的 ABI 接受 `xbmc.gui` 5.17.0 依赖。
-- 可选：[Jellyfin for Kodi](https://github.com/jellyfin/jellyfin-kodi) 或 [JellyCon](https://github.com/jellyfin/jellycon)。两个都没装时，皮肤设置的"插件"页会提供安装按钮。
+- 可选：[Jellyfin for Kodi](https://github.com/jellyfin/jellyfin-kodi) 或 [JellyCon](https://github.com/jellyfin/jellycon)。这两个插件都不在 Kodi 官方仓库里。哪个没装，皮肤设置的"Jellyfin 设置"页就会为它提供安装按钮：装了 Aurelia 仓库（1.1.0 及以上）或 Jellyfin 自己的仓库时直接安装，否则会说明怎样添加 Jellyfin 仓库（`Custom_1109_JellyfinRepo.xml`）。
 
 ## 安装
 
@@ -127,7 +127,7 @@ Linux 的目录是 `~/.kodi/addons/`。重启 Kodi 后在 **插件 → 我的插
 | 常规 | 减少动画 | `reduce_motion` |
 | 首页 | 首页显示背景图、逐行显示 / 隐藏 | `home_no_backdrop`、`hide_row_<id>` |
 | 播放 | 显示暂停图标、自动隐藏播放控制条 | `osd_no_pause_icon`、`osd_no_autoclose` |
-| 插件 | Jellyfin for Kodi / JellyCon 的设置、同步、切换用户、清除缓存等 | — |
+| Jellyfin 设置 | Jellyfin for Kodi / JellyCon 的设置、同步、切换用户、清除缓存等；没装的插件有安装按钮 | — |
 
 ## 目录结构
 

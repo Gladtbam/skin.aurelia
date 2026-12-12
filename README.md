@@ -15,7 +15,7 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
 |---|---|---|
 | Aurelia | `skin.aurelia` | The skin (1920×1080, `xbmc.gui` 5.17.0) |
 | Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK in Regular / Medium / Bold; installed with the skin |
-| Aurelia Repository | `repository.aurelia` | Installs and updates the two add-ons above |
+| Aurelia Repository | `repository.aurelia` | Installs and updates the two add-ons above. It also offers Jellyfin for Kodi and JellyCon, which are not in Kodi's official repository, straight from Jellyfin's own servers |
 
 ## Features
 
@@ -48,7 +48,7 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
 ## Requirements
 
 - Kodi 21.x Omega or Kodi 22 Piers. Kodi 22 accepts the `xbmc.gui` 5.17.0 dependency through its backwards-compatible ABI.
-- Optional: [Jellyfin for Kodi](https://github.com/jellyfin/jellyfin-kodi) or [JellyCon](https://github.com/jellyfin/jellycon). If neither is installed, the Add-ons page in skin settings offers an install button.
+- Optional: [Jellyfin for Kodi](https://github.com/jellyfin/jellyfin-kodi) or [JellyCon](https://github.com/jellyfin/jellycon). Neither is in Kodi's official repository. For each one that isn't installed, the Jellyfin settings page in skin settings has an Install button: it installs the add-on when the Aurelia repository (1.1.0 or later) or Jellyfin's own repository is installed, and otherwise explains how to add Jellyfin's repository (`Custom_1109_JellyfinRepo.xml`).
 
 ## Installation
 
@@ -125,7 +125,7 @@ The fonts add-on can also be installed from the repository instead of linked. Wh
 | General | Reduce motion | `reduce_motion` |
 | Home | Show item backdrop on home, show each row | `home_no_backdrop`, `hide_row_<id>` |
 | Playback | Show pause icon, hide player controls automatically | `osd_no_pause_icon`, `osd_no_autoclose` |
-| Add-ons | Jellyfin for Kodi / JellyCon settings, sync, switch user, clear cache, and so on | — |
+| Jellyfin settings | Jellyfin for Kodi / JellyCon settings, sync, switch user, clear cache, and so on; an Install button for each one that is missing | — |
 
 ## Layout
 
