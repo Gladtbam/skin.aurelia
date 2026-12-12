@@ -95,14 +95,17 @@
 		<texturenofocus border="32" colordiffuse="surface_top">common/box_r32.png</texturenofocus>
 		<texturefocus border="32" colordiffuse="accent">common/box_r32.png</texturefocus>
 	</include>
+	<!-- min / max only apply when width is auto. -->
 	<include name="DialogButton">
 		<param name="width">auto</param>
+		<param name="min">1</param>
+		<param name="max">0</param>
 		<param name="label"/>
 		<param name="onclick">noop</param>
 		<param name="visible">true</param>
 		<definition>
 			<control type="button" id="$PARAM[id]">
-				<width>$PARAM[width]</width>
+				<width min="$PARAM[min]" max="$PARAM[max]">$PARAM[width]</width>
 				<include>DialogButtonLook</include>
 				<label>$PARAM[label]</label>
 				<onclick>$PARAM[onclick]</onclick>
