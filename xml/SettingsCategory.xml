@@ -23,6 +23,9 @@
 				<left>0</left><top>720</top><width>440</width><height>72</height>
 				<include>DialogButtonLook</include>
 				<font>f_small_m</font>
+				<!-- Kodi sets the label (Basic / Standard / Advanced / Expert) but leaves the
+				     click to the skin: this action cycles the level. -->
+				<onclick>SettingsLevelChange</onclick>
 				<onup>3</onup><onright>5</onright>
 			</control>
 			<control type="image">

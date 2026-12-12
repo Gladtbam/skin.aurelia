@@ -9,15 +9,19 @@
 			<include>DialogCard</include>
 			<include content="DialogHeading"><param name="id" value="2"/><param name="width" value="1300"/></include>
 			<control type="button" id="20">
-				<right>48</right><top>32</top><width>auto</width>
+				<left>1352</left><top>32</top><width>280</width>
 				<include>DialogButtonLook</include>
 				<height>60</height>
 				<font>f_small_m</font>
+				<!-- Setting level: Kodi sets the label, the click is up to the skin. -->
+				<onclick>SettingsLevelChange</onclick>
+				<onleft>3</onleft><ondown>5</ondown>
 			</control>
 			<control type="grouplist" id="3">
 				<left>36</left><top>110</top><width>440</width><height>760</height>
 				<itemgap>4</itemgap>
 				<onright>5</onright>
+				<onup>20</onup>
 			</control>
 			<control type="image">
 				<left>496</left><top>110</top><width>2</width><height>740</height>
@@ -28,7 +32,7 @@
 				<itemgap>0</itemgap>
 				<pagecontrol>60</pagecontrol>
 				<onleft>3</onleft><onright>60</onright>
-				<ondown>9001</ondown>
+				<onup>20</onup><ondown>9001</ondown>
 			</control>
 			<control type="group">
 				<left>1636</left><top>120</top><height>620</height>
