@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	One-time offer to switch Kodi to Simplified Chinese, opened by the lang_prompt
+	timer (Timers.xml) once the skin is in use. The text is bilingual on purpose:
+	the interface is usually still English when this shows, so it does not use
+	strings.po.
+
+	Kodi ships English only; other interface languages are add-ons from the official
+	repository. If resource.language.zh_cn is missing, InstallAddon fetches it first
+	and the lang_apply timer switches once it is installed (onclick conditions are
+	all evaluated on click, so this button cannot wait for the install itself).
+-->
+<window type="dialog" id="1108">
+	<defaultcontrol always="true">11</defaultcontrol>
+	<onunload>Skin.SetBool(lang_prompted)</onunload>  <!-- closed with Back -->
+	<include>Anim_Dialog</include>
+	<controls>
+		<include>Scrim</include>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>1000</width><height>460</height>
+			<!-- With the language pack installed the download note is hidden: the card is
+			     104 px shorter, the buttons move up and the whole dialog stays centred. -->
+			<animation effect="slide" end="0,52" time="0" condition="System.HasAddon(resource.language.zh_cn)">Conditional</animation>
+			<control type="group">
+				<height>460</height>
+				<include>DialogCard</include>
+				<visible>!System.HasAddon(resource.language.zh_cn)</visible>
+			</control>
+			<control type="group">
+				<height>356</height>
+				<include>DialogCard</include>
+				<visible>System.HasAddon(resource.language.zh_cn)</visible>
+			</control>
+			<include content="DialogHeading"><param name="label" value="界面语言 · Interface language"/><param name="width" value="904"/></include>
+			<control type="label">
+				<left>48</left><top>116</top><width>904</width><height>48</height>
+				<font>f_body</font>
+				<textcolor>text</textcolor>
+				<label>Aurelia 带有简体中文界面。要把 Kodi 的界面语言切换为简体中文吗？</label>
+			</control>
+			<control type="label">
+				<left>48</left><top>164</top><width>904</width><height>44</height>
+				<font>f_small</font>
+				<textcolor>text_dim</textcolor>
+				<label>Aurelia has a Simplified Chinese interface. Switch Kodi's language to it?</label>
+			</control>
+			<control type="textbox">
+				<left>48</left><top>232</top><width>904</width><height>92</height>
+				<font>f_small</font>
+				<textcolor>text_dim</textcolor>
+				<label>Kodi 会先从官方仓库下载中文语言包。[CR]Kodi will first download the Chinese language pack from the official repository.</label>
+				<visible>!System.HasAddon(resource.language.zh_cn)</visible>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><top>356</top><width>904</width>
+				<animation effect="slide" end="0,-104" time="0" condition="System.HasAddon(resource.language.zh_cn)">Conditional</animation>
+				<include>DialogButtonRow</include>
+				<control type="button" id="10">
+					<width>auto</width>
+					<include>DialogButtonLook</include>
+					<label>保持当前 · Keep current</label>
+					<onclick>Skin.SetBool(lang_prompted)</onclick>
+					<onclick>Dialog.Close(1108)</onclick>
+				</control>
+				<control type="button" id="11">
+					<width>auto</width>
+					<include>DialogButtonLook</include>
+					<label>切换为简体中文 · Switch</label>
+					<!-- Set (and save) the flag first: SetGUILanguage reloads the skin at once,
+					     cutting the close animation short, so onunload may never run. -->
+					<onclick>Skin.SetBool(lang_prompted)</onclick>
+					<onclick>Dialog.Close(1108)</onclick>
+					<onclick condition="System.HasAddon(resource.language.zh_cn)">SetGUILanguage(resource.language.zh_cn)</onclick>
+					<onclick condition="!System.HasAddon(resource.language.zh_cn)">Skin.SetString(lang_pending,zh_cn)</onclick>
+					<onclick condition="!System.HasAddon(resource.language.zh_cn)">InstallAddon(resource.language.zh_cn)</onclick>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

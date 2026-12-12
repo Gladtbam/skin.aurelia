@@ -43,7 +43,7 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
 - **Fonts**:
   - Noto Sans CJK (pan-CJK: Chinese, Japanese and Korean) in real Regular / Medium / Bold weights, shipped as its own add-on so skin updates stay small (skin ≈ 1.4 MB, fonts ≈ 22 MB).
   - Material Symbols Rounded icons (Fill and Line), inside the skin.
-- **Languages**: English and Simplified Chinese.
+- **Languages**: English and Simplified Chinese. The first time the skin is in use (after Kodi's "keep this change?" confirmation), a one-time prompt (`Custom_1108_LanguagePrompt.xml`) offers to switch Kodi to Simplified Chinese. If the language pack is missing, it is downloaded from the official Kodi repository first. Users whose interface is already Chinese never see it.
 
 ## Requirements
 

@@ -8,4 +8,31 @@
 		<stop>!Window.IsActive(videoosd) | Player.Paused | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(videobookmarks) | Window.IsActive(playerprocessinfo) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(osd_autoclose),5)</stop>
 		<onstop condition="Window.IsActive(videoosd) + Player.Playing + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(osd_autoclose),5)">Dialog.Close(videoosd)</onstop>
 	</timer>
+	<!-- Once, after switching to Aurelia: offer the Simplified Chinese interface
+	     (Custom_1108_LanguagePrompt.xml). Waits until no dialog has been open for 2 s,
+	     so it comes after Kodi's "keep this change?" confirmation. Not shown to
+	     users whose interface is already Chinese. -->
+	<timer>
+		<name>lang_prompt</name>
+		<start reset="true">!Skin.HasSetting(lang_prompted) + !String.StartsWith(System.Language,Chinese) + !System.HasActiveModalDialog + !Window.IsVisible(1108) + !Window.IsActive(fullscreenvideo) + !Window.IsActive(visualisation) + !Window.IsActive(slideshow) + !Window.IsActive(startup)</start>
+		<reset>System.HasActiveModalDialog</reset>
+		<stop>Skin.HasSetting(lang_prompted) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lang_prompt),2)</stop>
+		<onstop condition="!Skin.HasSetting(lang_prompted) + !System.HasActiveModalDialog + !Window.IsVisible(1108)">ActivateWindow(1108)</onstop>
+	</timer>
+	<!-- The prompt installed the language pack: switch once it is there. -->
+	<timer>
+		<name>lang_apply</name>
+		<start reset="true">String.IsEqual(Skin.String(lang_pending),zh_cn) + System.HasAddon(resource.language.zh_cn) + !System.HasActiveModalDialog</start>
+		<onstart>Skin.Reset(lang_pending)</onstart>
+		<onstart>SetGUILanguage(resource.language.zh_cn)</onstart>
+	</timer>
+	<!-- The install was declined or failed: forget the request, so a later manual
+	     install does not switch the language unasked. -->
+	<timer>
+		<name>lang_cancel</name>
+		<start reset="true">String.IsEqual(Skin.String(lang_pending),zh_cn) + !System.HasAddon(resource.language.zh_cn) + !System.HasActiveModalDialog</start>
+		<reset>System.HasActiveModalDialog</reset>
+		<stop>String.IsEmpty(Skin.String(lang_pending)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lang_cancel),2)</stop>
+		<onstop condition="!System.HasAddon(resource.language.zh_cn) + !System.HasActiveModalDialog">Skin.Reset(lang_pending)</onstop>
+	</timer>
 </timers>
