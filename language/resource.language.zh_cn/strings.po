@@ -271,8 +271,8 @@ msgid "JellyCon"
 msgstr "JellyCon"
 
 msgctxt "#31065"
-msgid "Kodi library only"
-msgstr "仅 Kodi 媒体库"
+msgid "Kodi library"
+msgstr "Kodi 媒体库"
 
 msgctxt "#31066"
 msgid "Show item backdrop on home"
@@ -593,3 +593,27 @@ msgstr "安装"
 msgctxt "#31150"
 msgid "Hide player controls automatically"
 msgstr "自动隐藏播放控制条"
+
+msgctxt "#31151"
+msgid "Automatic (using Jellyfin for Kodi)"
+msgstr "自动（当前：Jellyfin for Kodi）"
+
+msgctxt "#31152"
+msgid "Automatic (using JellyCon)"
+msgstr "自动（当前：JellyCon）"
+
+msgctxt "#31153"
+msgid "Automatic (using the Kodi library)"
+msgstr "自动（当前：Kodi 媒体库）"
+
+msgctxt "#31154"
+msgid "Uses the libraries Jellyfin for Kodi synced into Kodi."
+msgstr "使用 Jellyfin for Kodi 同步到 Kodi 的媒体库。"
+
+msgctxt "#31155"
+msgid "Uses JellyCon's widgets and search."
+msgstr "使用 JellyCon 的小部件和搜索。"
+
+msgctxt "#31156"
+msgid "Doesn't use the Jellyfin add-ons, only Kodi's own library."
+msgstr "不使用 Jellyfin 插件，只用 Kodi 自己的媒体库。"

@@ -195,13 +195,18 @@
 		<value condition="String.IsEqual(Skin.String(source),jellyfin)">$LOCALIZE[31063]</value>
 		<value condition="String.IsEqual(Skin.String(source),jellycon)">$LOCALIZE[31064]</value>
 		<value condition="String.IsEqual(Skin.String(source),library)">$LOCALIZE[31065]</value>
-		<value condition="$EXP[src_jellyfin]">$LOCALIZE[31062] ($LOCALIZE[31063])</value>
-		<value condition="$EXP[src_jellycon]">$LOCALIZE[31062] ($LOCALIZE[31064])</value>
-		<value>$LOCALIZE[31062] ($LOCALIZE[31065])</value>
+		<!-- Automatic: say which source it resolved to. -->
+		<value condition="$EXP[src_jellyfin]">$LOCALIZE[31151]</value>
+		<value condition="$EXP[src_jellycon]">$LOCALIZE[31152]</value>
+		<value>$LOCALIZE[31153]</value>
 	</variable>
 	<variable name="source_hint">
 		<value condition="String.IsEqual(Skin.String(source),jellyfin) + !System.HasAddon(plugin.video.jellyfin)">[COLOR star]$LOCALIZE[31063]: $LOCALIZE[31147][/COLOR]</value>
 		<value condition="String.IsEqual(Skin.String(source),jellycon) + !System.HasAddon(plugin.video.jellycon)">[COLOR star]$LOCALIZE[31064]: $LOCALIZE[31147][/COLOR]</value>
+		<!-- Describe the chosen option, not the automatic rule. -->
+		<value condition="String.IsEqual(Skin.String(source),jellyfin)">$LOCALIZE[31154]</value>
+		<value condition="String.IsEqual(Skin.String(source),jellycon)">$LOCALIZE[31155]</value>
+		<value condition="String.IsEqual(Skin.String(source),library)">$LOCALIZE[31156]</value>
 		<value>$LOCALIZE[31074]</value>
 	</variable>
 

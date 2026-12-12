@@ -31,7 +31,7 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
   - **Automatic** (default): uses Jellyfin for Kodi if it is installed, otherwise JellyCon, otherwise the Kodi library.
   - **Jellyfin for Kodi**: rows read the synced Kodi database, and "My Media" lists the libraries the add-on synced.
   - **JellyCon**: rows use JellyCon's `WIDGET_CONTENT` widgets, and search opens JellyCon's own search.
-  - **Kodi library only**.
+  - **Kodi library**: ignores the Jellyfin add-ons; rows and "My Media" use Kodi's own library.
 - **Media views**: posters, list, details list, thumbnails and square (music). The top-bar pills switch the view, sort field, sort direction and filter.
 - **Info pages**: movie / episode / music info with tags, a cast row and versions/extras management.
 - **Playback**: the OSD (seek bar, chapters, audio/subtitle quick switch, bookmarks), a seek bar while scrubbing, and a pause icon.

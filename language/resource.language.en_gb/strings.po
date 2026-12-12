@@ -271,7 +271,7 @@ msgid "JellyCon"
 msgstr ""
 
 msgctxt "#31065"
-msgid "Kodi library only"
+msgid "Kodi library"
 msgstr ""
 
 msgctxt "#31066"
@@ -592,4 +592,28 @@ msgstr ""
 
 msgctxt "#31150"
 msgid "Hide player controls automatically"
+msgstr ""
+
+msgctxt "#31151"
+msgid "Automatic (using Jellyfin for Kodi)"
+msgstr ""
+
+msgctxt "#31152"
+msgid "Automatic (using JellyCon)"
+msgstr ""
+
+msgctxt "#31153"
+msgid "Automatic (using the Kodi library)"
+msgstr ""
+
+msgctxt "#31154"
+msgid "Uses the libraries Jellyfin for Kodi synced into Kodi."
+msgstr ""
+
+msgctxt "#31155"
+msgid "Uses JellyCon's widgets and search."
+msgstr ""
+
+msgctxt "#31156"
+msgid "Doesn't use the Jellyfin add-ons, only Kodi's own library."
 msgstr ""
