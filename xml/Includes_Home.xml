@@ -149,11 +149,12 @@
 		</control>
 	</include>
 
-	<!-- Jellyfin for Kodi sync indicator. -->
+	<!-- Jellyfin for Kodi sync indicator, only while its progress card
+	     (DialogExtendedProgressBar.xml) is not on screen: that already says so. -->
 	<include name="SyncIndicator">
 		<control type="group">
 			<left>80</left><top>92</top><width>600</width><height>36</height>
-			<visible>$EXP[jellyfin_syncing]</visible>
+			<visible>$EXP[jellyfin_syncing] + !Window.IsVisible(extendedprogressdialog)</visible>
 			<include>Anim_WindowFade</include>
 			<control type="group">
 				<top>4</top>

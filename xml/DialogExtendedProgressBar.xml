@@ -1,24 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Background progress (library scans, Jellyfin for Kodi's sync and other add-ons'
+	DialogProgressBG). Kodi fills 30 (heading), 31 (text) and 32 (progress, hidden
+	when an add-on gives no percentage). The percentage is read back from 32.
+	Add-ons put details in the text, e.g. Jellyfin for Kodi's "show/episode", so
+	long text scrolls instead of being cut off.
+-->
 <window>
 	<zorder>3</zorder>
 	<include>Anim_WindowFade</include>
 	<controls>
 		<control type="group">
-			<right>60</right><bottom>60</bottom><width>560</width><height>132</height>
+			<right>60</right><bottom>60</bottom><width>600</width><height>132</height>
 			<visible>!Window.IsActive(fullscreenvideo) | Player.Paused</visible>
 			<include>DialogCard</include>
 			<control type="label" id="30">
-				<left>28</left><top>20</top><width>504</width><height>40</height>
+				<left>28</left><top>20</top><width>452</width><height>40</height>
 				<font>f_body_m</font>
 				<textcolor>text</textcolor>
+				<scroll>true</scroll>
 			</control>
+			<control type="label">
+				<left>488</left><top>20</top><width>84</width><height>40</height>
+				<font>f_body_m</font>
+				<textcolor>accent</textcolor>
+				<align>right</align>
+				<label>$INFO[Control.GetLabel(32),,%]</label>
+				<visible>Control.IsVisible(32)</visible>
+			</control>
+			<!-- Kodi writes the text into 31; a fadelabel shows it, because a plain label
+			     here would not scroll and cut long text off. -->
 			<control type="label" id="31">
-				<left>28</left><top>58</top><width>504</width><height>36</height>
+				<width>1</width><height>1</height>
+				<visible>false</visible>
+			</control>
+			<control type="fadelabel">
+				<left>28</left><top>58</top><width>544</width><height>36</height>
 				<font>f_small</font>
 				<textcolor>text_dim</textcolor>
+				<scroll>true</scroll>
+				<scrollout>false</scrollout>
+				<pauseatend>2000</pauseatend>
+				<label>$INFO[Control.GetLabel(31)]</label>
 			</control>
 			<control type="group">
-				<left>28</left><top>100</top><width>504</width>
+				<left>28</left><top>100</top><width>544</width>
 				<include content="DialogProgress"><param name="id" value="32"/></include>
 			</control>
 		</control>
