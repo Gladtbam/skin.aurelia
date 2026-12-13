@@ -3,7 +3,7 @@
 English | [简体中文](README.zh-CN.md)
 
 > [!IMPORTANT]
-> Aurelia is in early development (version 0.1.2). Expect bugs, a few windows that are [not implemented yet](#not-implemented-yet), and skin settings that may change between versions. It has only been tested on Kodi 21.3 (macOS) so far.
+> Aurelia is in early development (version 0.2.0). Expect bugs, a few windows that are [not implemented yet](#not-implemented-yet), and skin settings that may change between versions. It has only been tested on Kodi 21.3 (macOS) so far.
 
 A Kodi 21 (Omega) / Kodi 22 (Piers) skin with a look close to the Jellyfin web client: dark background, horizontal poster rows, accent colour `#00A4DC`.
 It works with **Jellyfin for Kodi** (`plugin.video.jellyfin`), **JellyCon** (`plugin.video.jellycon`), or a plain Kodi library.
