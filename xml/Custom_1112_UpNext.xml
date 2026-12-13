@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	The next episode, shown near the end of one. script.aurelia.helper opens it
+	and fills it (resources/lib/upnext.py): the episode is already queued, so
+	Kodi goes on to it when this one ends. Play now goes at once; Hide or Back
+	only hides the card.
+-->
+<window type="dialog" id="1112">
+	<defaultcontrol always="true">10</defaultcontrol>
+	<include>Anim_WindowFade</include>
+	<controls>
+		<control type="group">
+			<right>80</right><bottom>96</bottom><width>840</width><height>246</height>
+			<animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(reduce_motion)">
+				<effect type="slide" start="120,0" end="0,0" time="320" tween="cubic" easing="out"/>
+			</animation>
+			<include>DialogCard</include>
+			<control type="image">
+				<left>24</left><top>24</top><width>352</width><height>198</height>
+				<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+			</control>
+			<control type="image">
+				<left>24</left><top>24</top><width>352</width><height>198</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>150</fadetime>
+				<texture background="true" diffuse="masks/landscape.png">$INFO[Window(Home).Property(aurelia.upnext.thumb)]</texture>
+			</control>
+			<control type="label">
+				<left>404</left><top>22</top><width>412</width><height>34</height>
+				<font>f_small</font>
+				<textcolor>text_dim</textcolor>
+				<label>$LOCALIZE[31175]$INFO[Window(Home).Property(aurelia.upnext.season),  •  S]$INFO[Window(Home).Property(aurelia.upnext.episode),:E]</label>
+			</control>
+			<control type="label">
+				<left>404</left><top>58</top><width>412</width><height>40</height>
+				<font>f_body_m</font>
+				<textcolor>text</textcolor>
+				<scroll>true</scroll>
+				<label>$INFO[Window(Home).Property(aurelia.upnext.title)]</label>
+			</control>
+			<control type="label">
+				<left>404</left><top>102</top><width>412</width><height>34</height>
+				<font>f_small</font>
+				<textcolor>accent</textcolor>
+				<label>$INFO[Window(Home).Property(aurelia.upnext.countdown)]</label>
+			</control>
+			<control type="grouplist">
+				<left>404</left><top>166</top><width>412</width><height>56</height>
+				<orientation>horizontal</orientation>
+				<itemgap>16</itemgap>
+				<control type="button" id="10">
+					<include>PillButton</include>
+					<label>$LOCALIZE[31176]</label>
+					<onclick>Dialog.Close(1112)</onclick>
+					<onclick>RunScript(script.aurelia.helper,upnext)</onclick>
+				</control>
+				<control type="button" id="11">
+					<include>PillButton</include>
+					<label>$LOCALIZE[31177]</label>
+					<onclick>Dialog.Close(1112)</onclick>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

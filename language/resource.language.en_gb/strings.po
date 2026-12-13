@@ -681,3 +681,23 @@ msgstr ""
 msgctxt "#31172"
 msgid "Shown while subtitles are on. Selecting it adjusts the offset right away."
 msgstr ""
+
+msgctxt "#31173"
+msgid "Play the next episode automatically"
+msgstr ""
+
+msgctxt "#31174"
+msgid "When an episode ends, the next one starts. Near the end of episodes of 10 minutes or more, a card shows it. If the Up Next add-on is enabled, it does this instead."
+msgstr ""
+
+msgctxt "#31175"
+msgid "Next episode"
+msgstr ""
+
+msgctxt "#31176"
+msgid "Play now"
+msgstr ""
+
+msgctxt "#31177"
+msgid "Hide"
+msgstr ""

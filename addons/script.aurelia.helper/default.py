@@ -8,10 +8,11 @@
     RunScript(script.aurelia.helper,season,3,1)      season page opened (see season.py)
     RunScript(script.aurelia.helper,play,25)         play an episode, resuming (",start": from the start)
     RunScript(script.aurelia.helper,playshow,3)      play a show's next episode
+    RunScript(script.aurelia.helper,upnext)          the next-episode card's Play now (see upnext.py)
 """
 import sys
 
-from resources.lib import jump, season, tracks
+from resources.lib import jump, season, tracks, upnext
 
 
 def main(args):
@@ -29,6 +30,8 @@ def main(args):
         season.play(args[1], from_start=args[2:3] == ["start"])
     elif args[:1] == ["playshow"] and len(args) > 1:
         season.play_show(args[1])
+    elif args[:1] == ["upnext"]:
+        upnext.play_now()
 
 
 if __name__ == "__main__":

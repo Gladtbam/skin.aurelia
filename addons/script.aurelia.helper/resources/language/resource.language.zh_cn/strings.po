@@ -140,3 +140,7 @@ msgstr "简体中文"
 msgctxt "#32122"
 msgid "Chinese (Traditional)"
 msgstr "繁体中文"
+
+msgctxt "#32123"
+msgid "Starts in %d s"
+msgstr "%d 秒后播放"

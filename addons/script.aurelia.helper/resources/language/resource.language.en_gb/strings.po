@@ -140,3 +140,7 @@ msgstr ""
 msgctxt "#32122"
 msgid "Chinese (Traditional)"
 msgstr ""
+
+msgctxt "#32123"
+msgid "Starts in %d s"
+msgstr ""

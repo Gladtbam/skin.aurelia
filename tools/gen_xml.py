@@ -342,6 +342,13 @@ STRINGS = [
     (31171, "Subtitle offset button in the player controls", "播放控制条上显示字幕偏移按钮"),
     (31172, "Shown while subtitles are on. Selecting it adjusts the offset right away.",
             "开启字幕时显示，选中后直接调整字幕偏移。"),
+    (31173, "Play the next episode automatically", "自动播放下一集"),
+    (31174, "When an episode ends, the next one starts. Near the end of episodes of 10 minutes or more, "
+            "a card shows it. If the Up Next add-on is enabled, it does this instead.",
+            "一集播完接着播放下一集。10 分钟以上的剧集快结束时会显示下一集卡片。启用了 Up Next 插件时由它负责。"),
+    (31175, "Next episode", "下一集"),
+    (31176, "Play now", "立即播放"),
+    (31177, "Hide", "隐藏"),
 ]
 
 

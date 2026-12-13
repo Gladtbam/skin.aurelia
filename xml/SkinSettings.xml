@@ -211,6 +211,21 @@
 					<label>$LOCALIZE[31169]</label>
 				</control>
 				<control type="image" id="307"><width>1100</width><height>24</height><texture/></control>
+				<!-- script.aurelia.helper does this (see its upnext.py). -->
+				<control type="radiobutton" id="311">
+					<include>SettingRow</include>
+					<label>$LOCALIZE[31173]</label>
+					<selected>!Skin.HasSetting(no_autoplay_next)</selected>
+					<onclick>Skin.ToggleSetting(no_autoplay_next)</onclick>
+					<visible>System.HasAddon(script.aurelia.helper)</visible>
+				</control>
+				<control type="textbox" id="312">
+					<left>28</left><width>1044</width><height max="150">auto</height>
+					<font>f_small</font><textcolor>text_dim</textcolor>
+					<label>$LOCALIZE[31174]</label>
+					<visible>Control.IsVisible(311)</visible>
+				</control>
+				<control type="image" id="313"><width>1100</width><height>24</height><texture/><visible>Control.IsVisible(311)</visible></control>
 				<!-- script.aurelia.helper sets Kodi's select action from this (see its selectaction.py). -->
 				<control type="radiobutton" id="303">
 					<include>SettingRow</include>

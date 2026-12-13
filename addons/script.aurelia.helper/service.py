@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Background service: applies track choices when playback starts, keeps
-Kodi's select action in step with the skin setting, and opens a show's details
-page when one is selected in the video library."""
+"""Background service: applies track choices when playback starts, goes on to
+a show's next episode when one ends, keeps Kodi's select action in step with
+the skin setting, and opens a show's details page when one is selected in the
+video library."""
 import threading
 
 import xbmc
 
-from resources.lib import selectaction, shows, tracks
+from resources.lib import selectaction, shows, tracks, upnext
 
 
 class Player(xbmc.Player):
@@ -18,6 +19,7 @@ class Player(xbmc.Player):
         if self.isPlayingVideo():
             # Off the callback thread: applying waits a few seconds.
             threading.Thread(target=tracks.apply_choice, args=(self.monitor, self), daemon=True).start()
+            threading.Thread(target=upnext.watch, args=(self.monitor, self), daemon=True).start()
 
 
 def run():
