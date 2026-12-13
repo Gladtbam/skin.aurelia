@@ -46,7 +46,7 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
   - **A season's page** lists its episodes side by side, with the show's seasons as tabs above. The details at the top follow the focused episode, so there is no need to open each one; selecting an episode plays it, from where it was left. The round buttons play it from the beginning and open its own page (tracks, cast). The page opens on the episode after the last one watched, or on the one it was opened for.
   - **Moving between pages**: above the title, an episode's page links to its show and season. Selecting a season, a Next Up episode or a movie of the same set opens its page, and **Back** returns to the page before, on the same season and episode. This needs the helper; without it, Kodi's own lists of seasons and episodes show instead.
 - **Selecting a movie or episode opens its details page**, in library views and home rows alike; **Skin Settings → Playback** can turn this off. Kodi decides what selecting does from its own **Default select action** setting, so while Aurelia is the skin the helper sets it to **Show information**, and puts the previous value back when you switch to another skin.
-- **Playback**: the OSD (seek bar, chapters, audio/subtitle quick switch, bookmarks), a seek bar while scrubbing, and a pause icon.
+- **Playback**: the OSD (seek bar, chapters, audio/subtitle quick switch, bookmarks), a seek bar while scrubbing, and a pause icon. Panels opened over the playing video (audio, subtitle and video settings, track lists, sliders, player info, bookmarks) are see-through (30% by default; **Skin Settings → Playback → Panel transparency during playback** goes from opaque to clear) and do not dim the picture; a list or slider opened from the settings takes their place while it is up.
   The OSD auto-hides after 5 s while playing; it stays up while paused or while a sub-dialog is open, and you can switch auto-hide off.
 - **Search window** (`Custom_1107_Search.xml`): searches movies, TV shows, episodes and music videos at once, using smart-playlist queries on the library.
 - **Full system windows and dialogs**:
@@ -142,6 +142,7 @@ The fonts add-on can also be installed from the repository instead of linked. Wh
 | General | Reduce motion | `reduce_motion` |
 | Home | Show item backdrop on home, show each row | `home_no_backdrop`, `hide_row_<id>` |
 | Playback | Show pause icon, hide player controls automatically, selecting a movie or episode opens its details | `osd_no_pause_icon`, `osd_no_autoclose`, `click_plays` |
+| Playback | Panel transparency during playback | `Skin.String(osd_transparency)`: `0` (opaque) / `15` / empty (30%) / `50` / `70` / `100` (clear) |
 | Jellyfin settings | Jellyfin for Kodi / JellyCon settings, sync, switch user, clear cache, and so on; an Install button for each one that is missing | — |
 
 ## Layout

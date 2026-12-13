@@ -12,6 +12,8 @@
 		<control type="group">
 			<centerleft>50%</centerleft><centertop>50%</centertop><width>1200</width><height>960</height>
 			<animation effect="slide" end="300,0" time="0" condition="Window.IsActive(fullscreenvideo)">Conditional</animation>
+			<!-- Over the video the panels are see-through: step aside while a list, slider or keyboard opened from here is up. -->
+			<animation effect="fade" start="100" end="0" time="150" condition="$EXP[over_video] + [Window.IsVisible(selectdialog) | Window.IsVisible(sliderdialog) | Window.IsVisible(virtualkeyboard) | Window.IsVisible(numericinput)]">Conditional</animation>
 			<include>DialogCard</include>
 			<include content="DialogHeading"><param name="id" value="2"/><param name="width" value="1100"/></include>
 			<control type="grouplist" id="5">

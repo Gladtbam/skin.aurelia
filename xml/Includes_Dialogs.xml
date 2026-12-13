@@ -58,13 +58,37 @@
 			<label>$INFO[ListItem.Label2]</label>
 		</control>
 	</include>
+	<!-- Panels over the playing video, after Skin Settings → Playback → Panel transparency. -->
+	<variable name="osd_panel_color">
+		<value condition="String.IsEqual(Skin.String(osd_transparency),0)">FF141414</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),15)">D9141414</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),50)">80141414</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),70)">4D141414</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),100)">00141414</value>
+		<value>osd_panel</value>
+	</variable>
+	<variable name="osd_shade_color">
+		<value condition="String.IsEqual(Skin.String(osd_transparency),0)">F0000000</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),15)">D9000000</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),50)">80000000</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),70)">4D000000</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),100)">00000000</value>
+		<value>B3000000</value>
+	</variable>
+
 	<include name="DialogCard">
 		<control type="image">
 			<left>-32</left><top>-24</top><right>-32</right><bottom>-40</bottom>
 			<texture border="48">common/shadow.png</texture>
+			<visible>!$EXP[over_video]</visible>
 		</control>
 		<control type="image">
 			<texture border="24" colordiffuse="surface">common/box_r24.png</texture>
+			<visible>!$EXP[over_video]</visible>
+		</control>
+		<control type="image">
+			<texture border="24" colordiffuse="$VAR[osd_panel_color]">common/box_r24.png</texture>
+			<visible>$EXP[over_video]</visible>
 		</control>
 	</include>
 
@@ -138,7 +162,12 @@
 			<control type="image">
 				<left>0</left><top>2</top><width>$PARAM[width]</width><height>72</height>
 				<texture border="16" colordiffuse="surface_hi">common/box_r16.png</texture>
-				<visible>$PARAM[focused] + !Control.HasFocus($PARAM[list_id])</visible>
+				<visible>$PARAM[focused] + !Control.HasFocus($PARAM[list_id]) + !$EXP[over_video]</visible>
+			</control>
+			<control type="image">
+				<left>0</left><top>2</top><width>$PARAM[width]</width><height>72</height>
+				<texture border="16" colordiffuse="osd_row">common/box_r16.png</texture>
+				<visible>$PARAM[focused] + !Control.HasFocus($PARAM[list_id]) + $EXP[over_video]</visible>
 			</control>
 			<control type="image">
 				<left>22</left><top>16</top><width>44</width><height>44</height>

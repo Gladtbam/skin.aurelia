@@ -653,3 +653,23 @@ msgstr ""
 msgctxt "#31165"
 msgid "Episode details"
 msgstr ""
+
+msgctxt "#31166"
+msgid "Panel transparency during playback"
+msgstr ""
+
+msgctxt "#31167"
+msgid "Opaque"
+msgstr ""
+
+msgctxt "#31168"
+msgid "Clear"
+msgstr ""
+
+msgctxt "#31169"
+msgid "Settings, track lists, player info and bookmarks opened over the playing video. The more transparent, the harder they are to read on a bright picture."
+msgstr ""
+
+msgctxt "#31170"
+msgid " (default)"
+msgstr ""

@@ -7,7 +7,7 @@
 	<controls>
 		<control type="image">
 			<left>0</left><bottom>0</bottom><width>1920</width><height>560</height>
-			<texture colordiffuse="F0000000">common/gradient_b.png</texture>
+			<texture colordiffuse="$VAR[osd_shade_color]">common/gradient_b.png</texture>
 		</control>
 		<control type="label">
 			<left>80</left><bottom>420</bottom><width>1000</width><height>60</height>

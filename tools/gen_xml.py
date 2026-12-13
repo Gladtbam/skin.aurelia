@@ -332,6 +332,13 @@ STRINGS = [
             "关闭后点击直接播放。Aurelia 会为此调整 Kodi 的“默认选择动作”，换用其他皮肤时恢复原值。"),
     (31164, "Browse season", "浏览本季"),
     (31165, "Episode details", "单集详情"),
+    (31166, "Panel transparency during playback", "播放时面板透明度"),
+    (31167, "Opaque", "不透明"),
+    (31168, "Clear", "全透明"),
+    (31169, "Settings, track lists, player info and bookmarks opened over the playing video. "
+            "The more transparent, the harder they are to read on a bright picture.",
+            "播放时打开的设置、轨道列表、播放信息和书签面板。越透明，画面很亮时越难看清。"),
+    (31170, " (default)", "（默认）"),
 ]
 
 

@@ -653,3 +653,23 @@ msgstr "浏览本季"
 msgctxt "#31165"
 msgid "Episode details"
 msgstr "单集详情"
+
+msgctxt "#31166"
+msgid "Panel transparency during playback"
+msgstr "播放时面板透明度"
+
+msgctxt "#31167"
+msgid "Opaque"
+msgstr "不透明"
+
+msgctxt "#31168"
+msgid "Clear"
+msgstr "全透明"
+
+msgctxt "#31169"
+msgid "Settings, track lists, player info and bookmarks opened over the playing video. The more transparent, the harder they are to read on a bright picture."
+msgstr "播放时打开的设置、轨道列表、播放信息和书签面板。越透明，画面很亮时越难看清。"
+
+msgctxt "#31170"
+msgid " (default)"
+msgstr "（默认）"

@@ -7,6 +7,9 @@
 	<color name="surface">FF1C1C1C</color>
 	<color name="surface_hi">FF292929</color>
 	<color name="surface_top">FF333333</color>
+	<!-- Panels over a playing video: see through them, as on Jellyfin web's player (the default of Skin Settings → Playback → Panel transparency). -->
+	<color name="osd_panel">B3141414</color>
+	<color name="osd_row">26FFFFFF</color>
 	<color name="card_empty">FF242424</color>
 	<color name="divider">1FFFFFFF</color>
 

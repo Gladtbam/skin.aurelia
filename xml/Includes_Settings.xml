@@ -191,6 +191,12 @@
 		</definition>
 	</include>
 
+	<variable name="osd_transparency_label">
+		<value condition="String.IsEqual(Skin.String(osd_transparency),0)">$LOCALIZE[31167]</value>
+		<value condition="String.IsEqual(Skin.String(osd_transparency),100)">$LOCALIZE[31168]</value>
+		<value condition="!String.IsEmpty(Skin.String(osd_transparency))">$INFO[Skin.String(osd_transparency)]%</value>
+		<value>30%$LOCALIZE[31170]</value>
+	</variable>
 	<variable name="source_label">
 		<value condition="String.IsEqual(Skin.String(source),jellyfin)">$LOCALIZE[31063]</value>
 		<value condition="String.IsEqual(Skin.String(source),jellycon)">$LOCALIZE[31064]</value>

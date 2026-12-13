@@ -5,7 +5,7 @@
 		<control type="group">
 			<left>80</left><top>60</top><width>900</width><height>560</height>
 			<control type="image">
-				<texture border="24" colordiffuse="E6181818">common/box_r24.png</texture>
+				<texture border="24" colordiffuse="$VAR[osd_panel_color]">common/box_r24.png</texture>
 			</control>
 			<control type="grouplist">
 				<left>36</left><top>28</top><width>828</width><height>510</height>

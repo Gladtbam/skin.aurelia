@@ -14,6 +14,8 @@
 
 	<!-- ============================================================ sources -->
 	<!-- Which back end feeds the home rows. Skin.String(source): (empty)=auto, jellyfin, jellycon, library. -->
+	<!-- A dialog over the full-screen video: no scrim, see-through panels. -->
+	<expression name="over_video">Window.IsActive(fullscreenvideo)</expression>
 	<expression name="src_jellyfin">String.IsEqual(Skin.String(source),jellyfin) | [String.IsEmpty(Skin.String(source)) + System.HasAddon(plugin.video.jellyfin)]</expression>
 	<expression name="src_jellycon">String.IsEqual(Skin.String(source),jellycon) | [String.IsEmpty(Skin.String(source)) + System.HasAddon(plugin.video.jellycon) + !System.HasAddon(plugin.video.jellyfin)]</expression>
 	<expression name="src_library">!$EXP[src_jellyfin] + !$EXP[src_jellycon]</expression>
@@ -95,6 +97,7 @@
 			<left>0</left><top>0</top><width>1920</width><height>1080</height>
 			<texture colordiffuse="scrim">common/white.png</texture>
 			<include>Anim_WindowFade</include>
+			<visible>!$EXP[over_video]</visible>
 		</control>
 	</include>
 
