@@ -3,7 +3,7 @@
 [English](README.md) | 简体中文
 
 > [!IMPORTANT]
-> Aurelia 仍处于早期开发阶段（0.2.1 版）：可能有 bug，部分窗口[尚未实现](#尚未实现)，皮肤设置也可能在版本之间变化。目前只在 Kodi 21.3（macOS）上测试过。
+> Aurelia 仍处于早期开发阶段（0.2.2 版）：可能有 bug，部分窗口[尚未实现](#尚未实现)，皮肤设置也可能在版本之间变化。目前只在 Kodi 21.3（macOS）上测试过。
 
 一款适用于 Kodi 21（Omega）/ Kodi 22（Piers）的皮肤，外观接近 Jellyfin 网页端：深色背景、横向海报行、强调色 `#00A4DC`。
 支持 **Jellyfin for Kodi**（`plugin.video.jellyfin`）、**JellyCon**（`plugin.video.jellycon`），也可以只用 Kodi 本地媒体库。
