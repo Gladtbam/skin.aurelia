@@ -19,7 +19,7 @@ select() lets the user pick a track and keeps the choice in aurelia.tracks.choic
 When that item starts playing, apply_choice() (run by the service) finds each
 chosen track in the player's own stream list, by name, language, channels and
 codec and in order, and switches to it. Nothing is changed for a track left at
-"Default", so Kodi's and the Jellyfin add-ons' own preferences still apply.
+"Auto", so Kodi's and the Jellyfin add-ons' own preferences still apply.
 """
 import re
 import time
