@@ -15,7 +15,7 @@
 |---|---|---|
 | Aurelia | `skin.aurelia` | 皮肤本体（1920×1080，`xbmc.gui` 5.17.0） |
 | Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK 常规 / 中等 / 粗体，随皮肤一起安装 |
-| Aurelia Helper | `script.aurelia.helper` | 信息页选轨，以及点击电影或剧集时打开信息页；随皮肤一起安装 |
+| Aurelia Helper | `script.aurelia.helper` | 信息页选轨、点击电影或剧集时打开信息页，以及首页的继续观看和下一集；随皮肤一起安装 |
 | Aurelia Repository | `repository.aurelia` | 插件仓库，负责安装和更新上面的插件。它也提供不在 Kodi 官方仓库里的 Jellyfin for Kodi 和 JellyCon，直接从 Jellyfin 官方服务器下载 |
 
 ## 功能
@@ -28,6 +28,8 @@
   - 为你推荐、最新音乐
 
   获得焦点的条目的背景图会淡入作为背景；每一行都可以单独隐藏。
+
+  继续观看和下一集的规则和 Jellyfin 网页端一样。继续观看是看到一半的电影和剧集，最近看的排在前面。下一集是每部在看的剧里、最后看完那一集的下一集；如果这一集已经看了一半，它会出现在继续观看里。使用 JellyCon 时，这两行直接取服务器自己的列表；使用 Jellyfin for Kodi 或 Kodi 媒体库时，由 Aurelia Helper 从 Kodi 媒体库生成。
 - **可选内容来源**（皮肤设置 → 常规 → 内容来源）：
   - **自动**（默认）：装了 Jellyfin for Kodi 就用它，否则用 JellyCon，再否则用 Kodi 媒体库。
   - **Jellyfin for Kodi**：各行读取同步到 Kodi 的数据库，"我的媒体"列出插件同步的媒体库。
@@ -149,9 +151,9 @@ fonts/                            Material Symbols（静态 TTF）
 media/                            贴图（脚本生成）
 resources/                        皮肤图标与背景图（脚本生成）
 language/                         en_gb / zh_cn 字符串
-playlists/                        首页各行用到的智能播放列表
+playlists/                        首页各行用到的智能播放列表（继续观看和下一集只在没有辅助插件时使用）
 addons/resource.font.aurelia/   字体插件：resources/NotoSansCJKsc-{Regular,Medium,Bold}.ttf
-addons/script.aurelia.helper/   辅助插件（Python）：选轨，以及使用 Aurelia 时的默认选择动作
+addons/script.aurelia.helper/   辅助插件（Python）：选轨、使用 Aurelia 时的默认选择动作、继续观看和下一集
 addons/repository.aurelia/      仓库插件
 tools/                            生成与打包脚本
 .github/workflows/publish.yml     生成仓库并通过 GitHub Pages 发布

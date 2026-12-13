@@ -15,7 +15,7 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
 |---|---|---|
 | Aurelia | `skin.aurelia` | The skin (1920×1080, `xbmc.gui` 5.17.0) |
 | Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK in Regular / Medium / Bold; installed with the skin |
-| Aurelia Helper | `script.aurelia.helper` | Track choices on the details page, and selecting a movie or episode opens its details; installed with the skin |
+| Aurelia Helper | `script.aurelia.helper` | Track choices on the details page, selecting a movie or episode opens its details, and the Continue Watching and Next Up rows; installed with the skin |
 | Aurelia Repository | `repository.aurelia` | Installs and updates the add-ons above. It also offers Jellyfin for Kodi and JellyCon, which are not in Kodi's official repository, straight from Jellyfin's own servers |
 
 ## Features
@@ -28,6 +28,8 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
   - Recommended, Latest Music
 
   The focused item's fanart fades in as the background. Every row can be hidden on its own.
+
+  Continue Watching and Next Up are filled the way Jellyfin web fills them. Continue Watching holds the movies and episodes you stopped partway through, most recent first. Next Up holds, for each show you are watching, the episode after the last one you watched; one you stopped partway through is under Continue Watching instead. With JellyCon the rows come from the server's own lists; with Jellyfin for Kodi or the Kodi library, Aurelia Helper builds them from Kodi's library.
 - **Choice of content source** (Skin Settings → General → Content source):
   - **Automatic** (default): uses Jellyfin for Kodi if it is installed, otherwise JellyCon, otherwise the Kodi library.
   - **Jellyfin for Kodi**: rows read the synced Kodi database, and "My Media" lists the libraries the add-on synced.
@@ -147,9 +149,9 @@ fonts/                            Material Symbols (static TTF)
 media/                            textures (generated)
 resources/                        skin icon and fanart (generated)
 language/                         en_gb / zh_cn strings
-playlists/                        smart playlists the home rows use
+playlists/                        smart playlists the home rows use (Continue Watching and Next Up only without the helper)
 addons/resource.font.aurelia/   fonts add-on: resources/NotoSansCJKsc-{Regular,Medium,Bold}.ttf
-addons/script.aurelia.helper/   helper add-on (Python): track choices, and the select action while Aurelia is the skin
+addons/script.aurelia.helper/   helper add-on (Python): track choices, the select action while Aurelia is the skin, Continue Watching and Next Up
 addons/repository.aurelia/      repository add-on
 tools/                            generator and build scripts
 .github/workflows/publish.yml     builds the repository and publishes it with GitHub Pages

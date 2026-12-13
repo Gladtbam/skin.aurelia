@@ -7,11 +7,13 @@
 	<extension point="xbmc.service" library="service.py"/>
 	<!-- A library script: RunScript can run it, but unlike xbmc.python.script it is not listed under Programs. -->
 	<extension point="xbmc.python.library" library="default.py"/>
+	<!-- Home row lists. No <provides>: only the skin opens it, so it is not listed under Video add-ons. -->
+	<extension point="xbmc.python.pluginsource" library="plugin.py"/>
 	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Track choices and details-page clicks for the Aurelia skin</summary>
-		<summary lang="zh_CN">为 Aurelia 皮肤提供选轨和点击打开信息页</summary>
-		<description lang="en_GB">Installed with the Aurelia skin. On a movie's or episode's details page it lets you choose the audio and subtitle tracks (and the video track, for files that have several) before playback starts. While Aurelia is the skin, it also makes selecting a movie or episode open its details page (this can be turned off in Aurelia's skin settings).</description>
-		<description lang="zh_CN">随 Aurelia 皮肤一起安装。在电影或剧集的信息页上，可以在播放前选择音轨和字幕（有多条视频轨的文件还可以选视频轨）。使用 Aurelia 时，它还让点击电影或剧集打开信息页（可在 Aurelia 的皮肤设置里关闭）。</description>
+		<summary lang="en_GB">Track choices, details-page clicks and home rows for the Aurelia skin</summary>
+		<summary lang="zh_CN">为 Aurelia 皮肤提供选轨、点击打开信息页和首页行</summary>
+		<description lang="en_GB">Installed with the Aurelia skin. On a movie's or episode's details page it lets you choose the audio and subtitle tracks (and the video track, for files that have several) before playback starts. While Aurelia is the skin, it also makes selecting a movie or episode open its details page (this can be turned off in Aurelia's skin settings). It also fills Aurelia's Continue Watching and Next Up rows from Kodi's library.</description>
+		<description lang="zh_CN">随 Aurelia 皮肤一起安装。在电影或剧集的信息页上，可以在播放前选择音轨和字幕（有多条视频轨的文件还可以选视频轨）。使用 Aurelia 时，它还让点击电影或剧集打开信息页（可在 Aurelia 的皮肤设置里关闭）。它还从 Kodi 媒体库生成 Aurelia 首页的继续观看和下一集。</description>
 		<platform>all</platform>
 		<license>GPL-3.0-only</license>
 		<source>https://github.com/Gladtbam/skin.aurelia</source>
