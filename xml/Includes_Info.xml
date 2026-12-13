@@ -8,6 +8,10 @@
 	<variable name="info_episodes_path">
 		<value condition="[String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.TvShowDBID) + !String.IsEmpty(ListItem.Season)">videodb://tvshows/titles/$INFO[ListItem.TvShowDBID]/$INFO[ListItem.Season]/</value>
 	</variable>
+	<!-- A show's next episode (script.aurelia.helper): the one after the last watched, or the first. -->
+	<variable name="info_nextup_path">
+		<value condition="$EXP[info_has_nextup]">plugin://script.aurelia.helper/?content=nextup&amp;tvshowid=$INFO[ListItem.DBID]</value>
+	</variable>
 	<variable name="info_set_path">
 		<value condition="String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.SetId,0)">videodb://movies/sets/$INFO[ListItem.SetId]/</value>
 	</variable>
@@ -15,7 +19,9 @@
 	<!--
 		Library rows. A content list keeps its old items when its path turns empty,
 		so each row is also gated by the condition its path was built from.
-		Kodi refuses to open a window under a modal dialog, so clicks close it first.
+		A click opens the item's own details page through script.aurelia.helper.
+		Without the helper: Kodi refuses to open a window under a modal dialog, so
+		clicks close it first and then browse or play.
 	-->
 	<include name="InfoRowHeader">
 		<control type="group" id="$PARAM[id]0">
@@ -34,11 +40,16 @@
 		<orientation>horizontal</orientation>
 		<visible>$PARAM[condition] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
 		<scrolltime tween="cubic" easing="out">320</scrolltime>
-		<onclick>Dialog.Close(all,true)</onclick>
-		<onclick>$PARAM[onclick]</onclick>
+		<onclick condition="System.HasAddon(script.aurelia.helper)">RunScript(script.aurelia.helper,jump,$INFO[ListItem.DBType],$INFO[ListItem.DBID])</onclick>
+		<onclick condition="!System.HasAddon(script.aurelia.helper)">Dialog.Close(all,true)</onclick>
+		<onclick condition="!System.HasAddon(script.aurelia.helper)">$PARAM[onclick]</onclick>
+		<include>InfoBack</include>
 		<content target="videos">$PARAM[path]</content>
 	</include>
 	<include name="InfoRowPoster">
+		<param name="title">$VAR[card_title]</param>
+		<param name="subtitle">$VAR[card_subtitle]</param>
+		<definition>
 		<include content="InfoRowHeader">
 			<param name="id" value="$PARAM[id]"/><param name="label" value="$PARAM[label]"/>
 			<param name="condition" value="$PARAM[condition]"/>
@@ -50,14 +61,24 @@
 				<param name="condition" value="$PARAM[condition]"/><param name="onclick" value="$PARAM[onclick]"/>
 			</include>
 			<itemlayout width="264" height="530">
-				<include content="CardPoster"><param name="list_id" value="$PARAM[id]"/></include>
+				<include content="CardPoster">
+					<param name="list_id" value="$PARAM[id]"/>
+					<param name="title" value="$PARAM[title]"/><param name="subtitle" value="$PARAM[subtitle]"/>
+				</include>
 			</itemlayout>
 			<focusedlayout width="264" height="530">
-				<include content="CardPoster"><param name="list_id" value="$PARAM[id]"/><param name="focused" value="true"/></include>
+				<include content="CardPoster">
+					<param name="list_id" value="$PARAM[id]"/><param name="focused" value="true"/>
+					<param name="title" value="$PARAM[title]"/><param name="subtitle" value="$PARAM[subtitle]"/>
+				</include>
 			</focusedlayout>
 		</control>
+		</definition>
 	</include>
 	<include name="InfoRowLandscape">
+		<param name="title">$VAR[card_title]</param>
+		<param name="subtitle">$VAR[card_subtitle]</param>
+		<definition>
 		<include content="InfoRowHeader">
 			<param name="id" value="$PARAM[id]"/><param name="label" value="$PARAM[label]"/>
 			<param name="condition" value="$PARAM[condition]"/>
@@ -69,19 +90,53 @@
 				<param name="condition" value="$PARAM[condition]"/><param name="onclick" value="$PARAM[onclick]"/>
 			</include>
 			<itemlayout width="428" height="405">
-				<include content="CardLandscape"><param name="list_id" value="$PARAM[id]"/></include>
+				<include content="CardLandscape">
+					<param name="list_id" value="$PARAM[id]"/>
+					<param name="title" value="$PARAM[title]"/><param name="subtitle" value="$PARAM[subtitle]"/>
+				</include>
 			</itemlayout>
 			<focusedlayout width="428" height="405">
-				<include content="CardLandscape"><param name="list_id" value="$PARAM[id]"/><param name="focused" value="true"/></include>
+				<include content="CardLandscape">
+					<param name="list_id" value="$PARAM[id]"/><param name="focused" value="true"/>
+					<param name="title" value="$PARAM[title]"/><param name="subtitle" value="$PARAM[subtitle]"/>
+				</include>
 			</focusedlayout>
 		</control>
+		</definition>
 	</include>
 	<expression name="info_has_seasons">String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.DBID)</expression>
 	<expression name="info_has_episodes">[String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.TvShowDBID) + !String.IsEmpty(ListItem.Season)</expression>
+	<expression name="info_has_nextup">String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.DBID) + System.HasAddon(script.aurelia.helper)</expression>
+	<!-- Show and season links: script.aurelia.helper opens their pages. -->
+	<expression name="info_has_links">[String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.TvShowDBID) + System.HasAddon(script.aurelia.helper)</expression>
 	<expression name="info_has_set">String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.SetId,0)</expression>
 	<variable name="info_episodes_label">
 		<value condition="String.IsEqual(ListItem.DBType,episode)">$LOCALIZE[31131]$INFO[ListItem.Season, $LOCALIZE[20373] ]</value>
 		<value>$LOCALIZE[31027]</value>
+	</variable>
+	<!-- A show with one season can be listed flattened: its episodes instead of the season. -->
+	<variable name="info_seasons_label">
+		<value condition="String.IsEqual(Container(51).ListItemAbsolute(0).DBType,episode)">$LOCALIZE[31027]</value>
+		<value>$LOCALIZE[31026]</value>
+	</variable>
+	<variable name="info_season_name">
+		<value condition="Integer.IsEqual(ListItem.Season,0)">$LOCALIZE[20381]</value>
+		<value>$LOCALIZE[20373] $INFO[ListItem.Season]</value>
+	</variable>
+	<variable name="info_browse_label">
+		<value condition="String.IsEqual(ListItem.DBType,season)">$LOCALIZE[31164]</value>
+		<value>$LOCALIZE[31041]</value>
+	</variable>
+	<!-- Cards in the rows of a show or season page: the season or episode itself, not the show. -->
+	<variable name="info_card_title">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Title]</value>
+		<value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Label]</value>
+		<value>$VAR[card_title]</value>
+	</variable>
+	<variable name="info_card_subtitle">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode,:E]$INFO[ListItem.Duration(mins),  •  , $LOCALIZE[31133]]</value>
+		<value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Property(TotalEpisodes),, $LOCALIZE[31027]]</value>
+		<value>$VAR[card_subtitle]</value>
 	</variable>
 	<variable name="info_cast_label">
 		<value condition="String.IsEqual(ListItem.DBType,set)">$LOCALIZE[31015]</value>
@@ -168,16 +223,31 @@
 	-->
 	<include name="InfoButtonsDown">
 		<ondown condition="Control.IsVisible(5200)">5200</ondown>
-		<ondown condition="!Control.IsVisible(5200) + Control.IsVisible(51)">51</ondown>
-		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(51) + Control.IsVisible(52)">52</ondown>
-		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(51) + !Control.IsVisible(52) + Control.IsVisible(50)">50</ondown>
-		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(51) + !Control.IsVisible(52) + !Control.IsVisible(50)">53</ondown>
+		<ondown condition="!Control.IsVisible(5200) + Control.IsVisible(54)">54</ondown>
+		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(54) + Control.IsVisible(51)">51</ondown>
+		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(54) + !Control.IsVisible(51) + Control.IsVisible(52)">52</ondown>
+		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(54) + !Control.IsVisible(51) + !Control.IsVisible(52) + Control.IsVisible(50)">50</ondown>
+		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(54) + !Control.IsVisible(51) + !Control.IsVisible(52) + !Control.IsVisible(50)">53</ondown>
 	</include>
 	<include name="InfoRowsDown">
-		<ondown condition="Control.IsVisible(51)">51</ondown>
-		<ondown condition="!Control.IsVisible(51) + Control.IsVisible(52)">52</ondown>
-		<ondown condition="!Control.IsVisible(51) + !Control.IsVisible(52) + Control.IsVisible(50)">50</ondown>
-		<ondown condition="!Control.IsVisible(51) + !Control.IsVisible(52) + !Control.IsVisible(50)">53</ondown>
+		<ondown condition="Control.IsVisible(54)">54</ondown>
+		<ondown condition="!Control.IsVisible(54) + Control.IsVisible(51)">51</ondown>
+		<ondown condition="!Control.IsVisible(54) + !Control.IsVisible(51) + Control.IsVisible(52)">52</ondown>
+		<ondown condition="!Control.IsVisible(54) + !Control.IsVisible(51) + !Control.IsVisible(52) + Control.IsVisible(50)">50</ondown>
+		<ondown condition="!Control.IsVisible(54) + !Control.IsVisible(51) + !Control.IsVisible(52) + !Control.IsVisible(50)">53</ondown>
+	</include>
+	<!--
+		Back on a page opened from another page goes back to that page
+		(script.aurelia.helper keeps the pages in aurelia.jump.back). The window
+		still closes the page as usual; the veil covers the swap.
+	-->
+	<include name="InfoBack">
+		<onback condition="!String.IsEmpty(Window(Home).Property(aurelia.jump.back))">SetProperty(aurelia.jump.veil,1,Home)</onback>
+		<onback condition="!String.IsEmpty(Window(Home).Property(aurelia.jump.back))">RunScript(script.aurelia.helper,back)</onback>
+	</include>
+	<include name="InfoButtonsUp">
+		<onup condition="Control.IsVisible(5300)">5300</onup>
+		<onup condition="!Control.IsVisible(5300)">noop</onup>
 	</include>
 
 	<!-- The dim title on a track pill, darker on the white focused pill. -->
@@ -210,10 +280,37 @@
 			<texturefocus border="30" colordiffuse="text">common/box_r32.png</texturefocus>
 			<label>[COLOR $VAR[info_track_title_$PARAM[id]]]$PARAM[title][/COLOR]   $INFO[Window(Home).Property(aurelia.tracks.$PARAM[kind])]</label>
 			<onclick>RunScript(script.aurelia.helper,select,$PARAM[kind])</onclick>
+			<include>InfoBack</include>
 			<onup>5000</onup>
 			<include>InfoRowsDown</include>
 			<visible>Integer.IsGreater(Window(Home).Property(aurelia.tracks.$PARAM[kind]count),$PARAM[min])</visible>
 		</control>
+	</include>
+
+	<!-- Show or season link above the title; the page it names opens through script.aurelia.helper. -->
+	<include name="InfoLink">
+		<param name="left">noop</param>
+		<param name="right">noop</param>
+		<definition>
+		<control type="button" id="$PARAM[id]">
+			<width min="40" max="900">auto</width><height>56</height>
+			<font>f_title</font>
+			<textoffsetx>20</textoffsetx>
+			<aligny>center</aligny>
+			<textcolor>text_dim</textcolor>
+			<focusedcolor>bg</focusedcolor>
+			<texturenofocus/>
+			<texturefocus border="28" colordiffuse="text">common/box_r32.png</texturefocus>
+			<label>$PARAM[label]</label>
+			<onclick>$PARAM[onclick]</onclick>
+			<include>InfoBack</include>
+			<onup>noop</onup>
+			<ondown>5000</ondown>
+			<onleft>$PARAM[left]</onleft>
+			<onright>$PARAM[right]</onright>
+			<visible>$PARAM[visible]</visible>
+		</control>
+		</definition>
 	</include>
 
 	<!-- Primary pill (icon + label) for Resume / Play. -->
@@ -234,7 +331,8 @@
 				<label>$PARAM[label]</label>
 				<onleft>$PARAM[prev]</onleft>
 				<onright>$PARAM[next]</onright>
-				<onup>noop</onup>
+				<include>InfoBack</include>
+				<include>InfoButtonsUp</include>
 				<include>InfoButtonsDown</include>
 			</control>
 			<control type="label">
@@ -273,7 +371,8 @@
 					<onclick>$PARAM[onclick2]</onclick>
 					<onleft>$PARAM[prev]</onleft>
 					<onright>$PARAM[next]</onright>
-					<onup>noop</onup>
+					<include>InfoBack</include>
+					<include>InfoButtonsUp</include>
 					<include>InfoButtonsDown</include>
 				</control>
 				<control type="label">
@@ -321,6 +420,7 @@
 		<control type="list" id="50">
 			<left>66</left><top>0</top><width>1854</width><height>520</height>
 			<orientation>horizontal</orientation>
+			<include>InfoBack</include>
 			<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
 			<scrolltime tween="cubic" easing="out">320</scrolltime>
 			<itemlayout width="236" height="520">

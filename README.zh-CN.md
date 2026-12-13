@@ -15,7 +15,7 @@
 |---|---|---|
 | Aurelia | `skin.aurelia` | 皮肤本体（1920×1080，`xbmc.gui` 5.17.0） |
 | Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK 常规 / 中等 / 粗体，随皮肤一起安装 |
-| Aurelia Helper | `script.aurelia.helper` | 信息页选轨、点击电影或剧集时打开信息页，以及首页的继续观看和下一集；随皮肤一起安装 |
+| Aurelia Helper | `script.aurelia.helper` | 信息页选轨、信息页之间跳转、点击电影或剧集时打开信息页，以及首页的继续观看和下一集；随皮肤一起安装 |
 | Aurelia Repository | `repository.aurelia` | 插件仓库，负责安装和更新上面的插件。它也提供不在 Kodi 官方仓库里的 Jellyfin for Kodi 和 JellyCon，直接从 Jellyfin 官方服务器下载 |
 
 ## 功能
@@ -40,6 +40,7 @@
   - **选轨**：和 Jellyfin 网页端一样，电影或剧集的详情页有 **音频** 和 **字幕** 按钮（有多条视频轨的文件还有 **视频**）。选择会在这个条目开始播放时生效；保持 **默认** 的轨道不做改动，Kodi 和 Jellyfin 插件自己的偏好照常生效。
   - 轨道列表来自 Kodi 掌握的条目信息：Jellyfin for Kodi 同步的媒体库，或 JellyCon 的列表。Kodi 只记录轨道的语言、编码和声道，不记录标题，所以同一语言的两条字幕显示为“中文 (1)”“中文 (2)”，按文件中的顺序排列。辅助插件按语言、声道和编码在播放器里找到所选轨道。
   - Jellyfin for Kodi 在插件播放模式下，会在开播约两秒后套用服务器的默认轨道；辅助插件会把所选轨道换回来。
+  - **页面之间跳转**，和 Jellyfin 网页端一样：剧的详情页有 **下一集** 行和各季，季的详情页列出这一季的剧集。标题上方，季的详情页链接到所属的剧，单集的详情页链接到所属的剧和季。选中某一季、某一集或同一合集里的电影，会打开它的详情页；按 **返回** 回到上一个页面。这需要辅助插件；没有辅助插件时，选中后进入浏览或直接播放。
 - **点击电影或剧集打开详情页**，媒体库视图和首页各行都一样；可在 **皮肤设置 → 播放** 里关闭。点击后做什么由 Kodi 自己的 **默认选择动作** 设置决定，所以使用 Aurelia 时辅助插件会把它设为 **显示信息**，换用其他皮肤时恢复原值。
 - **播放**：
   - OSD 控制条：进度条、章节、音轨 / 字幕快速切换、书签。
@@ -153,7 +154,7 @@ resources/                        皮肤图标与背景图（脚本生成）
 language/                         en_gb / zh_cn 字符串
 playlists/                        首页各行用到的智能播放列表（继续观看和下一集只在没有辅助插件时使用）
 addons/resource.font.aurelia/   字体插件：resources/NotoSansCJKsc-{Regular,Medium,Bold}.ttf
-addons/script.aurelia.helper/   辅助插件（Python）：选轨、使用 Aurelia 时的默认选择动作、继续观看和下一集
+addons/script.aurelia.helper/   辅助插件（Python）：选轨、详情页之间跳转、使用 Aurelia 时的默认选择动作、继续观看和下一集
 addons/repository.aurelia/      仓库插件
 tools/                            生成与打包脚本
 .github/workflows/publish.yml     生成仓库并通过 GitHub Pages 发布
@@ -216,7 +217,10 @@ Kodi 如何处理字体，以及字体为什么这样制作：
 - **标签里的数字。** 纯数字的 `<label>` 会被当成字符串编号；要显示数字本身，用 `$NUMBER[1]`。
 - **点击后做什么。** 在媒体库视图和首页小部件里，选择电影或剧集后做什么都由 **默认选择动作** 设置（`myvideos.selectaction`）决定。皮肤改不了设置，要用 Python（JSON-RPC `Settings.SetSettingValue`）。
 - **脚本插件与“程序”。** `xbmc.python.script` 类型的插件即使不写 `<provides>`，也总会出现在“程序”里。只给皮肤调用的辅助脚本用 `xbmc.python.library`，`RunScript` 同样能运行它。
-- **grouplist 子控件的 id。** `grouplist` 里夹在可获得焦点控件之间的子控件都需要 `id`，标签、图片也不例外；缺了 id 会切断上下导航链。
+- **grouplist 子控件的 id。** `grouplist` 里夹在可获得焦点控件之间的子控件都需要 `id`，标签、图片也不例外；缺了 id 会切断导航链（上下，水平 grouplist 则是左右）。grouplist 设定的导航链会盖过子控件自己的 `<onleft>`/`<onright>`（或 `<onup>`/`<ondown>`），所以夹在两个按钮之间的标签要和其中一个按钮放进同一个 group。
+- **自定义对话框。** `type="dialog"` 的自定义窗口是模态的：`ActivateWindow` 会运行它自己的循环，直到它关闭。带 `<visible>` 条件的自定义对话框则是非模态的，随条件自动打开和关闭。
+- **从详情页打开另一个详情页。** 视频详情对话框收到 Info 动作就会关闭，所以不能靠它自己的列表打开另一个页面。Aurelia 的辅助插件先关闭当前页面，再在一个不可见的对话框（`Custom_1110_InfoJump.xml`）里载入包含目标条目的媒体库列表，选中条目后对它发送 Info。期间由另一个对话框（`Custom_1111_InfoJumpVeil.xml`）盖住屏幕。
+- **详情页背后的条目。** 列表打开详情页后，Kodi 会一直持有这个列表条目，直到页面关闭；而这个条目仍指向它所在的列表。如果条目已经不在列表里，而列表随后又被释放（比如重新加载皮肤），Kodi 放开这个条目时就会崩溃。所以辅助插件会等页面关闭、Kodi 从中返回之后，才让那个列表载入别的内容。窗口淡出时 `Window.IsActive` 已经是假，`Window.IsVisible` 要等它彻底消失才变成假。
 - **空容器和隐藏容器。** 空容器不能获得焦点，Kodi 也不会刷新隐藏的列表。需要在隐藏状态下加载的列表，要用 `<visible allowhiddenfocus="true">`。
 - **滑块。**
   - 默认方向是垂直。

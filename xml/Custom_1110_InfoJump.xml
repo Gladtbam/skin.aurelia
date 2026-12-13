@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Opens the details page of another library item from a details page: a show
+	from its season or episode, a season from its show, an episode from its
+	season. script.aurelia.helper drives it (resources/lib/jump.py).
+
+	The details dialog cannot do this itself: it closes on the Info action, and
+	Kodi only fills a details page properly when it opens one for an item of a
+	library listing. So the helper closes the page, opens this invisible dialog
+	on a listing that holds the item, focuses the item and sends Info here, then
+	closes this dialog once the new page is open.
+-->
+<window type="dialog" id="1110">
+	<defaultcontrol always="true">100</defaultcontrol>
+	<controls>
+		<control type="list" id="100">
+			<left>-200</left><top>0</top><width>10</width><height>10</height>
+			<orientation>vertical</orientation>
+			<itemlayout width="10" height="10"/>
+			<focusedlayout width="10" height="10"/>
+			<content>$INFO[Window(Home).Property(aurelia.jump.path)]</content>
+		</control>
+	</controls>
+</window>

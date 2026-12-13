@@ -5,6 +5,10 @@
     nextup     for each show being watched, the episode after the last one watched,
                shows most recently played first; an episode with a resume point is
                left out, as it is already under continue
+    nextup&tvshowid=N
+               one show's next episode, for its details page: the episode after the
+               last one watched, or the first episode if none was (Jellyfin web's
+               series page, which also keeps one with a resume point)
 
 The library is the one Kodi holds: its own, or the one Jellyfin for Kodi syncs.
 """
@@ -37,19 +41,24 @@ def continue_watching(limit):
     return items[:limit]
 
 
-def next_episode(show):
+def next_episode(tvshowid, series_page=False):
     """The episode after the last one watched, by season and number, leaving out specials."""
     episodes = library("VideoLibrary.GetEpisodes", "episodes", {
-        "tvshowid": show["tvshowid"], "properties": ["season", "episode", "playcount", "resume"]})
+        "tvshowid": tvshowid, "properties": ["season", "episode", "playcount", "resume"]})
     episodes = sorted((item for item in episodes if item["season"] > 0),
                       key=lambda item: (item["season"], item["episode"]))
     watched = [i for i, item in enumerate(episodes) if item["playcount"] > 0]
-    if not watched or watched[-1] + 1 >= len(episodes):
+    following = watched[-1] + 1 if watched else (0 if series_page else None)
+    if following is None or following >= len(episodes):
         return None
-    following = episodes[watched[-1] + 1]
-    if following["resume"]["position"] > 0:
+    if episodes[following]["resume"]["position"] > 0 and not series_page:
         return None
-    return following["episodeid"]
+    return episodes[following]["episodeid"]
+
+
+def episode_details(episode_id):
+    return (rpc("VideoLibrary.GetEpisodeDetails", {
+        "episodeid": episode_id, "properties": EPISODE}) or {}).get("episodedetails")
 
 
 def next_up(limit):
@@ -60,11 +69,10 @@ def next_up(limit):
     for show in shows:
         if show["watchedepisodes"] == 0:
             continue
-        episode_id = next_episode(show)
+        episode_id = next_episode(show["tvshowid"])
         if episode_id is None:
             continue
-        details = (rpc("VideoLibrary.GetEpisodeDetails", {
-            "episodeid": episode_id, "properties": EPISODE}) or {}).get("episodedetails")
+        details = episode_details(episode_id)
         if details:
             items.append(("episode", details))
             if len(items) == limit:
@@ -122,13 +130,22 @@ def list_item(mediatype, item):
 CONTENT = {"continue": (continue_watching, "videos"), "nextup": (next_up, "episodes")}
 
 
+def show_next_up(tvshowid):
+    episode_id = next_episode(tvshowid, series_page=True)
+    details = episode_details(episode_id) if episode_id is not None else None
+    return [("episode", details)] if details else []
+
+
 def main(handle, params):
     build, content = CONTENT.get(params.get("content"), (None, ""))
     if build is None:
         log("unknown list: %s" % params)
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
-    items = build(to_int(params.get("limit"), LIMIT))
+    if params.get("content") == "nextup" and "tvshowid" in params:
+        items = show_next_up(to_int(params["tvshowid"]))
+    else:
+        items = build(to_int(params.get("limit"), LIMIT))
     xbmcplugin.setContent(handle, content)
     xbmcplugin.addDirectoryItems(handle, [(item["file"], list_item(mediatype, item), False)
                                           for mediatype, item in items])

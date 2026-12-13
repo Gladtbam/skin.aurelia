@@ -330,6 +330,7 @@ STRINGS = [
     (31163, "When off, selecting one plays it right away. Aurelia sets Kodi's \\\"Default select action\\\" for this, "
             "and puts it back when you switch to another skin.",
             "关闭后点击直接播放。Aurelia 会为此调整 Kodi 的“默认选择动作”，换用其他皮肤时恢复原值。"),
+    (31164, "Browse season", "浏览本季"),
 ]
 
 

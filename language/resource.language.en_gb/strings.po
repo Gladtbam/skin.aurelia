@@ -645,3 +645,7 @@ msgstr ""
 msgctxt "#31163"
 msgid "When off, selecting one plays it right away. Aurelia sets Kodi's \"Default select action\" for this, and puts it back when you switch to another skin."
 msgstr ""
+
+msgctxt "#31164"
+msgid "Browse season"
+msgstr ""
