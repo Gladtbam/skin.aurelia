@@ -228,7 +228,7 @@ STRINGS = [
     (31062, "Automatic", "自动"),
     (31063, "Jellyfin for Kodi", "Jellyfin for Kodi"),
     (31064, "JellyCon", "JellyCon"),
-    (31065, "Kodi library only", "仅 Kodi 媒体库"),
+    (31065, "Kodi library", "Kodi 媒体库"),
     (31066, "Show item backdrop on home", "首页显示背景图"),
     (31067, "Home rows", "首页行"),
     (31068, "Animations", "动画"),
@@ -313,6 +313,23 @@ STRINGS = [
     (31148, "Stop", "停止"),
     (31149, "Install", "安装"),
     (31150, "Hide player controls automatically", "自动隐藏播放控制条"),
+    (31151, "Automatic (using Jellyfin for Kodi)", "自动（当前：Jellyfin for Kodi）"),
+    (31152, "Automatic (using JellyCon)", "自动（当前：JellyCon）"),
+    (31153, "Automatic (using the Kodi library)", "自动（当前：Kodi 媒体库）"),
+    (31154, "Uses the libraries Jellyfin for Kodi synced into Kodi.", "使用 Jellyfin for Kodi 同步到 Kodi 的媒体库。"),
+    (31155, "Uses JellyCon's widgets and search.", "使用 JellyCon 的小部件和搜索。"),
+    (31156, "Doesn't use the Jellyfin add-ons, only Kodi's own library.", "不使用 Jellyfin 插件，只用 Kodi 自己的媒体库。"),
+    (31157, "The Jellyfin repository is needed", "需要先安装 Jellyfin 仓库"),
+    (31158, "Jellyfin for Kodi and JellyCon aren't in Kodi's official repository. Kodi can install them once the "
+            "Jellyfin repository is installed (the Aurelia repository offers them too).",
+            "Jellyfin for Kodi 和 JellyCon 不在 Kodi 官方仓库里，要先装好 Jellyfin 仓库，Kodi 才能安装它们（Aurelia 仓库也提供这两个插件）。"),
+    (31159, "the source you just added", "刚添加的源"),
+    (31160, "Come back here and press Install again.", "回到这里，再按一次“安装”。"),
+    (31161, "Audio", "音频"),
+    (31162, "Selecting a movie or episode opens its details", "点击电影或剧集时打开信息页"),
+    (31163, "When off, selecting one plays it right away. Aurelia sets Kodi's \\\"Default select action\\\" for this, "
+            "and puts it back when you switch to another skin.",
+            "关闭后点击直接播放。Aurelia 会为此调整 Kodi 的“默认选择动作”，换用其他皮肤时恢复原值。"),
 ]
 
 

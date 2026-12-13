@@ -1,0 +1,126 @@
+# Aurelia Helper
+# SPDX-License-Identifier: GPL-3.0-only
+msgid ""
+msgstr ""
+"Project-Id-Version: script.aurelia.helper\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "#32000"
+msgid "Default"
+msgstr "默认"
+
+msgctxt "#32001"
+msgid "Off"
+msgstr "关闭"
+
+msgctxt "#32002"
+msgid "Unknown language"
+msgstr "未知语言"
+
+msgctxt "#32003"
+msgid "Mono"
+msgstr "单声道"
+
+msgctxt "#32004"
+msgid "Stereo"
+msgstr "立体声"
+
+msgctxt "#32005"
+msgid "Audio track"
+msgstr "音轨"
+
+msgctxt "#32006"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "#32007"
+msgid "Video track"
+msgstr "视频轨"
+
+msgctxt "#32100"
+msgid "Japanese"
+msgstr "日语"
+
+msgctxt "#32101"
+msgid "Chinese"
+msgstr "中文"
+
+msgctxt "#32102"
+msgid "English"
+msgstr "英语"
+
+msgctxt "#32103"
+msgid "Korean"
+msgstr "韩语"
+
+msgctxt "#32104"
+msgid "French"
+msgstr "法语"
+
+msgctxt "#32105"
+msgid "German"
+msgstr "德语"
+
+msgctxt "#32106"
+msgid "Spanish"
+msgstr "西班牙语"
+
+msgctxt "#32107"
+msgid "Italian"
+msgstr "意大利语"
+
+msgctxt "#32108"
+msgid "Russian"
+msgstr "俄语"
+
+msgctxt "#32109"
+msgid "Portuguese"
+msgstr "葡萄牙语"
+
+msgctxt "#32110"
+msgid "Thai"
+msgstr "泰语"
+
+msgctxt "#32111"
+msgid "Vietnamese"
+msgstr "越南语"
+
+msgctxt "#32112"
+msgid "Arabic"
+msgstr "阿拉伯语"
+
+msgctxt "#32113"
+msgid "Hindi"
+msgstr "印地语"
+
+msgctxt "#32114"
+msgid "Cantonese"
+msgstr "粤语"
+
+msgctxt "#32115"
+msgid "Dutch"
+msgstr "荷兰语"
+
+msgctxt "#32116"
+msgid "Swedish"
+msgstr "瑞典语"
+
+msgctxt "#32117"
+msgid "Polish"
+msgstr "波兰语"
+
+msgctxt "#32118"
+msgid "Turkish"
+msgstr "土耳其语"
+
+msgctxt "#32119"
+msgid "Indonesian"
+msgstr "印尼语"
+
+msgctxt "#32120"
+msgid "Malay"
+msgstr "马来语"

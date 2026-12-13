@@ -167,10 +167,53 @@
 		groups are skipped through the grouplist's own chain.
 	-->
 	<include name="InfoButtonsDown">
+		<ondown condition="Control.IsVisible(5200)">5200</ondown>
+		<ondown condition="!Control.IsVisible(5200) + Control.IsVisible(51)">51</ondown>
+		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(51) + Control.IsVisible(52)">52</ondown>
+		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(51) + !Control.IsVisible(52) + Control.IsVisible(50)">50</ondown>
+		<ondown condition="!Control.IsVisible(5200) + !Control.IsVisible(51) + !Control.IsVisible(52) + !Control.IsVisible(50)">53</ondown>
+	</include>
+	<include name="InfoRowsDown">
 		<ondown condition="Control.IsVisible(51)">51</ondown>
 		<ondown condition="!Control.IsVisible(51) + Control.IsVisible(52)">52</ondown>
 		<ondown condition="!Control.IsVisible(51) + !Control.IsVisible(52) + Control.IsVisible(50)">50</ondown>
 		<ondown condition="!Control.IsVisible(51) + !Control.IsVisible(52) + !Control.IsVisible(50)">53</ondown>
+	</include>
+
+	<!-- The dim title on a track pill, darker on the white focused pill. -->
+	<variable name="info_track_title_5201">
+		<value condition="Control.HasFocus(5201)">text_dim_on_light</value>
+		<value>text_dim</value>
+	</variable>
+	<variable name="info_track_title_5202">
+		<value condition="Control.HasFocus(5202)">text_dim_on_light</value>
+		<value>text_dim</value>
+	</variable>
+	<variable name="info_track_title_5203">
+		<value condition="Control.HasFocus(5203)">text_dim_on_light</value>
+		<value>text_dim</value>
+	</variable>
+
+	<!--
+		Track choice pill (video, audio or subtitles) under the buttons. The labels
+		and counts come from script.aurelia.helper, as Home window properties.
+	-->
+	<include name="InfoTrackButton">
+		<control type="button" id="$PARAM[id]">
+			<width min="200" max="620">auto</width><height>60</height>
+			<font>f_body</font>
+			<textoffsetx>26</textoffsetx>
+			<aligny>center</aligny>
+			<textcolor>text</textcolor>
+			<focusedcolor>bg</focusedcolor>
+			<texturenofocus border="30" colordiffuse="surface_top">common/box_r32.png</texturenofocus>
+			<texturefocus border="30" colordiffuse="text">common/box_r32.png</texturefocus>
+			<label>[COLOR $VAR[info_track_title_$PARAM[id]]]$PARAM[title][/COLOR]   $INFO[Window(Home).Property(aurelia.tracks.$PARAM[kind])]</label>
+			<onclick>RunScript(script.aurelia.helper,select,$PARAM[kind])</onclick>
+			<onup>5000</onup>
+			<include>InfoRowsDown</include>
+			<visible>Integer.IsGreater(Window(Home).Property(aurelia.tracks.$PARAM[kind]count),$PARAM[min])</visible>
+		</control>
 	</include>
 
 	<!-- Primary pill (icon + label) for Resume / Play. -->

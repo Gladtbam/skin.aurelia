@@ -181,6 +181,20 @@
 					<selected>!Skin.HasSetting(osd_no_autoclose)</selected>
 					<onclick>Skin.ToggleSetting(osd_no_autoclose)</onclick>
 				</control>
+				<!-- script.aurelia.helper sets Kodi's select action from this (see its selectaction.py). -->
+				<control type="radiobutton" id="303">
+					<include>SettingRow</include>
+					<label>$LOCALIZE[31162]</label>
+					<selected>!Skin.HasSetting(click_plays)</selected>
+					<onclick>Skin.ToggleSetting(click_plays)</onclick>
+					<visible>System.HasAddon(script.aurelia.helper)</visible>
+				</control>
+				<control type="textbox" id="309">
+					<left>28</left><width>1044</width><height max="150">auto</height>
+					<font>f_small</font><textcolor>text_dim</textcolor>
+					<label>$LOCALIZE[31163]</label>
+					<visible>Control.IsVisible(303)</visible>
+				</control>
 			</control>
 			<control type="grouplist" id="400">
 				<left>560</left><top>0</top><width>1100</width><height>820</height>

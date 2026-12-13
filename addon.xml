@@ -5,6 +5,8 @@
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<!-- Noto Sans CJK, shipped separately (about 39 MB) so skin updates stay small. -->
 		<import addon="resource.font.aurelia" version="2.4.0"/>
+		<!-- Track choices on the details page, and selecting an item opens its details. -->
+		<import addon="script.aurelia.helper" version="1.0.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>

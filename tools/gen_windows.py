@@ -223,6 +223,8 @@ def s_section(cid: int, label: str) -> str:
 
 
 def skin_settings() -> str:
+    # Install buttons: without a repository that has the add-on, InstallAddon fails silently,
+    # so they open Custom_1109_JellyfinRepo.xml instead.
     # Conditions are all evaluated before any action runs, so this cycles one step per click.
     general = s_button(101, "$LOCALIZE[31061]", [
         ("String.IsEqual(Skin.String(source),library)", "Skin.Reset(source)"),
@@ -247,18 +249,37 @@ def skin_settings() -> str:
 
     playback = s_toggle(301, 31141, "osd_no_pause_icon")
     playback += s_toggle(302, 31150, "osd_no_autoclose")
+    playback += """				<!-- script.aurelia.helper sets Kodi's select action from this (see its selectaction.py). -->
+				<control type="radiobutton" id="303">
+					<include>SettingRow</include>
+					<label>$LOCALIZE[31162]</label>
+					<selected>!Skin.HasSetting(click_plays)</selected>
+					<onclick>Skin.ToggleSetting(click_plays)</onclick>
+					<visible>System.HasAddon(script.aurelia.helper)</visible>
+				</control>
+				<control type="textbox" id="309">
+					<left>28</left><width>1044</width><height max="150">auto</height>
+					<font>f_small</font><textcolor>text_dim</textcolor>
+					<label>$LOCALIZE[31163]</label>
+					<visible>Control.IsVisible(303)</visible>
+				</control>
+"""
 
     addons = s_section(490, "$LOCALIZE[31063]$INFO[System.AddonVersion(plugin.video.jellyfin),  ,]")
     addons += s_button(401, "$LOCALIZE[31106]", [("", "Addon.OpenSettings(plugin.video.jellyfin)")], visible=JF)
     addons += s_button(402, "$LOCALIZE[31142]", [("", "RunPlugin(plugin://plugin.video.jellyfin/?mode=updatelibs)")], visible=JF)
     addons += s_button(403, "$LOCALIZE[31143]", [("", "RunPlugin(plugin://plugin.video.jellyfin/?mode=managelibs)")], visible=JF)
     addons += s_button(404, "$LOCALIZE[31144]", [("", "RunPlugin(plugin://plugin.video.jellyfin/?mode=adduser)")], visible=JF)
-    addons += s_button(405, "$LOCALIZE[31149]", [("", "InstallAddon(plugin.video.jellyfin)")], label2="$LOCALIZE[31147]", visible="!" + JF)
+    addons += s_button(405, "$LOCALIZE[31149]", [("$EXP[jellyfin_installable]", "InstallAddon(plugin.video.jellyfin)"),
+                                                    ("!$EXP[jellyfin_installable]", "ActivateWindow(1109)")],
+                       label2="$LOCALIZE[31147]", visible="!" + JF)
     addons += s_section(491, "$LOCALIZE[31064]$INFO[System.AddonVersion(plugin.video.jellycon),  ,]")
     addons += s_button(411, "$LOCALIZE[31106]", [("", "Addon.OpenSettings(plugin.video.jellycon)")], visible=JC)
     addons += s_button(412, "$LOCALIZE[31108]", [("", "RunPlugin(plugin://plugin.video.jellycon/?mode=CHANGE_USER)")], visible=JC)
     addons += s_button(413, "$LOCALIZE[31145]", [("", "RunPlugin(plugin://plugin.video.jellycon/?mode=CLEAR_CACHE)")], visible=JC)
-    addons += s_button(414, "$LOCALIZE[31149]", [("", "InstallAddon(plugin.video.jellycon)")], label2="$LOCALIZE[31147]", visible="!" + JC)
+    addons += s_button(414, "$LOCALIZE[31149]", [("$EXP[jellyfin_installable]", "InstallAddon(plugin.video.jellycon)"),
+                                                    ("!$EXP[jellyfin_installable]", "ActivateWindow(1109)")],
+                       label2="$LOCALIZE[31147]", visible="!" + JC)
 
     cats = [(31071, "ic_tune", general), (31010, "ic_home", home),
             (31072, "ic_play_arrow", playback), (31106, "ic_dns", addons)]

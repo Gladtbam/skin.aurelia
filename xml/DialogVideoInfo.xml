@@ -3,9 +3,14 @@
 	Item details, laid out like the Jellyfin web details page.
 	Kodi ids: 8 play, 9 resume, 11 trailer, 14 versions, 15 extras, 6 refresh,
 	50 cast (or the movies of a set). Rows 51-53 are library containers.
+	5200 holds the track choices, read by script.aurelia.helper when the page opens.
 -->
 <window>
 	<defaultcontrol always="true">5000</defaultcontrol>
+	<onload>ClearProperty(aurelia.tracks.videocount,Home)</onload>
+	<onload>ClearProperty(aurelia.tracks.audiocount,Home)</onload>
+	<onload>ClearProperty(aurelia.tracks.subtitlecount,Home)</onload>
+	<onload condition="System.HasAddon(script.aurelia.helper)">RunScript(script.aurelia.helper,tracks)</onload>
 	<include>Anim_WindowFade</include>
 	<controls>
 		<control type="image">
@@ -253,6 +258,29 @@
 						<font>f_small</font>
 						<textcolor>text_dim</textcolor>
 						<label>$VAR[info_button_hint]</label>
+					</control>
+					<!-- Track choices, as on the Jellyfin web details page. -->
+					<control type="grouplist" id="5200">
+						<top>4</top><width>1300</width><height>60</height>
+						<orientation>horizontal</orientation>
+						<itemgap>14</itemgap>
+						<visible>Integer.IsGreater(Window(Home).Property(aurelia.tracks.videocount),1) | Integer.IsGreater(Window(Home).Property(aurelia.tracks.audiocount),0) | Integer.IsGreater(Window(Home).Property(aurelia.tracks.subtitlecount),0)</visible>
+						<include content="InfoTrackButton">
+							<param name="id" value="5201"/><param name="kind" value="video"/><param name="min" value="1"/>
+							<param name="title" value="$LOCALIZE[291]"/>
+						</include>
+						<include content="InfoTrackButton">
+							<param name="id" value="5202"/><param name="kind" value="audio"/><param name="min" value="0"/>
+							<param name="title" value="$LOCALIZE[31161]"/>
+						</include>
+						<include content="InfoTrackButton">
+							<param name="id" value="5203"/><param name="kind" value="subtitle"/><param name="min" value="0"/>
+							<param name="title" value="$LOCALIZE[287]"/>
+						</include>
+					</control>
+					<control type="group">
+						<width>1240</width><height>14</height>
+						<visible>Control.IsVisible(5200)</visible>
 					</control>
 
 					<control type="label">

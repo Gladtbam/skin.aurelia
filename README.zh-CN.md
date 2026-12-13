@@ -15,7 +15,8 @@
 |---|---|---|
 | Aurelia | `skin.aurelia` | 皮肤本体（1920×1080，`xbmc.gui` 5.17.0） |
 | Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK 常规 / 中等 / 粗体，随皮肤一起安装 |
-| Aurelia Repository | `repository.aurelia` | 插件仓库，负责安装和更新上面两个插件。它也提供不在 Kodi 官方仓库里的 Jellyfin for Kodi 和 JellyCon，直接从 Jellyfin 官方服务器下载 |
+| Aurelia Helper | `script.aurelia.helper` | 信息页选轨，以及点击电影或剧集时打开信息页；随皮肤一起安装 |
+| Aurelia Repository | `repository.aurelia` | 插件仓库，负责安装和更新上面的插件。它也提供不在 Kodi 官方仓库里的 Jellyfin for Kodi 和 JellyCon，直接从 Jellyfin 官方服务器下载 |
 
 ## 功能
 
@@ -34,6 +35,10 @@
   - **Kodi 媒体库**：不使用 Jellyfin 插件，各行和"我的媒体"直接用 Kodi 自己的媒体库。
 - **媒体视图**：海报、列表、详情列表、缩略图、方形（音乐）。顶栏胶囊按钮可以切换视图、排序字段、排序方向和筛选。
 - **详情页**：电影 / 剧集 / 音乐详情，带标签、演职员行，以及版本 / 花絮管理。
+  - **选轨**：和 Jellyfin 网页端一样，电影或剧集的详情页有 **音频** 和 **字幕** 按钮（有多条视频轨的文件还有 **视频**）。选择会在这个条目开始播放时生效；保持 **默认** 的轨道不做改动，Kodi 和 Jellyfin 插件自己的偏好照常生效。
+  - 轨道列表来自 Kodi 掌握的条目信息：Jellyfin for Kodi 同步的媒体库，或 JellyCon 的列表。Kodi 只记录轨道的语言、编码和声道，不记录标题，所以同一语言的两条字幕显示为“中文 (1)”“中文 (2)”，按文件中的顺序排列。辅助插件按语言、声道和编码在播放器里找到所选轨道。
+  - Jellyfin for Kodi 在插件播放模式下，会在开播约两秒后套用服务器的默认轨道；辅助插件会把所选轨道换回来。
+- **点击电影或剧集打开详情页**，媒体库视图和首页各行都一样；可在 **皮肤设置 → 播放** 里关闭。点击后做什么由 Kodi 自己的 **默认选择动作** 设置决定，所以使用 Aurelia 时辅助插件会把它设为 **显示信息**，换用其他皮肤时恢复原值。
 - **播放**：
   - OSD 控制条：进度条、章节、音轨 / 字幕快速切换、书签。
   - 拖动进度时显示进度条，暂停时显示暂停图标。
@@ -62,18 +67,18 @@
 2. **设置 → 插件 → 从 zip 文件安装 → Aurelia**，选择 `repository.aurelia-x.y.z.zip`。
    第一次操作时 Kodi 会提示允许 **未知来源**：允许之后再重复这一步。
 3. **从库安装 → Aurelia Repository → 界面外观 → 皮肤 → Aurelia → 安装**。
-   Kodi 会把 **Aurelia Fonts** 作为依赖一起装上，然后询问是否切换到这个皮肤。
+   Kodi 会把 **Aurelia Fonts** 和 **Aurelia Helper** 作为依赖一起装上，然后询问是否切换到这个皮肤。
 
-之后皮肤和字体都会像官方仓库里的插件一样自动更新。
+之后它们都会像官方仓库里的插件一样自动更新。
 
 ### 不使用仓库
 
-在同一个源里分别进入 `resource.font.aurelia/` 和 `skin.aurelia/`，用 **从 zip 文件安装** 装两个 zip。
-**必须先装字体。** 缺少依赖、又没有已安装的仓库能提供它时，Kodi 会拒绝安装皮肤。用这种方式安装的插件不会自动更新。
+在同一个源里分别进入 `resource.font.aurelia/`、`script.aurelia.helper/` 和 `skin.aurelia/`，用 **从 zip 文件安装** 装这三个 zip。
+**必须先装字体和辅助插件。** 缺少依赖、又没有已安装的仓库能提供它时，Kodi 会拒绝安装皮肤。用这种方式安装的插件不会自动更新。
 
 ### 开发（软链接）
 
-把皮肤和字体插件链接到 Kodi 的插件目录。
+把皮肤、字体插件和辅助插件链接到 Kodi 的插件目录。
 
 macOS：
 
@@ -85,7 +90,11 @@ ln -s "$PWD" ~/Library/Application\ Support/Kodi/addons/skin.aurelia
 ln -s "$PWD/addons/resource.font.aurelia" ~/Library/Application\ Support/Kodi/addons/resource.font.aurelia
 ```
 
-Linux 的目录是 `~/.kodi/addons/`。重启 Kodi 后在 **插件 → 我的插件** 里启用两者：字体在 **界面外观 → 字体**，皮肤在 **界面外观 → 皮肤**。
+```bash
+ln -s "$PWD/addons/script.aurelia.helper" ~/Library/Application\ Support/Kodi/addons/script.aurelia.helper
+```
+
+Linux 的目录是 `~/.kodi/addons/`。重启 Kodi 后在 **插件 → 我的插件** 里启用这三个：字体在 **界面外观 → 字体**，皮肤在 **界面外观 → 皮肤**，辅助插件在 **服务**。
 字体插件也可以直接从仓库安装，不用链接。修改 XML 时，给某个按键绑定 `ReloadSkin()`，就能不重启 Kodi 直接重载皮肤。
 
 ## 发布仓库（GitHub Pages）
@@ -98,6 +107,7 @@ Linux 的目录是 `~/.kodi/addons/`。重启 Kodi 后在 **插件 → 我的插
 - **发布更新**：只有 `version` 变大，Kodi 才会更新插件。
   - 改了皮肤：调高 `addon.xml` 里的 `version`。
   - 改了字体：调高 `addons/resource.font.aurelia/addon.xml`。目前用 2.4.x 对应 Noto Sans CJK 2.004，只改打包时调最后一位。如果皮肤需要新字体，皮肤里 `<import addon="resource.font.aurelia" …/>` 的版本号也要一起调高。
+  - 改了辅助插件：调高 `addons/script.aurelia.helper/addon.xml`。如果皮肤需要新版本，皮肤里 `<import addon="script.aurelia.helper" …/>` 的版本号也要一起调高。
   - 改仓库插件本身（很少需要）：调高 `addons/repository.aurelia/addon.xml`。
 - **站点结构**：
 
@@ -126,7 +136,7 @@ Linux 的目录是 `~/.kodi/addons/`。重启 Kodi 后在 **插件 → 我的插
 | 常规 | 媒体库显示背景图 | `views_no_backdrop` |
 | 常规 | 减少动画 | `reduce_motion` |
 | 首页 | 首页显示背景图、逐行显示 / 隐藏 | `home_no_backdrop`、`hide_row_<id>` |
-| 播放 | 显示暂停图标、自动隐藏播放控制条 | `osd_no_pause_icon`、`osd_no_autoclose` |
+| 播放 | 显示暂停图标、自动隐藏播放控制条、点击电影或剧集时打开信息页 | `osd_no_pause_icon`、`osd_no_autoclose`、`click_plays` |
 | Jellyfin 设置 | Jellyfin for Kodi / JellyCon 的设置、同步、切换用户、清除缓存等；没装的插件有安装按钮 | — |
 
 ## 目录结构
@@ -141,6 +151,7 @@ resources/                        皮肤图标与背景图（脚本生成）
 language/                         en_gb / zh_cn 字符串
 playlists/                        首页各行用到的智能播放列表
 addons/resource.font.aurelia/   字体插件：resources/NotoSansCJKsc-{Regular,Medium,Bold}.ttf
+addons/script.aurelia.helper/   辅助插件（Python）：选轨，以及使用 Aurelia 时的默认选择动作
 addons/repository.aurelia/      仓库插件
 tools/                            生成与打包脚本
 .github/workflows/publish.yml     生成仓库并通过 GitHub Pages 发布
@@ -154,7 +165,7 @@ tools/                            生成与打包脚本
 |---|---|
 | `tools/gen_xml.py` | `Font.xml`、`Includes_Icons.xml`、`Includes_Libraries.xml`、`language/*/strings.po` |
 | `tools/gen_windows.py` | `DialogKeyboard.xml`、`DialogNumeric.xml`、`SkinSettings.xml`（网格状、手写导航很繁琐的窗口） |
-| `tools/gen_media.py` | `media/` 下的全部贴图，以及三个插件的图标和背景图（需要 Pillow） |
+| `tools/gen_media.py` | `media/` 下的全部贴图，以及四个插件的图标和背景图（需要 Pillow） |
 | `tools/build_fonts.py` | `fonts/` 里的图标字体，以及字体插件里的 CJK 字体（需要 fontTools 和 skia-pathops，详见下文） |
 | `tools/build_repo.py` | 仓库站点：zip、`addons.xml`、校验文件、目录页（只用 Python 标准库） |
 
@@ -201,6 +212,8 @@ Kodi 如何处理字体，以及字体为什么这样制作：
 
 - **同名标签只认第一个。** 一个控件里有两个同名标签时，Kodi 只读第一个，所以覆盖值必须写在 `<include>` **之前**。
 - **标签里的数字。** 纯数字的 `<label>` 会被当成字符串编号；要显示数字本身，用 `$NUMBER[1]`。
+- **点击后做什么。** 在媒体库视图和首页小部件里，选择电影或剧集后做什么都由 **默认选择动作** 设置（`myvideos.selectaction`）决定。皮肤改不了设置，要用 Python（JSON-RPC `Settings.SetSettingValue`）。
+- **脚本插件与“程序”。** `xbmc.python.script` 类型的插件即使不写 `<provides>`，也总会出现在“程序”里。只给皮肤调用的辅助脚本用 `xbmc.python.library`，`RunScript` 同样能运行它。
 - **grouplist 子控件的 id。** `grouplist` 里夹在可获得焦点控件之间的子控件都需要 `id`，标签、图片也不例外；缺了 id 会切断上下导航链。
 - **空容器和隐藏容器。** 空容器不能获得焦点，Kodi 也不会刷新隐藏的列表。需要在隐藏状态下加载的列表，要用 `<visible allowhiddenfocus="true">`。
 - **滑块。**

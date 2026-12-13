@@ -1,0 +1,126 @@
+# Aurelia Helper
+# SPDX-License-Identifier: GPL-3.0-only
+msgid ""
+msgstr ""
+"Project-Id-Version: script.aurelia.helper\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#32000"
+msgid "Default"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Unknown language"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Mono"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Stereo"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Audio track"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#32007"
+msgid "Video track"
+msgstr ""
+
+msgctxt "#32100"
+msgid "Japanese"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Chinese"
+msgstr ""
+
+msgctxt "#32102"
+msgid "English"
+msgstr ""
+
+msgctxt "#32103"
+msgid "Korean"
+msgstr ""
+
+msgctxt "#32104"
+msgid "French"
+msgstr ""
+
+msgctxt "#32105"
+msgid "German"
+msgstr ""
+
+msgctxt "#32106"
+msgid "Spanish"
+msgstr ""
+
+msgctxt "#32107"
+msgid "Italian"
+msgstr ""
+
+msgctxt "#32108"
+msgid "Russian"
+msgstr ""
+
+msgctxt "#32109"
+msgid "Portuguese"
+msgstr ""
+
+msgctxt "#32110"
+msgid "Thai"
+msgstr ""
+
+msgctxt "#32111"
+msgid "Vietnamese"
+msgstr ""
+
+msgctxt "#32112"
+msgid "Arabic"
+msgstr ""
+
+msgctxt "#32113"
+msgid "Hindi"
+msgstr ""
+
+msgctxt "#32114"
+msgid "Cantonese"
+msgstr ""
+
+msgctxt "#32115"
+msgid "Dutch"
+msgstr ""
+
+msgctxt "#32116"
+msgid "Swedish"
+msgstr ""
+
+msgctxt "#32117"
+msgid "Polish"
+msgstr ""
+
+msgctxt "#32118"
+msgid "Turkish"
+msgstr ""
+
+msgctxt "#32119"
+msgid "Indonesian"
+msgstr ""
+
+msgctxt "#32120"
+msgid "Malay"
+msgstr ""

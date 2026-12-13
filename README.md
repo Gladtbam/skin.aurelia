@@ -15,7 +15,8 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
 |---|---|---|
 | Aurelia | `skin.aurelia` | The skin (1920×1080, `xbmc.gui` 5.17.0) |
 | Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK in Regular / Medium / Bold; installed with the skin |
-| Aurelia Repository | `repository.aurelia` | Installs and updates the two add-ons above. It also offers Jellyfin for Kodi and JellyCon, which are not in Kodi's official repository, straight from Jellyfin's own servers |
+| Aurelia Helper | `script.aurelia.helper` | Track choices on the details page, and selecting a movie or episode opens its details; installed with the skin |
+| Aurelia Repository | `repository.aurelia` | Installs and updates the add-ons above. It also offers Jellyfin for Kodi and JellyCon, which are not in Kodi's official repository, straight from Jellyfin's own servers |
 
 ## Features
 
@@ -34,6 +35,10 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
   - **Kodi library**: ignores the Jellyfin add-ons; rows and "My Media" use Kodi's own library.
 - **Media views**: posters, list, details list, thumbnails and square (music). The top-bar pills switch the view, sort field, sort direction and filter.
 - **Info pages**: movie / episode / music info with tags, a cast row and versions/extras management.
+  - **Track choices**: like Jellyfin web, a movie's or episode's page has **Audio** and **Subtitles** buttons (and **Video**, for files with several video tracks). The choice applies when that item starts playing; a track left at **Default** is not touched, so Kodi's and the Jellyfin add-ons' own preferences still apply.
+  - The tracks come from what Kodi knows about the item: the library that Jellyfin for Kodi syncs, or JellyCon's listing. Kodi keeps a track's language, codec and channels but not its title, so two subtitles in the same language read "Chinese (1)" and "Chinese (2)", in file order. The helper finds the chosen track in the player by language, channels and codec.
+  - Jellyfin for Kodi in add-on playback mode sets the server's default tracks about two seconds into playback; the helper puts the chosen ones back.
+- **Selecting a movie or episode opens its details page**, in library views and home rows alike; **Skin Settings → Playback** can turn this off. Kodi decides what selecting does from its own **Default select action** setting, so while Aurelia is the skin the helper sets it to **Show information**, and puts the previous value back when you switch to another skin.
 - **Playback**: the OSD (seek bar, chapters, audio/subtitle quick switch, bookmarks), a seek bar while scrubbing, and a pause icon.
   The OSD auto-hides after 5 s while playing; it stays up while paused or while a sub-dialog is open, and you can switch auto-hide off.
 - **Search window** (`Custom_1107_Search.xml`): searches movies, TV shows, episodes and music videos at once, using smart-playlist queries on the library.
@@ -60,18 +65,18 @@ The repository is a web folder on GitHub Pages: <https://gladtbam.github.io/skin
 2. **Settings → Add-ons → Install from zip file → Aurelia**, then pick `repository.aurelia-x.y.z.zip`.
    The first time, Kodi asks you to allow **Unknown sources**: allow it, then repeat this step.
 3. **Install from repository → Aurelia Repository → Look and feel → Skin → Aurelia → Install**.
-   Kodi installs **Aurelia Fonts** with it as a dependency, then offers to switch skins.
+   Kodi installs **Aurelia Fonts** and **Aurelia Helper** with it as dependencies, then offers to switch skins.
 
-Kodi then updates the skin and the fonts on its own, the same way it updates add-ons from the official repository.
+Kodi then updates all of them on its own, the same way it updates add-ons from the official repository.
 
 ### Without the repository
 
-In the same source, open `resource.font.aurelia/` and `skin.aurelia/` and install the two zips with **Install from zip file**.
-**Install the fonts first.** Kodi refuses to install the skin while one of its dependencies is missing and no installed repository provides it. Add-ons installed this way do not update automatically.
+In the same source, open `resource.font.aurelia/`, `script.aurelia.helper/` and `skin.aurelia/` and install the three zips with **Install from zip file**.
+**Install the fonts and the helper first.** Kodi refuses to install the skin while one of its dependencies is missing and no installed repository provides it. Add-ons installed this way do not update automatically.
 
 ### For development (symlinks)
 
-Link the skin and the fonts add-on into Kodi's add-on folder.
+Link the skin, the fonts add-on and the helper add-on into Kodi's add-on folder.
 
 macOS:
 
@@ -83,7 +88,11 @@ ln -s "$PWD" ~/Library/Application\ Support/Kodi/addons/skin.aurelia
 ln -s "$PWD/addons/resource.font.aurelia" ~/Library/Application\ Support/Kodi/addons/resource.font.aurelia
 ```
 
-On Linux the folder is `~/.kodi/addons/`. After restarting Kodi, enable both under **Add-ons → My add-ons**: the fonts are under **Look and feel → Fonts**, the skin under **Look and feel → Skin**.
+```bash
+ln -s "$PWD/addons/script.aurelia.helper" ~/Library/Application\ Support/Kodi/addons/script.aurelia.helper
+```
+
+On Linux the folder is `~/.kodi/addons/`. After restarting Kodi, enable all three under **Add-ons → My add-ons**: the fonts are under **Look and feel → Fonts**, the skin under **Look and feel → Skin**, the helper under **Services**.
 The fonts add-on can also be installed from the repository instead of linked. While editing XML, map a key to the `ReloadSkin()` builtin to reload without restarting Kodi.
 
 ## Publishing the repository (GitHub Pages)
@@ -96,6 +105,7 @@ The fonts add-on can also be installed from the repository instead of linked. Wh
 - **Releasing an update.** Kodi only updates an add-on when its `version` goes up.
   - Change the skin: raise `version` in `addon.xml`.
   - Change the fonts: raise `version` in `addons/resource.font.aurelia/addon.xml`. It is 2.4.x for Noto Sans CJK 2.004; raise the last number for packaging-only changes. If the skin needs the new fonts, also raise the version in the skin's `<import addon="resource.font.aurelia" …/>`.
+  - Change the helper: raise `version` in `addons/script.aurelia.helper/addon.xml`. If the skin needs the new version, also raise it in the skin's `<import addon="script.aurelia.helper" …/>`.
   - Change the repository add-on itself (rarely): raise `addons/repository.aurelia/addon.xml`.
 - **Site layout:**
 
@@ -124,7 +134,7 @@ The fonts add-on can also be installed from the repository instead of linked. Wh
 | General | Show backdrops in libraries | `views_no_backdrop` |
 | General | Reduce motion | `reduce_motion` |
 | Home | Show item backdrop on home, show each row | `home_no_backdrop`, `hide_row_<id>` |
-| Playback | Show pause icon, hide player controls automatically | `osd_no_pause_icon`, `osd_no_autoclose` |
+| Playback | Show pause icon, hide player controls automatically, selecting a movie or episode opens its details | `osd_no_pause_icon`, `osd_no_autoclose`, `click_plays` |
 | Jellyfin settings | Jellyfin for Kodi / JellyCon settings, sync, switch user, clear cache, and so on; an Install button for each one that is missing | — |
 
 ## Layout
@@ -139,6 +149,7 @@ resources/                        skin icon and fanart (generated)
 language/                         en_gb / zh_cn strings
 playlists/                        smart playlists the home rows use
 addons/resource.font.aurelia/   fonts add-on: resources/NotoSansCJKsc-{Regular,Medium,Bold}.ttf
+addons/script.aurelia.helper/   helper add-on (Python): track choices, and the select action while Aurelia is the skin
 addons/repository.aurelia/      repository add-on
 tools/                            generator and build scripts
 .github/workflows/publish.yml     builds the repository and publishes it with GitHub Pages
@@ -152,7 +163,7 @@ Some files are generated by scripts. To change them, edit the script and run it 
 |---|---|
 | `tools/gen_xml.py` | `Font.xml`, `Includes_Icons.xml`, `Includes_Libraries.xml`, `language/*/strings.po` |
 | `tools/gen_windows.py` | `DialogKeyboard.xml`, `DialogNumeric.xml`, `SkinSettings.xml` (windows that are grid-shaped or need tedious navigation) |
-| `tools/gen_media.py` | Every texture in `media/`, and the icons and fanart of all three add-ons (needs Pillow) |
+| `tools/gen_media.py` | Every texture in `media/`, and the icons and fanart of all four add-ons (needs Pillow) |
 | `tools/build_fonts.py` | The icon fonts in `fonts/` and the CJK fonts in the fonts add-on (needs fontTools and skia-pathops; details below) |
 | `tools/build_repo.py` | The repository site: zips, `addons.xml`, checksums, listing pages (Python standard library only) |
 
@@ -199,6 +210,8 @@ These pitfalls came up during development and are easy to hit again.
 
 - **First tag wins.** When a control has two tags of the same name, Kodi reads only the first. An override must therefore be written **before** the `<include>`.
 - **Numbers in labels.** A purely numeric `<label>` is read as a string id. To show a literal number, use `$NUMBER[1]`.
+- **What selecting does.** In library views and in home-row widgets alike, Kodi decides what selecting a movie or episode does from the **Default select action** setting (`myvideos.selectaction`). A skin cannot change a setting; that takes Python (JSON-RPC `Settings.SetSettingValue`).
+- **Script add-ons and Programs.** An `xbmc.python.script` add-on always appears under Programs, even without `<provides>`. A helper that only the skin runs uses `xbmc.python.library`, which `RunScript` also accepts.
 - **Grouplist ids.** Every child of a `grouplist` that sits between focusable controls needs an `id`, labels and images included. A child without one cuts the Up/Down chain.
 - **Empty and hidden containers.** An empty container cannot take focus, and Kodi does not refresh a hidden list. A list that has to load while hidden needs `<visible allowhiddenfocus="true">`.
 - **Sliders.**

@@ -263,8 +263,8 @@ def font_icon(n: int = 512) -> Image.Image:
     return down(img, n, n)
 
 
-def repo_icon(n: int = 512) -> Image.Image:
-    """The repository add-on: the skin icon with a package badge."""
+def badged_icon(glyph_name: str, n: int = 512) -> Image.Image:
+    """The skin icon with a round badge in the corner."""
     img = skin_icon(n)
     badge, d = canvas(n, n)
     N = n * SS
@@ -273,9 +273,19 @@ def repo_icon(n: int = 512) -> Image.Image:
     d.ellipse((cx - r - ring, cy - r - ring, cx + r + ring, cy + r + ring), fill=NAVY_BOT + (255,))
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=ACCENT + (255,))
     img.alpha_composite(down(badge, n, n))
-    glyph = icon("package_2", int(0.28 * n), 0.62, NAVY_BOT + (255,))
+    glyph = icon(glyph_name, int(0.28 * n), 0.62, NAVY_BOT + (255,))
     img.alpha_composite(glyph, (int(0.80 * n - glyph.width / 2), int(0.80 * n - glyph.height / 2)))
     return img
+
+
+def repo_icon(n: int = 512) -> Image.Image:
+    """The repository add-on: a package badge."""
+    return badged_icon("package_2", n)
+
+
+def helper_icon(n: int = 512) -> Image.Image:
+    """The helper add-on (track choices): a subtitles badge."""
+    return badged_icon("subtitles", n)
 
 
 def main() -> None:
@@ -340,6 +350,7 @@ def main() -> None:
     skin_icon().save(RES / "icon.png", optimize=True)
     font_icon().save(CJK_FONTS / "icon.png", optimize=True)
     repo_icon().save(ROOT / "addons" / "repository.aurelia" / "icon.png", optimize=True)
+    helper_icon().save(ROOT / "addons" / "script.aurelia.helper" / "resources" / "icon.png", optimize=True)
 
     fan = Image.new("RGB", (1920, 1080), NAVY_BOT)
     glow = Image.new("RGB", (1920, 1080), NAVY_BOT)

@@ -34,6 +34,7 @@ REPO_ID = "repository.aurelia"
 ADDONS = [
     (ROOT, ["addon.xml", "LICENSE", "colors", "fonts", "language", "media", "playlists", "resources", "xml"]),
     (ROOT / "addons" / "resource.font.aurelia", None),
+    (ROOT / "addons" / "script.aurelia.helper", None),
     (ROOT / "addons" / REPO_ID, None),
 ]
 JUNK = {".DS_Store", "Thumbs.db", "__pycache__", ".git"}
@@ -182,7 +183,7 @@ def main() -> None:
 <li><b>Settings → Add-ons → Install from zip file</b>, open that source and pick <code>{html.escape(repo_zip.name)}</code>
 (allow <b>Unknown sources</b> when Kodi asks).</li>
 <li><b>Install from repository → Aurelia Repository → Look and feel → Skin → Aurelia</b>.
-The font add-on is installed with it.</li>
+The font and helper add-ons are installed with it.</li>
 </ol>
 <p>The repository also offers Jellyfin for Kodi and JellyCon (<b>Video add-ons</b>), downloaded from Jellyfin's own servers.</p>
 <p>Source and instructions: <a href="https://github.com/Gladtbam/skin.aurelia">GitHub</a></p>"""
