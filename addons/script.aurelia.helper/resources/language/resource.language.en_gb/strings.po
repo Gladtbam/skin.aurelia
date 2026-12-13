@@ -41,6 +41,14 @@ msgctxt "#32007"
 msgid "Video track"
 msgstr ""
 
+msgctxt "#32008"
+msgid "Forced"
+msgstr ""
+
+msgctxt "#32009"
+msgid "External"
+msgstr ""
+
 msgctxt "#32100"
 msgid "Japanese"
 msgstr ""
@@ -123,4 +131,12 @@ msgstr ""
 
 msgctxt "#32120"
 msgid "Malay"
+msgstr ""
+
+msgctxt "#32121"
+msgid "Chinese (Simplified)"
+msgstr ""
+
+msgctxt "#32122"
+msgid "Chinese (Traditional)"
 msgstr ""

@@ -9,17 +9,25 @@ window properties, what the skin's buttons show:
     aurelia.tracks.audio / .subtitle / .video                 the current choice
     aurelia.tracks.audiocount / .subtitlecount / .videocount  how many tracks
 
+The library keeps a track's language only. Where the file can be read here
+(local files and shares), localtracks adds what the file itself says: track
+names and language tags, and the subtitle files beside it. So Chinese subtitles
+read Simplified or Traditional (from a zh-Hans or zh-TW tag, or names such as
+"简体", "繁體", "chs", "tc"), and names that say more ("简英双语", "SDH") are shown.
+
 select() lets the user pick a track and keeps the choice in aurelia.tracks.choice.
 When that item starts playing, apply_choice() (run by the service) finds each
-chosen track in the player's own stream list, by language, channels and codec
-and in order, and switches to it. Nothing is changed for a track left at
+chosen track in the player's own stream list, by name, language, channels and
+codec and in order, and switches to it. Nothing is changed for a track left at
 "Default", so Kodi's and the Jellyfin add-ons' own preferences still apply.
 """
+import re
 import time
 
 import xbmc
 import xbmcgui
 
+from . import localtracks
 from .common import clear_prop, get_json, info, log, rpc, set_json, set_prop, to_int, tr
 
 KINDS = ("video", "audio", "subtitle")
@@ -57,6 +65,24 @@ CODECS = {
     "hevc": "HEVC", "h265": "HEVC", "av1": "AV1", "vp9": "VP9", "vp8": "VP8",
     "mpeg2video": "MPEG-2", "mpeg4": "MPEG-4", "vc1": "VC-1", "wvc1": "VC-1",
 }
+# Telling Simplified from Traditional Chinese: words in track and file names.
+HANS_WORDS = {"chs", "sc", "hans", "simplified", "simp", "gbk", "gb2312"}
+HANT_WORDS = {"cht", "tc", "hant", "traditional", "trad", "big5"}
+HANS_REGIONS = {"cn", "sg", "my", "chn"}
+HANT_REGIONS = {"tw", "hk", "mo", "twn", "hkg"}
+CHINESE_WORDS = {"zh", "zho", "chi", "chinese", "cmn"}
+HANS = 32121
+HANT = 32122
+# Words a track name may hold that the label says already.
+NAME_WORDS = {"sub", "subs", "subtitle", "subtitles", "track", "default", "forced", "none", "full"}
+CHINESE_NAME_WORDS = HANS_WORDS | HANT_WORDS | HANS_REGIONS | HANT_REGIONS | CHINESE_WORDS
+CHINESE_NAME_TEXT = ("简体中文", "簡體中文", "繁体中文", "繁體中文", "简体", "簡體", "繁体", "繁體",
+                     "中文", "汉语", "漢語", "华语", "華語", "字幕", "简", "簡", "繁")
+AUDIO_NAME_WORDS = {"aac", "lc", "he", "ac3", "eac3", "ec3", "dd", "ddp", "dolby", "digital", "plus",
+                    "dts", "hd", "ma", "hra", "es", "x", "truehd", "atmos", "flac", "alac", "lpcm",
+                    "pcm", "mp3", "mp2", "opus", "vorbis", "stereo", "mono", "surround", "ch",
+                    "channel", "channels", "kbps", "bit", "khz"}
+SEPARATORS = r"[\s._/\\|&+,;:()\[\]（）【】《》「」\-]+"
 HDR = {"hdr10": "HDR10", "hdr10plus": "HDR10+", "dolbyvision": "Dolby Vision", "hlg": "HLG"}
 
 
@@ -77,6 +103,78 @@ def lang_name(code):
     if code in LANGUAGES:
         return tr(LANGUAGES[code])
     return xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or code
+
+
+def words(text):
+    return set(re.findall(r"[a-z0-9]+", (text or "").lower()))
+
+
+def chinese_variant(stream):
+    """HANS or HANT for a Chinese track that says which, else 0."""
+    # Some files put the tag (zh-Hans) where the plain language belongs.
+    tag = (stream.get("ietf") or stream.get("lang") or "").lower().replace("_", "-").split("-")
+    if len(tag) > 1 and tag[0] in ("zh", "cmn", "yue"):
+        for part in tag[1:]:
+            if part == "hans" or part in HANS_REGIONS:
+                return HANS
+            if part == "hant" or part in HANT_REGIONS:
+                return HANT
+    text = "%s %s" % (stream.get("name") or "", stream.get("raw") or "")
+    found = words(text)
+    hans = "简" in text or "簡" in text or bool(found & HANS_WORDS)
+    hant = "繁" in text or bool(found & HANT_WORDS)
+    # Region words alone ("Movie.tw.srt") where nothing names another language;
+    # Kodi reads "tw" as Twi.
+    if not (hans or hant) and (norm_lang(stream.get("lang")) in ("chi", "", "twi")
+                               or found & CHINESE_WORDS or "中" in text):
+        hans, hant = bool(found & HANS_REGIONS), bool(found & HANT_REGIONS)
+    if hans == hant:
+        return 0
+    return HANS if hans else HANT
+
+
+def track_language(kind, stream):
+    """The language a track is shown under, and its code."""
+    code = norm_lang(stream.get("lang"))
+    variant = chinese_variant(stream) if kind == "subtitle" else 0
+    if variant and code != "yue":
+        # "sc" and "tw" in a file name are Sardinian and Twi to Kodi.
+        return tr(variant), "chi"
+    return lang_name(code), code
+
+
+def name_extra(kind, stream, code):
+    """What a track's name says beyond its language (and, for audio, its format)."""
+    # A subtitle file's name is read in full: Kodi's reading of it drops all but ASCII.
+    name = (stream.get("raw") if stream.get("external") else stream.get("name")) or ""
+    name = name.strip(" .-_")
+    if not name:
+        return ""
+    latin = set(NAME_WORDS)
+    text = list(CHINESE_NAME_TEXT) if code == "chi" else []
+    if code:
+        latin |= {code, (xbmc.convertLanguage(code, xbmc.ISO_639_1) or "").lower()}
+        latin |= words(xbmc.convertLanguage(code, xbmc.ENGLISH_NAME))
+        if code in LANGUAGES:
+            text.append(tr(LANGUAGES[code]))
+    if code == "chi":
+        latin |= CHINESE_NAME_WORDS
+    if kind == "audio":
+        latin |= AUDIO_NAME_WORDS
+    tokens = [t for t in re.split(SEPARATORS, name) if t]
+    kept = []
+    for token in tokens:
+        low = token.lower()
+        if low in latin or (kind == "audio" and re.fullmatch(r"\d+(ch)?", low)):
+            continue
+        rest = low
+        for part in sorted(text, key=len, reverse=True):
+            rest = rest.replace(part.lower(), "")
+        if rest:
+            kept.append(token)
+    if len(kept) == len(tokens):
+        return name
+    return " ".join(kept)
 
 
 def codec_family(codec):
@@ -119,8 +217,20 @@ def video_label(stream):
 
 
 def audio_label(stream):
+    language, code = track_language("audio", stream)
     details = " ".join(part for part in (codec_name(stream["codec"]), channels_name(stream["channels"])) if part)
-    return " · ".join(part for part in (lang_name(stream["lang"]), details) if part)
+    return " · ".join(part for part in (language, name_extra("audio", stream, code), details) if part)
+
+
+def subtitle_label(stream):
+    language, code = track_language("subtitle", stream)
+    extra = name_extra("subtitle", stream, code)
+    parts = [language, extra]
+    if stream.get("forced") and not re.search("forced|强制|強制", extra, re.I):
+        parts.append(tr(32008))
+    if stream.get("external"):
+        parts.append(tr(32009))
+    return " · ".join(part for part in parts if part)
 
 
 def labels(kind, streams):
@@ -129,7 +239,7 @@ def labels(kind, streams):
     elif kind == "audio":
         names = [audio_label(s) for s in streams]
     else:
-        names = [lang_name(s["lang"]) for s in streams]
+        names = [subtitle_label(s) for s in streams]
     # Number tracks that would otherwise read the same.
     seen = {}
     result = []
@@ -163,17 +273,41 @@ def library_streams(item):
     method = DETAILS.get(item["dbtype"])
     if not method or item["dbid"] <= 0:
         return None
-    result = rpc(method[0], {method[1]: item["dbid"], "properties": ["streamdetails"]})
+    result = rpc(method[0], {method[1]: item["dbid"], "properties": ["streamdetails", "file"]})
     if not result:
         return None
     details = result.get(method[2], {}).get("streamdetails") or {}
-    return {
+    return result.get(method[2], {}).get("file") or "", {
         "video": [{"codec": s.get("codec", ""), "width": s.get("width", 0), "height": s.get("height", 0),
                    "hdr": s.get("hdrtype", "")} for s in details.get("video", [])],
         "audio": [{"codec": s.get("codec", ""), "channels": s.get("channels", 0), "lang": s.get("language", "")}
                   for s in details.get("audio", [])],
         "subtitle": [{"lang": s.get("language", "")} for s in details.get("subtitle", [])],
     }
+
+
+def file_streams(streams, path):
+    """The streams with what the file itself says, or None if it is not read here.
+    Matroska files list their own tracks with names; for other files the library's
+    are kept. The subtitle files beside the video follow (the library's own list
+    of them may be old)."""
+    local = localtracks.read(path)
+    if local is None:
+        return None
+    result = dict(streams)
+    audio = local["audio"]
+    if audio is not None and [norm_lang(a["lang"]) for a in audio] == [norm_lang(s["lang"]) for s in streams["audio"]]:
+        result["audio"] = [dict(s, name=a["name"], ietf=a["ietf"]) for s, a in zip(streams["audio"], audio)]
+    files = local["external"]
+    inside = local["subtitle"]
+    if inside is None:
+        inside = list(streams["subtitle"])
+        tail = inside[len(inside) - len(files):] if files else []
+        if files and len(tail) == len(files) \
+                and sorted(norm_lang(s["lang"]) for s in tail) == sorted(norm_lang(s["lang"]) for s in files):
+            inside = inside[:len(inside) - len(files)]
+    result["subtitle"] = inside + files
+    return result
 
 
 def listitem_streams():
@@ -199,7 +333,8 @@ def publish(data, choice):
     choice = choice or {}
     for kind in KINDS:
         streams = data["streams"][kind]
-        names = labels(kind, streams)
+        # A choice made before keeps the list it was made from.
+        names = labels(kind, (choice.get("streams") or data["streams"])[kind] if kind in choice else streams)
         value = choice.get(kind)
         if value == "off":
             label = tr(32001)
@@ -225,7 +360,14 @@ def load():
     if item["dbtype"] not in PLAYABLE:
         clear()
         return
-    streams = library_streams(item) or listitem_streams()
+    library = library_streams(item)
+    if library:
+        path, streams = library
+        streams = file_streams(streams, path) or streams
+        if not same_item(current_item(), item):
+            return  # another page opened meanwhile
+    else:
+        streams = listitem_streams()
     data = {"item": item, "streams": streams}
     set_json(PROP_DATA, data)
     choice = get_json(PROP_CHOICE)
@@ -276,6 +418,14 @@ def playing_matches(item):
     return bool(item["title"]) and info("VideoPlayer.Title") == item["title"]
 
 
+def player_name(want):
+    """The name Kodi's player gives a track: its own, or for a subtitle file
+    what Kodi reads from the file name followed by "(External)"."""
+    if want.get("external"):
+        return ("%s %s" % (want.get("name") or "", xbmc.getLocalizedString(21602))).strip()
+    return want.get("name") or ""
+
+
 def score(kind, want, stream):
     points = 0
     if kind in ("audio", "subtitle"):
@@ -284,6 +434,9 @@ def score(kind, want, stream):
             if a != b:
                 return 0
             points += 4
+        name = player_name(want)
+        if name and name.lower() == (stream.get("name") or "").strip().lower():
+            points += 8
     if kind == "audio":
         if want["channels"] and want["channels"] == stream.get("channels"):
             points += 2
@@ -305,8 +458,13 @@ def find_stream(kind, library, chosen, player):
     scores = [score(kind, want, stream) for stream in player]
     best = max(scores)
     if best == 0:
-        # Nothing to go by: files list their streams in the same order.
-        return player[chosen]["index"] if chosen < len(player) else None
+        # Nothing to go by: files list their streams in the same order. Kodi's
+        # player lists subtitle files first, so count those and the file's own apart.
+        outside = bool(want.get("external"))
+        suffix = xbmc.getLocalizedString(21602)
+        position = sum(1 for track in library[:chosen] if bool(track.get("external")) == outside)
+        pool = [s for s in player if kind != "subtitle" or (s.get("name") or "").endswith(suffix) == outside]
+        return pool[position]["index"] if position < len(pool) else None
     # Library tracks the player cannot tell apart (two Chinese subtitles, say)
     # keep their order: the second of them is the second best-fitting stream.
     rank = sum(1 for track in library[:chosen] if [score(kind, track, s) for s in player] == scores)
