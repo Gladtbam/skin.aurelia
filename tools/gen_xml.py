@@ -72,7 +72,7 @@ subtitles closed_caption audiotrack music_cast hd high_quality info more_horiz m
 arrow_forward chevron_left chevron_right expand_more expand_less close check check_circle done_all
 shuffle repeat repeat_one queue_music volume_up volume_off volume_down sort filter_list view_module
 grid_view view_list view_agenda visibility visibility_off person account_circle group refresh sync
-schedule timer restart_alt logout bedtime lock lock_open tune aspect_ratio speed picture_in_picture
+schedule timer av_timer restart_alt logout bedtime lock lock_open tune aspect_ratio speed picture_in_picture
 fullscreen fullscreen_exit bookmark_add bookmarks cast theaters local_movies new_releases trending_up
 history category event public sell layers warning error delete edit add add_circle remove
 radio_button_checked radio_button_unchecked toggle_on toggle_off keyboard backspace space_bar
@@ -339,6 +339,9 @@ STRINGS = [
             "The more transparent, the harder they are to read on a bright picture.",
             "播放时打开的设置、轨道列表、播放信息和书签面板。越透明，画面很亮时越难看清。"),
     (31170, " (default)", "（默认）"),
+    (31171, "Subtitle offset button in the player controls", "播放控制条上显示字幕偏移按钮"),
+    (31172, "Shown while subtitles are on. Selecting it adjusts the offset right away.",
+            "开启字幕时显示，选中后直接调整字幕偏移。"),
 ]
 
 

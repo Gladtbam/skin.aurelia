@@ -60,6 +60,12 @@
 					<param name="id" value="700"/><param name="icon" value="$VAR[ic_subtitles]"/>
 					<param name="onclick" value="ActivateWindow(osdsubtitlesettings)"/>
 				</include>
+				<!-- Subtitle offset on its own: the same slider as in the subtitle settings (Kodi's SubtitleDelay action). -->
+				<include content="OSDButton">
+					<param name="id" value="705"/><param name="icon" value="$VAR[ic_av_timer]"/>
+					<param name="onclick" value="Action(SubtitleDelay)"/>
+					<param name="visible" value="VideoPlayer.SubtitlesEnabled + !Skin.HasSetting(osd_no_subtitle_delay)"/>
+				</include>
 				<include content="OSDButton">
 					<param name="id" value="701"/><param name="icon" value="$VAR[ic_audiotrack]"/>
 					<param name="onclick" value="ActivateWindow(osdaudiosettings)"/>

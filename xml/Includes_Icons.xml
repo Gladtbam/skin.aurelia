@@ -73,6 +73,7 @@
 	<variable name="ic_sync"><value></value></variable>
 	<variable name="ic_schedule"><value></value></variable>
 	<variable name="ic_timer"><value></value></variable>
+	<variable name="ic_av_timer"><value></value></variable>
 	<variable name="ic_restart_alt"><value></value></variable>
 	<variable name="ic_logout"><value></value></variable>
 	<variable name="ic_bedtime"><value></value></variable>

@@ -42,6 +42,7 @@
 		<value condition="Control.HasFocus(607)">$LOCALIZE[209]</value>
 		<value condition="Control.HasFocus(603)">$LOCALIZE[31148]</value>
 		<value condition="Control.HasFocus(700)">$LOCALIZE[31082]</value>
+		<value condition="Control.HasFocus(705)">$LOCALIZE[22006]$INFO[Player.SubtitleDelay,: ,]</value>
 		<value condition="Control.HasFocus(701)">$LOCALIZE[31081]</value>
 		<value condition="Control.HasFocus(702)">$LOCALIZE[31083]</value>
 		<value condition="Control.HasFocus(703)">$LOCALIZE[31086]</value>

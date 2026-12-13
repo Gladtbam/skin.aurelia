@@ -673,3 +673,11 @@ msgstr ""
 msgctxt "#31170"
 msgid " (default)"
 msgstr ""
+
+msgctxt "#31171"
+msgid "Subtitle offset button in the player controls"
+msgstr ""
+
+msgctxt "#31172"
+msgid "Shown while subtitles are on. Selecting it adjusts the offset right away."
+msgstr ""

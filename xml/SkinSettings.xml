@@ -181,6 +181,18 @@
 					<selected>!Skin.HasSetting(osd_no_autoclose)</selected>
 					<onclick>Skin.ToggleSetting(osd_no_autoclose)</onclick>
 				</control>
+				<control type="radiobutton" id="305">
+					<include>SettingRow</include>
+					<label>$LOCALIZE[31171]</label>
+					<selected>!Skin.HasSetting(osd_no_subtitle_delay)</selected>
+					<onclick>Skin.ToggleSetting(osd_no_subtitle_delay)</onclick>
+				</control>
+				<control type="textbox" id="306">
+					<left>28</left><width>1044</width><height max="150">auto</height>
+					<font>f_small</font><textcolor>text_dim</textcolor>
+					<label>$LOCALIZE[31172]</label>
+				</control>
+				<control type="image" id="310"><width>1100</width><height>24</height><texture/></control>
 				<!-- Each press makes the panels more transparent, then starts again from opaque. -->
 				<control type="button" id="304">
 					<include>SettingRow</include>

@@ -673,3 +673,11 @@ msgstr "播放时打开的设置、轨道列表、播放信息和书签面板。
 msgctxt "#31170"
 msgid " (default)"
 msgstr "（默认）"
+
+msgctxt "#31171"
+msgid "Subtitle offset button in the player controls"
+msgstr "播放控制条上显示字幕偏移按钮"
+
+msgctxt "#31172"
+msgid "Shown while subtitles are on. Selecting it adjusts the offset right away."
+msgstr "开启字幕时显示，选中后直接调整字幕偏移。"
