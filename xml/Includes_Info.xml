@@ -19,7 +19,8 @@
 	<!--
 		Library rows. A content list keeps its old items when its path turns empty,
 		so each row is also gated by the condition its path was built from.
-		A click opens the item's own details page through script.aurelia.helper.
+		A click opens the item's own details page through script.aurelia.helper
+		(jump=seasonof: an episode's season page, on that episode).
 		Without the helper: Kodi refuses to open a window under a modal dialog, so
 		clicks close it first and then browse or play.
 	-->
@@ -40,7 +41,7 @@
 		<orientation>horizontal</orientation>
 		<visible>$PARAM[condition] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
 		<scrolltime tween="cubic" easing="out">320</scrolltime>
-		<onclick condition="System.HasAddon(script.aurelia.helper)">RunScript(script.aurelia.helper,jump,$INFO[ListItem.DBType],$INFO[ListItem.DBID])</onclick>
+		<onclick condition="System.HasAddon(script.aurelia.helper)">RunScript(script.aurelia.helper,jump,$PARAM[jump],$INFO[ListItem.DBID])</onclick>
 		<onclick condition="!System.HasAddon(script.aurelia.helper)">Dialog.Close(all,true)</onclick>
 		<onclick condition="!System.HasAddon(script.aurelia.helper)">$PARAM[onclick]</onclick>
 		<include>InfoBack</include>
@@ -49,6 +50,7 @@
 	<include name="InfoRowPoster">
 		<param name="title">$VAR[card_title]</param>
 		<param name="subtitle">$VAR[card_subtitle]</param>
+		<param name="jump">$INFO[ListItem.DBType]</param>
 		<definition>
 		<include content="InfoRowHeader">
 			<param name="id" value="$PARAM[id]"/><param name="label" value="$PARAM[label]"/>
@@ -59,6 +61,7 @@
 			<include content="InfoRowList">
 				<param name="id" value="$PARAM[id]"/><param name="path" value="$PARAM[path]"/>
 				<param name="condition" value="$PARAM[condition]"/><param name="onclick" value="$PARAM[onclick]"/>
+				<param name="jump" value="$PARAM[jump]"/>
 			</include>
 			<itemlayout width="264" height="530">
 				<include content="CardPoster">
@@ -78,6 +81,7 @@
 	<include name="InfoRowLandscape">
 		<param name="title">$VAR[card_title]</param>
 		<param name="subtitle">$VAR[card_subtitle]</param>
+		<param name="jump">$INFO[ListItem.DBType]</param>
 		<definition>
 		<include content="InfoRowHeader">
 			<param name="id" value="$PARAM[id]"/><param name="label" value="$PARAM[label]"/>
@@ -88,6 +92,7 @@
 			<include content="InfoRowList">
 				<param name="id" value="$PARAM[id]"/><param name="path" value="$PARAM[path]"/>
 				<param name="condition" value="$PARAM[condition]"/><param name="onclick" value="$PARAM[onclick]"/>
+				<param name="jump" value="$PARAM[jump]"/>
 			</include>
 			<itemlayout width="428" height="405">
 				<include content="CardLandscape">
@@ -125,7 +130,8 @@
 	</variable>
 	<variable name="info_browse_label">
 		<value condition="String.IsEqual(ListItem.DBType,season)">$LOCALIZE[31164]</value>
-		<value>$LOCALIZE[31041]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31041]</value>
+		<value>$LOCALIZE[1024]</value>
 	</variable>
 	<!-- Cards in the rows of a show or season page: the season or episode itself, not the show. -->
 	<variable name="info_card_title">
@@ -157,8 +163,15 @@
 		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Property(TotalSeasons),  •  , $LOCALIZE[31026]]$INFO[ListItem.Property(TotalEpisodes),  •  , $LOCALIZE[31027]]</value>
 		<value>$INFO[ListItem.Year]</value>
 	</variable>
+	<!-- A show's Play button (script.aurelia.helper): its next episode, from where it was left. -->
+	<expression name="info_show_play">String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.DBID) + System.HasAddon(script.aurelia.helper)</expression>
+	<variable name="info_show_play_label">
+		<value condition="Integer.IsGreater(Container(54).ListItemAbsolute(0).PercentPlayed,0)">$LOCALIZE[31031]</value>
+		<value>$LOCALIZE[31030]</value>
+	</variable>
 	<expression name="info_is_folder">String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)</expression>
 	<variable name="info_button_hint">
+		<value condition="Control.HasFocus(5105)">$INFO[Container(54).ListItemAbsolute(0).Season,S]$INFO[Container(54).ListItemAbsolute(0).Episode,:E]$INFO[Container(54).ListItemAbsolute(0).Title,  •  ]</value>
 		<value condition="Control.HasFocus(11)">$LOCALIZE[31032]</value>
 		<value condition="Control.HasFocus(14)">$LOCALIZE[31043]</value>
 		<value condition="Control.HasFocus(15)">$LOCALIZE[31044]</value>
@@ -291,6 +304,7 @@
 	<include name="InfoLink">
 		<param name="left">noop</param>
 		<param name="right">noop</param>
+		<param name="down">5000</param>
 		<definition>
 		<control type="button" id="$PARAM[id]">
 			<width min="40" max="900">auto</width><height>56</height>
@@ -305,7 +319,7 @@
 			<onclick>$PARAM[onclick]</onclick>
 			<include>InfoBack</include>
 			<onup>noop</onup>
-			<ondown>5000</ondown>
+			<ondown>$PARAM[down]</ondown>
 			<onleft>$PARAM[left]</onleft>
 			<onright>$PARAM[right]</onright>
 			<visible>$PARAM[visible]</visible>
@@ -313,8 +327,11 @@
 		</definition>
 	</include>
 
-	<!-- Primary pill (icon + label) for Resume / Play. -->
+	<!-- Primary pill (icon + label) for Resume / Play. season=true: on the season page. -->
 	<include name="InfoPrimaryButton">
+		<param name="onclick">noop</param>
+		<param name="season">false</param>
+		<definition>
 		<control type="group" id="$PARAM[group_id]">
 			<width>$PARAM[width]</width><height>80</height>
 			<visible>$PARAM[visible]</visible>
@@ -329,11 +346,13 @@
 				<texturenofocus border="32" colordiffuse="$PARAM[color]">common/box_r32.png</texturenofocus>
 				<texturefocus border="32" colordiffuse="text">common/box_r32.png</texturefocus>
 				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick]</onclick>
 				<onleft>$PARAM[prev]</onleft>
 				<onright>$PARAM[next]</onright>
 				<include>InfoBack</include>
-				<include>InfoButtonsUp</include>
-				<include>InfoButtonsDown</include>
+				<include condition="!$PARAM[season]">InfoButtonsUp</include>
+				<include condition="!$PARAM[season]">InfoButtonsDown</include>
+				<include condition="$PARAM[season]">SeasonButtonsNav</include>
 			</control>
 			<control type="label">
 				<left>26</left><top>0</top><width>48</width><height>80</height>
@@ -352,12 +371,14 @@
 				<visible>Control.HasFocus($PARAM[id])</visible>
 			</control>
 		</control>
+		</definition>
 	</include>
 
 	<!-- Round icon button; its name shows under the row while focused. -->
 	<include name="InfoRoundButton">
 		<param name="onclick">noop</param>
 		<param name="onclick2">noop</param>
+		<param name="season">false</param>
 		<definition>
 			<control type="group" id="$PARAM[group_id]">
 				<width>80</width><height>80</height>
@@ -372,8 +393,9 @@
 					<onleft>$PARAM[prev]</onleft>
 					<onright>$PARAM[next]</onright>
 					<include>InfoBack</include>
-					<include>InfoButtonsUp</include>
-					<include>InfoButtonsDown</include>
+					<include condition="!$PARAM[season]">InfoButtonsUp</include>
+					<include condition="!$PARAM[season]">InfoButtonsDown</include>
+					<include condition="$PARAM[season]">SeasonButtonsNav</include>
 				</control>
 				<control type="label">
 					<width>80</width><height>80</height>
@@ -394,6 +416,70 @@
 			</control>
 		</definition>
 	</include>
+
+	<!--
+		Season page (script.aurelia.helper, season.py): the show's seasons as tabs,
+		the focused tab's episodes side by side, and above them the details of the
+		focused episode. Selecting an episode plays it.
+	-->
+	<expression name="info_season_browser">String.IsEqual(ListItem.DBType,season) + !String.IsEmpty(ListItem.TvShowDBID) + System.HasAddon(script.aurelia.helper)</expression>
+	<variable name="season_tabs_path">
+		<value condition="$EXP[info_season_browser]">videodb://tvshows/titles/$INFO[ListItem.TvShowDBID]/</value>
+	</variable>
+	<variable name="season_episodes_path">
+		<value condition="$EXP[info_season_browser] + !String.IsEmpty(Container(57).ListItem.Season)">videodb://tvshows/titles/$INFO[ListItem.TvShowDBID]/$INFO[Container(57).ListItem.Season]/</value>
+	</variable>
+	<variable name="season_play_label">
+		<value condition="Integer.IsGreater(Container(58).ListItem.PercentPlayed,0)">$LOCALIZE[31031]</value>
+		<value>$LOCALIZE[31030]</value>
+	</variable>
+	<variable name="season_episode_line">
+		<value>$INFO[Container(58).ListItem.Season,S]$INFO[Container(58).ListItem.Episode,:E]$INFO[Container(58).ListItem.Premiered,  •  ]$INFO[Container(58).ListItem.Duration(mins),  •  , $LOCALIZE[31133]]</value>
+	</variable>
+	<variable name="season_button_hint">
+		<value condition="Control.HasFocus(5502)">$LOCALIZE[31130]</value>
+		<value condition="Control.HasFocus(5503)">$LOCALIZE[31165]</value>
+	</variable>
+	<include name="SeasonButtonsNav">
+		<onup>57</onup>
+		<ondown>58</ondown>
+	</include>
+	<!-- A season tab: the focused tab is a white pill, the shown one is underlined while the tabs have no focus. -->
+	<include name="SeasonTab">
+		<param name="focused">false</param>
+		<definition>
+			<control type="image">
+				<left>12</left><width>212</width><height>64</height>
+				<texture border="30" colordiffuse="text">common/box_r32.png</texture>
+				<visible>$PARAM[focused] + Control.HasFocus(57)</visible>
+			</control>
+			<control type="label">
+				<left>24</left><width>188</width><height>64</height>
+				<font>f_list_m</font>
+				<align>center</align><aligny>center</aligny>
+				<textcolor>$VAR[season_tab_color]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+				<visible>$PARAM[focused]</visible>
+			</control>
+			<control type="label">
+				<left>24</left><width>188</width><height>64</height>
+				<font>f_list_m</font>
+				<align>center</align><aligny>center</aligny>
+				<textcolor>text_dim</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+				<visible>!$PARAM[focused]</visible>
+			</control>
+			<control type="image">
+				<left>78</left><top>58</top><width>80</width><height>5</height>
+				<texture border="2" colordiffuse="accent">common/box_r4.png</texture>
+				<visible>$PARAM[focused] + !Control.HasFocus(57)</visible>
+			</control>
+		</definition>
+	</include>
+	<variable name="season_tab_color">
+		<value condition="Control.HasFocus(57)">bg</value>
+		<value>text</value>
+	</variable>
 
 	<include name="InfoCredit">
 		<control type="label">

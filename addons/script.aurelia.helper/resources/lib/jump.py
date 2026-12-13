@@ -3,7 +3,7 @@
 
     RunScript(script.aurelia.helper,jump,tvshow,<tvshowid>)
     RunScript(script.aurelia.helper,jump,season,<seasonid>)
-    RunScript(script.aurelia.helper,jump,seasonof,<episodeid>)    the episode's season
+    RunScript(script.aurelia.helper,jump,seasonof,<episodeid>)    the episode's season, on that episode
     RunScript(script.aurelia.helper,jump,episode,<episodeid>)
     RunScript(script.aurelia.helper,jump,movie,<movieid>)
     RunScript(script.aurelia.helper,back)                         the page before
@@ -21,13 +21,15 @@ has to be closed by then.
 
 Each jump keeps the page it left in aurelia.jump.back, and Back on a page goes
 there (see InfoBack in xml/Includes_Info.xml). Closing a page any other way
-clears it.
+clears it. A season page is kept with the season its tabs show and the focused
+episode, so Back finds both again (see season.py).
 """
 import json
 from urllib.parse import quote
 
 import xbmc
 
+from . import season as season_page
 from .common import clear_prop, info, log, rpc, set_prop, to_int
 
 ROUTER = 1110
@@ -127,6 +129,8 @@ def go(dbtype, dbid):
     set_prop(VEIL, "1")    # before closing the page: its unload keeps the history while this is set
     xbmc.executebuiltin("Dialog.Close(movieinformation)")
     opened = show(monitor, dbtype, dbid)
+    if not (opened and dbtype == "season"):
+        clear_prop(season_page.FOCUS)    # no season page will take it
     if not opened and dbtype == "season":
         # A show with one season can be listed flattened, with its episodes in place of the season.
         season = details("VideoLibrary.GetSeasonDetails", "seasonid", dbid, ["tvshowid"])
@@ -136,8 +140,9 @@ def go(dbtype, dbid):
 
 
 def page_item(page):
-    """The item of a page entry, "<dbtype>:<dbid>:<tvshowid>:<season>". A season page can carry
-    its show's id as its own (Kodi swaps it in when it opens one), so a season goes by number."""
+    """The item of a page entry, "<dbtype>:<dbid>:<tvshowid>:<season>[:<episodeid>]". A season
+    page can carry its show's id as its own (Kodi swaps it in when it opens one), so a season
+    goes by number."""
     dbtype, dbid, tvshowid, season = (page.split(":") + ["", "", "", ""])[:4]
     if dbtype != "season":
         return dbtype, to_int(dbid, -1)
@@ -149,6 +154,18 @@ def page_item(page):
     return "season", -1
 
 
+def this_page():
+    """The open page's entry; for a season page, the season and episode it shows now."""
+    page = info("Window(Home).Property(%s)" % PAGE)
+    parts = page.split(":")
+    if parts[0] == "season" and len(parts) >= 4:
+        shown = info("Container(%d).ListItem.Season" % season_page.EPISODES)
+        episode = info("Container(%d).ListItem.DBID" % season_page.EPISODES)
+        if shown and episode:
+            page = ":".join(parts[:3] + [shown, episode])
+    return page
+
+
 def history():
     return [entry for entry in info("Window(Home).Property(%s)" % BACK).split("|") if entry]
 
@@ -157,10 +174,12 @@ def jump(dbtype, dbid):
     dbid = to_int(dbid, -1)
     if dbtype == "seasonof":
         episode = details("VideoLibrary.GetEpisodeDetails", "episodeid", dbid, ["seasonid"])
+        set_prop(season_page.FOCUS, str(dbid))
         dbtype, dbid = "season", (episode or {}).get("seasonid", -1)
     if dbid < 0:
+        clear_prop(season_page.FOCUS)
         return
-    page = info("Window(Home).Property(%s)" % PAGE)
+    page = this_page()
     stack = history()
     if go(dbtype, dbid) and page:
         set_prop(BACK, "|".join((stack + [page])[-DEPTH:]))
@@ -171,8 +190,12 @@ def back():
     if not stack:
         clear_prop(VEIL)
         return
-    dbtype, dbid = page_item(stack.pop())
+    page = stack.pop()
+    dbtype, dbid = page_item(page)
     set_prop(BACK, "|".join(stack))
+    episode = (page.split(":") + [""] * 5)[4]
+    if dbtype == "season" and episode:
+        set_prop(season_page.FOCUS, episode)
     if dbid < 0 or not go(dbtype, dbid):
         clear_prop(BACK)
         clear_prop(VEIL)

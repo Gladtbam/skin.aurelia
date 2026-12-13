@@ -37,6 +37,8 @@
 			<left>66</left><top>0</top><width>1854</width>
 			<orientation>horizontal</orientation>
 			<visible allowhiddenfocus="$PARAM[hiddenfocus]">$PARAM[visible] + !Skin.HasSetting(hide_row_$PARAM[id]) + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+			<!-- A show opens its details page, as on Jellyfin web, not its seasons. -->
+			<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.DBID)">Action(Info)</onclick>
 			<scrolltime tween="cubic" easing="out">320</scrolltime>
 			<preloaditems>2</preloaditems>
 		</definition>

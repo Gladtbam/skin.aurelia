@@ -331,6 +331,7 @@ STRINGS = [
             "and puts it back when you switch to another skin.",
             "关闭后点击直接播放。Aurelia 会为此调整 Kodi 的“默认选择动作”，换用其他皮肤时恢复原值。"),
     (31164, "Browse season", "浏览本季"),
+    (31165, "Episode details", "单集详情"),
 ]
 
 

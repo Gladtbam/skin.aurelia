@@ -649,3 +649,7 @@ msgstr ""
 msgctxt "#31164"
 msgid "Browse season"
 msgstr ""
+
+msgctxt "#31165"
+msgid "Episode details"
+msgstr ""

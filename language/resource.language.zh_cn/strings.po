@@ -649,3 +649,7 @@ msgstr "关闭后点击直接播放。Aurelia 会为此调整 Kodi 的“默认�
 msgctxt "#31164"
 msgid "Browse season"
 msgstr "浏览本季"
+
+msgctxt "#31165"
+msgid "Episode details"
+msgstr "单集详情"

@@ -5,10 +5,13 @@
     RunScript(script.aurelia.helper,select,audio)    choose a track (audio, subtitle or video)
     RunScript(script.aurelia.helper,jump,season,12)  open another item's details page (see jump.py)
     RunScript(script.aurelia.helper,back)            back to the details page before
+    RunScript(script.aurelia.helper,season,3,1)      season page opened (see season.py)
+    RunScript(script.aurelia.helper,play,25)         play an episode, resuming (",start": from the start)
+    RunScript(script.aurelia.helper,playshow,3)      play a show's next episode
 """
 import sys
 
-from resources.lib import jump, tracks
+from resources.lib import jump, season, tracks
 
 
 def main(args):
@@ -20,6 +23,12 @@ def main(args):
         jump.jump(args[1], args[2])
     elif args[:1] == ["back"]:
         jump.back()
+    elif args[:1] == ["season"] and len(args) > 2:
+        season.load(args[1], args[2])
+    elif args[:1] == ["play"] and len(args) > 1:
+        season.play(args[1], from_start=args[2:3] == ["start"])
+    elif args[:1] == ["playshow"] and len(args) > 1:
+        season.play_show(args[1])
 
 
 if __name__ == "__main__":

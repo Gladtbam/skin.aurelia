@@ -15,7 +15,7 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
 |---|---|---|
 | Aurelia | `skin.aurelia` | The skin (1920×1080, `xbmc.gui` 5.17.0) |
 | Aurelia Fonts | `resource.font.aurelia` | Noto Sans CJK in Regular / Medium / Bold; installed with the skin |
-| Aurelia Helper | `script.aurelia.helper` | Track choices on the details page, moving between details pages, selecting a movie or episode opens its details, and the Continue Watching and Next Up rows; installed with the skin |
+| Aurelia Helper | `script.aurelia.helper` | Track choices on the details page, show and season pages and moving between details pages, selecting a show, movie or episode opens its details, and the Continue Watching and Next Up rows; installed with the skin |
 | Aurelia Repository | `repository.aurelia` | Installs and updates the add-ons above. It also offers Jellyfin for Kodi and JellyCon, which are not in Kodi's official repository, straight from Jellyfin's own servers |
 
 ## Features
@@ -40,7 +40,9 @@ The name comes from *Aurelia*, the moon jellyfish, a nod to the jelly in Jellyfi
   - **Track choices**: like Jellyfin web, a movie's or episode's page has **Audio** and **Subtitles** buttons (and **Video**, for files with several video tracks). The choice applies when that item starts playing; a track left at **Default** is not touched, so Kodi's and the Jellyfin add-ons' own preferences still apply.
   - The tracks come from what Kodi knows about the item: the library that Jellyfin for Kodi syncs, or JellyCon's listing. Kodi keeps a track's language, codec and channels but not its title, so two subtitles in the same language read "Chinese (1)" and "Chinese (2)", in file order. The helper finds the chosen track in the player by language, channels and codec.
   - Jellyfin for Kodi in add-on playback mode sets the server's default tracks about two seconds into playback; the helper puts the chosen ones back.
-  - **Moving between pages**, as on Jellyfin web: a show's page has a **Next Up** row and its seasons, and a season's page its episodes. Above the title, a season's page links to its show, and an episode's page to its show and season. Selecting a season, an episode or a movie of the same set opens its page, and **Back** returns to the page before. This needs the helper; without it, selecting one browses to it or plays it.
+  - **Shows and seasons**, as on Jellyfin web: selecting a show, in library views, home rows or search, opens the show's page rather than Kodi's list of its seasons (or, with one season, of its episodes). A show's page has **Play** (its next episode, from where it was left), a **Next Up** row and its seasons.
+  - **A season's page** lists its episodes side by side, with the show's seasons as tabs above. The details at the top follow the focused episode, so there is no need to open each one; selecting an episode plays it, from where it was left. The round buttons play it from the beginning and open its own page (tracks, cast). The page opens on the episode after the last one watched, or on the one it was opened for.
+  - **Moving between pages**: above the title, an episode's page links to its show and season. Selecting a season, a Next Up episode or a movie of the same set opens its page, and **Back** returns to the page before, on the same season and episode. This needs the helper; without it, Kodi's own lists of seasons and episodes show instead.
 - **Selecting a movie or episode opens its details page**, in library views and home rows alike; **Skin Settings → Playback** can turn this off. Kodi decides what selecting does from its own **Default select action** setting, so while Aurelia is the skin the helper sets it to **Show information**, and puts the previous value back when you switch to another skin.
 - **Playback**: the OSD (seek bar, chapters, audio/subtitle quick switch, bookmarks), a seek bar while scrubbing, and a pause icon.
   The OSD auto-hides after 5 s while playing; it stays up while paused or while a sub-dialog is open, and you can switch auto-hide off.
@@ -152,7 +154,7 @@ resources/                        skin icon and fanart (generated)
 language/                         en_gb / zh_cn strings
 playlists/                        smart playlists the home rows use (Continue Watching and Next Up only without the helper)
 addons/resource.font.aurelia/   fonts add-on: resources/NotoSansCJKsc-{Regular,Medium,Bold}.ttf
-addons/script.aurelia.helper/   helper add-on (Python): track choices, moving between details pages, the select action while Aurelia is the skin, Continue Watching and Next Up
+addons/script.aurelia.helper/   helper add-on (Python): track choices, show and season pages and moving between them, the select action while Aurelia is the skin, Continue Watching and Next Up
 addons/repository.aurelia/      repository add-on
 tools/                            generator and build scripts
 .github/workflows/publish.yml     builds the repository and publishes it with GitHub Pages
@@ -218,6 +220,9 @@ These pitfalls came up during development and are easy to hit again.
 - **Grouplist ids.** Every child of a `grouplist` that sits between focusable controls needs an `id`, labels and images included. A child without one cuts the chain (Up/Down, or Left/Right in a horizontal one). The grouplist sets that chain over a child's own `<onleft>`/`<onright>` (or `<onup>`/`<ondown>`), so a label between two buttons has to go into a group with one of them.
 - **Custom dialogs.** A custom `type="dialog"` window is modal: `ActivateWindow` runs its own loop until it closes. One with a `<visible>` condition is modeless instead, and opens and closes with the condition.
 - **Opening a details page from a details page.** The video details dialog closes on the Info action, so its own lists cannot open another page with it. Aurelia's helper closes the page, opens an invisible dialog (`Custom_1110_InfoJump.xml`) on a library listing that holds the item, focuses the item and sends Info there. A second dialog (`Custom_1111_InfoJumpVeil.xml`) covers the screen meanwhile.
+- **Selecting a show.** In a library view Kodi opens a show's seasons (with one season, its episodes) when it is selected, and no setting or skin can change that: a container's `<onclick>` only works in lists with `<content>`. Aurelia's helper watches the Videos window and, when a list of shows turns into one show's seasons or episodes, goes back up, where Kodi focuses the show again, and opens its details page. The skin hides the seasons meanwhile.
+- **`ListItem` in the video details dialog** is always the page's own item, even while one of its lists has focus. Read a list's item with `Container(id).ListItem`.
+- **Lists wrap around** at their ends unless they have `<onleft>`/`<onright>` (`<onup>`/`<ondown>` when vertical); `noop` stops them. **A grouplist** focuses the child focused last, unless `<defaultcontrol always="true">` names one. `Control.Move(id,offset)` moves a list's selection without giving it focus.
 - **The item behind a details page.** When a list opens a details page, Kodi holds on to that list item until the page closes, and the item still points at its list. If the item has dropped out of the list and the list is then freed (by a skin reload, say), Kodi crashes when it lets go of the item. So the helper lets a page close, and Kodi return from it, before that list loads anything else. `Window.IsActive` is already false while a window fades out; `Window.IsVisible` stays true until it is gone.
 - **Empty and hidden containers.** An empty container cannot take focus, and Kodi does not refresh a hidden list. A list that has to load while hidden needs `<visible allowhiddenfocus="true">`.
 - **Sliders.**

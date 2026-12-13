@@ -8,5 +8,14 @@
 		<include content="MediaWindow">
 			<param name="buttons" value="MediaButtonsVideo"/>
 		</include>
+		<!-- A show selected in a list of shows: script.aurelia.helper (shows.py) opens its
+		     details page instead of its seasons. Keep the seasons out of sight, and the list
+		     of shows Kodi goes back to, until the details page is open (the veil is cleared). -->
+		<control type="image">
+			<width>1920</width><height>1080</height>
+			<texture colordiffuse="bg">common/white.png</texture>
+			<visible>[!String.IsEmpty(Window(Home).Property(aurelia.nav.shows)) + [Container.Content(seasons) | Container.Content(episodes)]] | !String.IsEmpty(Window(Home).Property(aurelia.jump.veil))</visible>
+			<animation effect="fade" start="100" end="0" delay="240" time="160">Hidden</animation>  <!-- after the details page has faded in -->
+		</control>
 	</controls>
 </window>
