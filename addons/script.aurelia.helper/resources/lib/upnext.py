@@ -1,12 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Goes on to a show's next episode when one ends, as Jellyfin web does.
 
-When a library episode starts and nothing follows it in Kodi's video playlist,
-the show's next episode is added there, so Kodi goes straight on to it without
-leaving the player. Kodi plays an episode from that playlist however it was
-started: the details page, a season's page or a library list. A playlist of
-your own is left alone, unless it ends on an episode of the same show as the
-one before.
+Nothing is decided while an episode plays: only once its end is near (when the
+card is due, see below) does this look at what follows it.
+
+- In Kodi's video playlist, an item already after it is what Kodi plays next,
+  and it is left alone: the card shows it when it is an episode.
+- When nothing follows it, the show's next episode is added after it, so Kodi
+  goes straight on without leaving the player. That is only done when the
+  episode was played on its own, or is one added here: a playlist of your own is
+  never made longer.
+- Played some other way (not from the playlist), the next episode is opened
+  once this one has ended.
+
+When playback is stopped, an episode added here and not yet started is taken
+back out of the playlist.
 
 Near the end, Custom_1112_UpNext.xml shows the next episode with a countdown.
 Play now goes to it at once; Hide (or Back) only hides the card. The timing is
@@ -20,12 +28,16 @@ that add-on, which then shows its own card and plays the next episode itself.
 """
 import xbmc
 
-from resources.lib.common import clear_prop, log, rpc, set_prop, to_int, tr
+from resources.lib.common import HOME, clear_prop, log, rpc, set_prop, to_int, tr
 
 SKIN = "skin.aurelia"
 CARD = 1112
 VIDEO_PLAYLIST = 1
 PROPS = ("title", "season", "episode", "thumb", "countdown")  # aurelia.upnext.<name>
+# The episode added to the playlist here, until it starts; and the one to open when
+# an episode played outside the playlist ends.
+QUEUED = "aurelia.upnext.queued"
+PENDING = "aurelia.upnext.pending"
 MIN_LENGTH = 600
 MIN_LEFT = 20
 # The card shows only while nothing else is up over the video: no dialog, and not the
@@ -33,6 +45,8 @@ MIN_LEFT = 20
 FREE = ("Window.IsActive(fullscreenvideo) + !Window.IsVisible(videoosd) + !System.HasActiveModalDialog"
         " + !Player.Seeking + !Player.HasPerformedSeek(3) + !Player.Paused + !Player.Forwarding"
         " + !Player.Rewinding + !Player.ShowInfo + !Window.IsVisible(fullscreeninfo)")
+# Something plays, or is being started (a plugin such as Jellyfin for Kodi resolving it).
+BUSY = "Player.HasMedia | Window.IsVisible(busydialog) | Window.IsVisible(busydialognocancel)"
 
 
 def enabled():
@@ -57,6 +71,21 @@ def lead(length):
     return 30
 
 
+def current_episode(playerid):
+    """The library episode playing, with its show, season and episode; None for anything else."""
+    fields = ["tvshowid", "season", "episode", "file"]
+    item = (rpc("Player.GetItem", {"playerid": playerid, "properties": fields}) or {}).get("item") or {}
+    if item.get("type") != "episode" or to_int(item.get("id"), -1) <= 0:
+        return None
+    if to_int(item.get("tvshowid"), -1) <= 0:
+        details = (rpc("VideoLibrary.GetEpisodeDetails", {"episodeid": item["id"], "properties": fields})
+                   or {}).get("episodedetails")
+        if not details or to_int(details.get("tvshowid"), -1) <= 0:
+            return None
+        item.update(details)
+    return item
+
+
 def following(current):
     """The show's episode after this one, by season and episode; specials only follow specials."""
     result = rpc("VideoLibrary.GetEpisodes", {"tvshowid": current["tvshowid"],
@@ -70,27 +99,41 @@ def following(current):
     return min(after, key=lambda item: (item["season"], item["episode"]))["episodeid"]
 
 
-def queue_next(playerid, current):
-    """The episode Kodi plays after this one, added to the playlist when nothing follows it.
-    None when playback is not from the video playlist or something else follows."""
+def holds(item, current):
+    """Whether a playlist item is the episode playing."""
+    if item.get("type") == "episode" and item.get("id") == current["id"]:
+        return True
+    return bool(item.get("file")) and item.get("file") == current.get("file")
+
+
+def decide(playerid, current, ours):
+    """The episode that plays after this one, or None. Called once, near the end.
+    ours: this episode is one added here."""
     where = rpc("Player.GetProperties", {"playerid": playerid, "properties": ["playlistid", "position"]}) or {}
     position = where.get("position", -1)
-    if where.get("playlistid") != VIDEO_PLAYLIST or position < 0:
-        return None
-    items = (rpc("Playlist.GetItems", {"playlistid": VIDEO_PLAYLIST, "properties": ["tvshowid"]}) or {}).get("items") or []
-    if position >= len(items) or items[position].get("id") != current["id"]:
-        return None
-    if position + 1 < len(items):
-        after = items[position + 1]
-        return after["id"] if after.get("type") == "episode" else None
-    if position > 0:
-        before = items[position - 1]
-        if before.get("type") != "episode" or before.get("tvshowid") != current["tvshowid"]:
-            return None
+    if where.get("playlistid") == VIDEO_PLAYLIST and position >= 0:
+        items = (rpc("Playlist.GetItems", {"playlistid": VIDEO_PLAYLIST, "properties": ["file"]})
+                 or {}).get("items") or []
+        if position < len(items) and holds(items[position], current):
+            if position + 1 < len(items):
+                after = items[position + 1]
+                log("next episode: the playlist goes on to %s" % (after.get("label") or after.get("file")),
+                    xbmc.LOGINFO)
+                return after.get("id") if after.get("type") == "episode" and after.get("id") else None
+            if position > 0 and not ours:
+                log("next episode: end of a playlist of your own, nothing added", xbmc.LOGINFO)
+                return None
+            episodeid = following(current)
+            if episodeid is not None:
+                rpc("Playlist.Add", {"playlistid": VIDEO_PLAYLIST, "item": {"episodeid": episodeid}})
+                set_prop(QUEUED, str(episodeid))
+                log("next episode: added episode %d after %d" % (episodeid, current["id"]), xbmc.LOGINFO)
+            return episodeid
     episodeid = following(current)
     if episodeid is not None:
-        rpc("Playlist.Add", {"playlistid": VIDEO_PLAYLIST, "item": {"episodeid": episodeid}})
-        log("queued episode %d after %d" % (episodeid, current["id"]))
+        set_prop(PENDING, str(episodeid))
+        log("next episode: episode %d opens when %d ends (playlist %s, position %s)"
+            % (episodeid, current["id"], where.get("playlistid"), position), xbmc.LOGINFO)
     return episodeid
 
 
@@ -119,25 +162,25 @@ def close_card():
 
 
 def watch(monitor, player):
-    """Runs while one episode plays (started from Player.onAVStarted)."""
+    """Runs while one video plays (started from Player.onAVStarted)."""
+    queued = HOME.getProperty(QUEUED)
+    clear_prop(QUEUED)
+    clear_prop(PENDING)
     if not enabled():
         return
     playerid = video_player()
     if playerid is None:
         return
-    current = (rpc("Player.GetItem", {"playerid": playerid,
-                                      "properties": ["tvshowid", "season", "episode"]}) or {}).get("item") or {}
-    if (current.get("type") != "episode" or to_int(current.get("id"), -1) <= 0
-            or to_int(current.get("tvshowid"), -1) <= 0):
+    current = current_episode(playerid)
+    if current is None:
         return
-    episodeid = queue_next(playerid, current)
-    if episodeid is None:
-        return
+    ours = queued == str(current["id"])
     try:
         playing = player.getPlayingFile()
     except RuntimeError:
         return
-    shown = False
+    decided = shown = False
+    episodeid = None
     while not monitor.waitForAbort(0.5):
         try:
             if not player.isPlayingVideo() or player.getPlayingFile() != playing:
@@ -146,6 +189,16 @@ def watch(monitor, player):
             left = length - player.getTime()
         except RuntimeError:
             break
+        if length <= 0:
+            continue
+        if not decided:
+            if left > lead(length):
+                continue
+            decided = True
+            if enabled():
+                episodeid = decide(playerid, current, ours)
+            if episodeid is None:
+                break
         if shown:
             if xbmc.getCondVisibility("Window.IsVisible(%d)" % CARD):
                 countdown(left)
@@ -159,10 +212,44 @@ def watch(monitor, player):
         close_card()
 
 
+def ended(monitor):
+    """Player.onPlayBackEnded: opens the episode decided for one played outside the playlist."""
+    episodeid = to_int(HOME.getProperty(PENDING), -1)
+    clear_prop(PENDING)
+    if episodeid <= 0 or not enabled():
+        return
+    # Give Kodi a moment to go on to a playlist item of its own first.
+    if monitor.waitForAbort(1.5) or xbmc.getCondVisibility(BUSY):
+        return
+    log("next episode: opening episode %d" % episodeid, xbmc.LOGINFO)
+    rpc("Player.Open", {"item": {"episodeid": episodeid}, "options": {"resume": False}})
+
+
+def stopped(monitor):
+    """Player.onPlayBackStopped: takes an added episode that never started back out of the playlist."""
+    clear_prop(PENDING)
+    queued = HOME.getProperty(QUEUED)
+    if not queued:
+        return
+    # Play now and the player's Next stop the episode too; then the added one starts.
+    if monitor.waitForAbort(2) or HOME.getProperty(QUEUED) != queued or xbmc.getCondVisibility(BUSY):
+        return
+    clear_prop(QUEUED)
+    items = (rpc("Playlist.GetItems", {"playlistid": VIDEO_PLAYLIST}) or {}).get("items") or []
+    if len(items) > 1 and items[-1].get("type") == "episode" and str(items[-1].get("id")) == queued:
+        rpc("Playlist.Remove", {"playlistid": VIDEO_PLAYLIST, "position": len(items) - 1})
+        log("next episode: removed episode %s, playback stopped before it" % queued, xbmc.LOGINFO)
+
+
 def play_now():
-    """The card's Play now: straight to the next item of the playlist. It opens that
+    """The card's Play now: straight to the next episode. In the playlist it opens that
     position rather than sending Next: PlayerControl(Next) moves to the next chapter in a
     file that has chapters, and Kodi drops Player.GoTo's action while the card is closing."""
+    pending = to_int(HOME.getProperty(PENDING), -1)
+    if pending > 0:
+        clear_prop(PENDING)
+        rpc("Player.Open", {"item": {"episodeid": pending}, "options": {"resume": False}})
+        return
     playerid = video_player()
     if playerid is None:
         return

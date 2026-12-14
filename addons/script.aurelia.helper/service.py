@@ -21,6 +21,12 @@ class Player(xbmc.Player):
             threading.Thread(target=tracks.apply_choice, args=(self.monitor, self), daemon=True).start()
             threading.Thread(target=upnext.watch, args=(self.monitor, self), daemon=True).start()
 
+    def onPlayBackEnded(self):
+        threading.Thread(target=upnext.ended, args=(self.monitor,), daemon=True).start()
+
+    def onPlayBackStopped(self):
+        threading.Thread(target=upnext.stopped, args=(self.monitor,), daemon=True).start()
+
 
 def run():
     monitor = xbmc.Monitor()
