@@ -6,13 +6,14 @@
     RunScript(script.aurelia.helper,jump,season,12)  open another item's details page (see jump.py)
     RunScript(script.aurelia.helper,back)            back to the details page before
     RunScript(script.aurelia.helper,season,3,1)      season page opened (see season.py)
+    RunScript(script.aurelia.helper,episoderow,25)   episode page opened (see episodes.py)
     RunScript(script.aurelia.helper,play,25)         play an episode, resuming (",start": from the start)
     RunScript(script.aurelia.helper,playshow,3)      play a show's next episode
     RunScript(script.aurelia.helper,upnext)          the next-episode card's Play now (see upnext.py)
 """
 import sys
 
-from resources.lib import jump, season, tracks, upnext
+from resources.lib import episodes, jump, season, tracks, upnext
 
 
 def main(args):
@@ -24,6 +25,8 @@ def main(args):
         jump.jump(args[1], args[2])
     elif args[:1] == ["back"]:
         jump.back()
+    elif args[:1] == ["episoderow"] and len(args) > 1:
+        episodes.load(args[1])
     elif args[:1] == ["season"] and len(args) > 2:
         season.load(args[1], args[2])
     elif args[:1] == ["play"] and len(args) > 1:

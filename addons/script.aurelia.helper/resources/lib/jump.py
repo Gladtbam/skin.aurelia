@@ -23,6 +23,11 @@ Each jump keeps the page it left in aurelia.jump.back, and Back on a page goes
 there (see InfoBack in xml/Includes_Info.xml). Closing a page any other way
 clears it. A season page is kept with the season its tabs show and the focused
 episode, so Back finds both again (see season.py).
+
+From an episode's page, another episode of its season (its row, see
+episodes.py) takes the page's place without a page more for Back: the
+episodes of a season are one level, as on the season page. A season page
+before it then goes back to the new episode.
 """
 import json
 from urllib.parse import quote
@@ -38,6 +43,8 @@ PATH = "aurelia.jump.path"
 VEIL = "aurelia.jump.veil"
 BACK = "aurelia.jump.back"
 PAGE = "aurelia.info.page"     # the open page, set by DialogVideoInfo.xml: see page_item
+SWITCH = "aurelia.info.switch"   # set by the skin: the row's episode stays on screen meanwhile
+BUTTONS = 5000
 DEPTH = 30
 TIMEOUT = 5.0
 
@@ -172,6 +179,17 @@ def history():
 
 def jump(dbtype, dbid):
     dbid = to_int(dbid, -1)
+    page = this_page()
+    if dbtype == "episode" and page.startswith("episode:"):
+        if dbid == page_item(page)[1]:
+            clear_prop(SWITCH)
+            xbmc.executebuiltin("SetFocus(%d)" % BUTTONS)
+        elif dbid < 0 or not go(dbtype, dbid):
+            clear_prop(SWITCH)
+        else:
+            xbmc.executebuiltin("ClearProperty(%s,Home)" % SWITCH)    # queued, as in go
+            refocus_season(page, dbid)
+        return
     if dbtype == "seasonof":
         episode = details("VideoLibrary.GetEpisodeDetails", "episodeid", dbid, ["seasonid"])
         set_prop(season_page.FOCUS, str(dbid))
@@ -179,10 +197,21 @@ def jump(dbtype, dbid):
     if dbid < 0:
         clear_prop(season_page.FOCUS)
         return
-    page = this_page()
     stack = history()
     if go(dbtype, dbid) and page:
         set_prop(BACK, "|".join((stack + [page])[-DEPTH:]))
+
+
+def refocus_season(page, episodeid):
+    """If the page before is this episode's season page, Back there finds the episode now shown."""
+    stack = history()
+    if not stack:
+        return
+    before = (stack[-1].split(":") + [""] * 5)[:5]
+    shown = (page.split(":") + [""] * 4)[:4]
+    if before[0] == "season" and before[2:4] == shown[2:4]:
+        stack[-1] = ":".join(before[:4] + [str(episodeid)])
+        set_prop(BACK, "|".join(stack))
 
 
 def back():

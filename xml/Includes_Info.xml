@@ -24,6 +24,25 @@
 		Without the helper: Kodi refuses to open a window under a modal dialog, so
 		clicks close it first and then browse or play.
 	-->
+	<!--
+		An episode's page: the row of its season's episodes (52) starts on it, and
+		the details follow the episode focused there, as on the season page. The
+		helper (episodes.py) moves the row and then sets aurelia.info.row to the
+		page's episode; the page clears it when it closes. Up out of the row, or
+		selecting the episode, makes the page that episode's page, with no page more
+		for Back (jump.py); aurelia.info.switch keeps it on screen meanwhile.
+	-->
+	<expression name="info_row_other">!String.IsEmpty(Window(Home).Property(aurelia.info.row)) + !String.IsEmpty(Container(52).ListItem.DBID) + !Integer.IsEqual(Container(52).ListItem.DBID,Window(Home).Property(aurelia.info.row))</expression>
+	<expression name="info_row_preview">[$EXP[info_row_other] + Control.HasFocus(52)] | !String.IsEmpty(Window(Home).Property(aurelia.info.switch))</expression>
+	<!-- On the controls above the rows: focus coming up from row 52 with another episode there. -->
+	<include name="InfoRowSwitch">
+		<onfocus condition="$EXP[info_row_other]">SetProperty(aurelia.info.switch,1,Home)</onfocus>
+		<onfocus condition="$EXP[info_row_other]">RunScript(script.aurelia.helper,jump,episode,$INFO[Container(52).ListItem.DBID])</onfocus>
+	</include>
+	<variable name="info_row_primary">
+		<value>$INFO[Container(52).ListItem.Season,S]$INFO[Container(52).ListItem.Episode,:E]$INFO[Container(52).ListItem.Premiered,  •  ]</value>
+	</variable>
+
 	<include name="InfoRowHeader">
 		<control type="group" id="$PARAM[id]0">
 			<left>0</left><top>0</top><width>1920</width><height>1</height>
@@ -41,6 +60,7 @@
 		<orientation>horizontal</orientation>
 		<visible>$PARAM[condition] + [Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
 		<scrolltime tween="cubic" easing="out">320</scrolltime>
+		<onclick condition="Control.HasFocus(52) + $EXP[info_row_other]">SetProperty(aurelia.info.switch,1,Home)</onclick>
 		<onclick condition="System.HasAddon(script.aurelia.helper)">RunScript(script.aurelia.helper,jump,$PARAM[jump],$INFO[ListItem.DBID])</onclick>
 		<onclick condition="!System.HasAddon(script.aurelia.helper)">Dialog.Close(all,true)</onclick>
 		<onclick condition="!System.HasAddon(script.aurelia.helper)">$PARAM[onclick]</onclick>
@@ -294,6 +314,7 @@
 			<label>[COLOR $VAR[info_track_title_$PARAM[id]]]$PARAM[title][/COLOR]   $INFO[Window(Home).Property(aurelia.tracks.$PARAM[kind])]</label>
 			<onclick>RunScript(script.aurelia.helper,select,$PARAM[kind])</onclick>
 			<include>InfoBack</include>
+			<include>InfoRowSwitch</include>
 			<onup>5000</onup>
 			<include>InfoRowsDown</include>
 			<visible>Integer.IsGreater(Window(Home).Property(aurelia.tracks.$PARAM[kind]count),$PARAM[min])</visible>
@@ -318,6 +339,7 @@
 			<label>$PARAM[label]</label>
 			<onclick>$PARAM[onclick]</onclick>
 			<include>InfoBack</include>
+			<include>InfoRowSwitch</include>
 			<onup>noop</onup>
 			<ondown>$PARAM[down]</ondown>
 			<onleft>$PARAM[left]</onleft>
@@ -350,6 +372,7 @@
 				<onleft>$PARAM[prev]</onleft>
 				<onright>$PARAM[next]</onright>
 				<include>InfoBack</include>
+				<include condition="!$PARAM[season]">InfoRowSwitch</include>
 				<include condition="!$PARAM[season]">InfoButtonsUp</include>
 				<include condition="!$PARAM[season]">InfoButtonsDown</include>
 				<include condition="$PARAM[season]">SeasonButtonsNav</include>
@@ -393,6 +416,7 @@
 					<onleft>$PARAM[prev]</onleft>
 					<onright>$PARAM[next]</onright>
 					<include>InfoBack</include>
+					<include condition="!$PARAM[season]">InfoRowSwitch</include>
 					<include condition="!$PARAM[season]">InfoButtonsUp</include>
 					<include condition="!$PARAM[season]">InfoButtonsDown</include>
 					<include condition="$PARAM[season]">SeasonButtonsNav</include>
