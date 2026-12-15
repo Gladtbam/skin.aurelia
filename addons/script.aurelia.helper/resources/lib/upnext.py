@@ -13,6 +13,11 @@ card is due, see below) does this look at what follows it.
 - Played some other way (not from the playlist), the next episode is opened
   once this one has ended.
 
+An episode can end before its end was near: skipped straight to the end, past
+its end credits. Nothing was decided then, so it is decided as it ends, and the
+next episode opens as for one played outside the playlist (unless it was the
+end of a playlist of your own).
+
 When playback is stopped, an episode added here and not yet started is taken
 back out of the playlist.
 
@@ -40,6 +45,9 @@ QUEUED = "aurelia.upnext.queued"
 PENDING = "aurelia.upnext.pending"
 MIN_LENGTH = 600
 MIN_LEFT = 20
+# The episode playing while nothing has been decided for it, in case it ends so (see
+# reached_end). Only the service uses it.
+_open_end = None
 # The card shows only while nothing else is up over the video: no dialog, and not the
 # skin's bottom bar either (the OSD, a seek, a pause, the info overlay; osd_bar_visible).
 FREE = ("Window.IsActive(fullscreenvideo) + !Window.IsVisible(videoosd) + !System.HasActiveModalDialog"
@@ -163,6 +171,8 @@ def close_card():
 
 def watch(monitor, player):
     """Runs while one video plays (started from Player.onAVStarted)."""
+    global _open_end
+    _open_end = None
     queued = HOME.getProperty(QUEUED)
     clear_prop(QUEUED)
     clear_prop(PENDING)
@@ -175,6 +185,9 @@ def watch(monitor, player):
     if current is None:
         return
     ours = queued == str(current["id"])
+    where = rpc("Player.GetProperties", {"playerid": playerid, "properties": ["playlistid", "position"]}) or {}
+    if not (where.get("playlistid") == VIDEO_PLAYLIST and where.get("position", -1) > 0 and not ours):
+        _open_end = current    # not in a playlist of your own
     try:
         playing = player.getPlayingFile()
     except RuntimeError:
@@ -195,6 +208,7 @@ def watch(monitor, player):
             if left > lead(length):
                 continue
             decided = True
+            _open_end = None
             if enabled():
                 episodeid = decide(playerid, current, ours)
             if episodeid is None:
@@ -210,6 +224,27 @@ def watch(monitor, player):
             shown = True
     if shown:
         close_card()
+
+
+def take_open_end():
+    """The episode that ended or stopped, if nothing was decided for it. Called from the player's
+    own callbacks, which come in order: before the next item's watch() can start."""
+    global _open_end
+    current, _open_end = _open_end, None
+    return current
+
+
+def reached_end(current):
+    """Player.onPlayBackEnded, first: an episode that ended without its end having been near
+    (skipped to the end) is decided now. Its next episode opens as for one played outside the
+    playlist, unless Kodi goes on by itself (a playlist of yours, or repeat)."""
+    if current is None or HOME.getProperty(PENDING) or not enabled():
+        return
+    episodeid = following(current)
+    if episodeid is not None:
+        set_prop(PENDING, str(episodeid))
+        log("next episode: %d ended before its end was near, episode %d follows unless something else does"
+            % (current["id"], episodeid), xbmc.LOGINFO)
 
 
 def ended(monitor):

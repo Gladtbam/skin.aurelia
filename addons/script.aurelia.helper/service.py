@@ -28,13 +28,15 @@ class Player(xbmc.Player):
             start(self.pages.playing)
 
     def onPlayBackEnded(self):
-        start(self.ended)
+        start(self.ended, upnext.take_open_end())
 
     def onPlayBackStopped(self):
+        upnext.take_open_end()
         start(upnext.stopped, self.monitor)
         start(self.pages.over)
 
-    def ended(self):
+    def ended(self, open_end):
+        upnext.reached_end(open_end)
         goes_on = self.pages.goes_on()    # before upnext.ended takes the next episode it opens
         upnext.ended(self.monitor)
         if not goes_on:
