@@ -12,6 +12,16 @@ episode played when that is in it.
 
 A page closed without playing is forgotten. So is the page once the video plays on
 behind another window (Back in the player), or when playback ends or stops there.
+
+Kodi can take seconds to stop: when an add-on (Jellyfin for Kodi) writes to the
+library just then, Kodi waits for it, with the window under shown or on its way
+and the video still going, and says playback stopped only then. So the time since
+the video was full screen does not tell where it stopped; seeing it play on behind
+another window does (AWAY), as long as Kodi does not hang meanwhile (STALL). And
+the service asks about the player through
+JSON-RPC (players): a Player condition would hold Kodi's frame loop while the
+player keeps it waiting, xbmc.Player would hold Python for every add-on, the one
+writing included.
 """
 import time
 
@@ -30,7 +40,12 @@ STARTING = ("System.HasActiveModalDialog | Window.IsVisible(busydialog)"
 SETTLED = "!Window.IsActive(fullscreenvideo) + !Player.HasMedia + !System.HasActiveModalDialog"
 GRACE = 2.0     # seconds a closed page waits for the player
 AWAY = 1.0      # seconds the video plays behind another window before the page is forgotten
-RECENT = 1.5    # seconds since the video was full screen, for playback to have been watched there
+STALL = 1.0     # seconds between two looks at it that mean Kodi hung meanwhile
+
+
+def players():
+    """The types of Kodi's active players (see the module's docstring)."""
+    return {player.get("type") for player in rpc("Player.GetActivePlayers") or []}
 
 
 class Pages:
@@ -40,8 +55,8 @@ class Pages:
         self.closed = None      # the same once that page has closed, waiting for the player
         self.closed_at = 0.0
         self.origin = None      # the page playback started from
-        self.fullscreen_at = 0.0
         self.away_since = None  # since when the video plays behind another window
+        self.away_seen = 0.0    # when it was last seen there
         self.where = {}         # playlist, position and repeat of the video playing
         self.episode = None     # the last episode played (upnext.current_episode)
 
@@ -64,7 +79,6 @@ class Pages:
             self.closed, self.closed_at = self.seen, now
         self.seen = None
         if fullscreen:
-            self.fullscreen_at = now
             self.away_since = None
             if self.closed is not None:
                 self.origin, self.closed = self.closed, None
@@ -73,10 +87,12 @@ class Pages:
         if self.closed is not None and now - self.closed_at > GRACE and not xbmc.getCondVisibility(STARTING):
             self.closed = None
         # Not at once: a video that starts is up a moment before the player shows it.
-        if self.origin is not None and xbmc.getCondVisibility("Player.HasVideo"):
-            if self.away_since is None:
+        if self.origin is not None and "video" in players():
+            now = time.time()    # the looks before can take a while when Kodi hangs
+            if self.away_since is None or now - self.away_seen > STALL:
                 self.away_since = now
-            elif now - self.away_since > AWAY:
+            self.away_seen = now
+            if now - self.away_since > AWAY:
                 log("pages: the video plays on behind another window, %s forgotten" % self.origin[0])
                 self.origin = self.away_since = None
         else:
@@ -119,7 +135,7 @@ class Pages:
     def over(self):
         """Playback is over: open the page it started from again."""
         origin, self.origin = self.origin, None
-        if origin is None or xbmc.getSkinDir() != upnext.SKIN or time.time() - self.fullscreen_at > RECENT:
+        if origin is None or xbmc.getSkinDir() != upnext.SKIN:
             return
         page, before = origin
         dbtype, dbid = jump.page_item(page)

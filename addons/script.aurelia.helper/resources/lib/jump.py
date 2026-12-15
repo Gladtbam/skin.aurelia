@@ -30,6 +30,7 @@ episodes of a season are one level, as on the season page. A season page
 before it then goes back to the new episode.
 """
 import json
+import time
 from urllib.parse import quote
 
 import xbmc
@@ -47,6 +48,9 @@ SWITCH = "aurelia.info.switch"   # set by the skin: the row's episode stays on s
 BUTTONS = 5000
 DEPTH = 30
 TIMEOUT = 5.0
+# The router's listing can wait on the library for a while: once playback stops, an add-on
+# (Jellyfin for Kodi) writes the played state to it, and Kodi's listings wait until it is done.
+FILLING = 30.0
 
 
 def details(method, key, item_id, properties):
@@ -68,10 +72,16 @@ def listing(dbtype, dbid):
         season = details("VideoLibrary.GetSeasonDetails", "seasonid", dbid, ["tvshowid"])
         return ("videodb://tvshows/titles/%d/" % season["tvshowid"], match) if season else (None, None)
     if dbtype == "episode":
-        episode = details("VideoLibrary.GetEpisodeDetails", "episodeid", dbid, ["tvshowid", "season"])
+        episode = details("VideoLibrary.GetEpisodeDetails", "episodeid", dbid, ["tvshowid", "season", "episode"])
         if not episode:
             return None, None
-        return "videodb://tvshows/titles/%d/%d/" % (episode["tvshowid"], episode["season"]), match
+        path = "videodb://tvshows/titles/%d/%d/" % (episode["tvshowid"], episode["season"])
+        if episode.get("episode", 0) > 0:
+            # The season's episodes with its number only: a long season takes a while to list.
+            xsp = {"type": "episodes",
+                   "rules": {"and": [{"field": "episode", "operator": "is", "value": [str(episode["episode"])]}]}}
+            path += "?xsp=" + quote(json.dumps(xsp))
+        return path, match
     if dbtype == "movie":
         movie = details("VideoLibrary.GetMovieDetails", "movieid", dbid, ["setid", "title"])
         if not movie:
@@ -93,17 +103,20 @@ def wait_for(monitor, condition):
 
 
 def find(monitor, match):
-    """Index of the router list's item with these labels, once the list is filled."""
-    waited = 0.0
-    while waited < TIMEOUT and not monitor.abortRequested():
-        if (xbmc.getCondVisibility("Window.IsActive(%d)" % ROUTER)
-                and not xbmc.getCondVisibility("Container(%d).IsUpdating" % LIST)):
+    """Index of the router list's item with these labels, once the list is filled. While Kodi
+    is still filling it, that can take up to FILLING seconds; the router closed (Back) stops it."""
+    start = time.monotonic()
+    while not monitor.abortRequested():
+        active = xbmc.getCondVisibility("Window.IsActive(%d)" % ROUTER)
+        filling = active and xbmc.getCondVisibility("Container(%d).IsUpdating" % LIST)
+        if active and not filling:
             for index in range(to_int(info("Container(%d).NumItems" % LIST))):
                 prefix = "Container(%d).ListItemAbsolute(%d)." % (LIST, index)
                 if all(info(prefix + key) == value for key, value in match.items()):
                     return index
+        if time.monotonic() - start > (FILLING if filling else TIMEOUT):
+            break
         monitor.waitForAbort(0.05)
-        waited += 0.05
     return None
 
 
