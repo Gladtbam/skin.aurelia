@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.aurelia" version="0.2.3" name="Aurelia" provider-name="Gladtbam">
+<addon id="skin.aurelia" version="0.2.4" name="Aurelia" provider-name="Gladtbam">
 	<requires>
 		<!-- 5.17.0 = Kodi 21 Omega. Kodi 22 Piers ships xbmc.gui 5.18.0 with abi 5.17.0, so this also installs there. -->
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<!-- Noto Sans CJK, shipped separately (about 39 MB) so skin updates stay small. -->
 		<import addon="resource.font.aurelia" version="2.4.0"/>
 		<!-- Track choices on the details page, and selecting an item opens its details. -->
-		<import addon="script.aurelia.helper" version="1.3.0"/>
+		<import addon="script.aurelia.helper" version="1.4.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
