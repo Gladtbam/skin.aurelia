@@ -6,17 +6,26 @@
 The row (52) fills a moment after the page opens, on its first episode. This
 moves it to the page's own episode with Control.Move, which leaves the focus
 where it is, and then sets aurelia.info.row to that episode. From then on the
-details follow the episode focused in the row, and the page becomes that
-episode's page when focus leaves the row upwards (see info_row_preview in
-xml/Includes_Info.xml, and jump.py).
+page shows the episode focused in the row, and becomes that episode's page when
+focus leaves the row upwards (see info_row_preview in xml/Includes_Info.xml,
+and jump.py).
+
+The skin draws that episode from the row's own labels. Its tracks are not
+among them, so while the page is open this goes on reading the tracks of the
+episode focused there, as its page would show them, into aurelia.row.tracks.*
+(the page's own are in aurelia.tracks.*, see tracks.py). aurelia.row.tracks.id
+names the episode they are for.
 """
 import xbmc
 
-from .common import info, set_prop, to_int
+from . import tracks
+from .common import clear_prop, info, set_prop, to_int
 
 ROW = 52
 SHOWN = "aurelia.info.row"    # the page's episode, once the row is on it
+PREVIEW = "aurelia.row.tracks"
 TIMEOUT = 5.0
+POLL = 0.1
 
 
 def page_is(episodeid):
@@ -60,3 +69,26 @@ def load(episodeid):
             return
     if page_is(episodeid):
         set_prop(SHOWN, str(episodeid))
+        follow(monitor, episodeid)
+
+
+def follow(monitor, episodeid):
+    """Until the page closes: the tracks of the episode focused in the row, once it rests there."""
+    known = {}
+    shown = last = None
+    try:
+        while page_is(episodeid) and not monitor.abortRequested():
+            focused = to_int(info("Container(%d).ListItem.DBID" % ROW), -1)
+            if focused == last and focused not in (shown, episodeid, -1):
+                item = {"dbtype": "episode", "dbid": focused, "title": ""}
+                if focused not in known:
+                    known[focused] = tracks.item_streams(item) or {kind: [] for kind in tracks.KINDS}
+                clear_prop(PREVIEW + ".id")
+                tracks.publish({"item": item, "streams": known[focused]}, None, PREVIEW)
+                set_prop(PREVIEW + ".id", str(focused))
+                shown = focused
+            last = focused
+            if monitor.waitForAbort(POLL):
+                break
+    finally:
+        clear_prop(PREVIEW + ".id")

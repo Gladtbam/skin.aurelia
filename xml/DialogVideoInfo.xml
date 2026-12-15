@@ -6,8 +6,9 @@
 	5200 holds the track choices, read by script.aurelia.helper when the page opens.
 	5300 links to the show and season; rows and links open other details pages
 	through script.aurelia.helper (see Custom_1110_InfoJump.xml).
-	On an episode's page, row 52 holds its season's episodes and the details
-	follow the one focused there (info_row_preview in Includes_Info.xml).
+	On an episode's page, row 52 holds its season's episodes and the page shows
+	the one focused there: InfoRowPreview, in place of the artwork and the text
+	column (info_row_preview in Includes_Info.xml).
 	A season's page is laid out apart (5400, see SeasonTab in Includes_Info.xml):
 	season tabs 57, episodes 58, and the details of the focused episode.
 -->
@@ -65,15 +66,17 @@
 			<!-- As tall as the text needs and at least as tall as the poster, so the rows follow right after. -->
 			<control type="grouplist" id="9001">
 				<left>0</left><top>0</top><width>1920</width><height min="780" max="1600">auto</height>
-				<!-- Faded, not hidden, for another episode in row 52: the rows stay where they are. -->
-				<animation effect="fade" start="100" end="0" time="160" condition="$EXP[info_row_preview]">Conditional</animation>
 				<orientation>vertical</orientation>
 				<usecontrolcoords>true</usecontrolcoords>
 				<itemgap>0</itemgap>
 
+				<include>InfoRowPreview</include>
+
 				<!-- Artwork: poster, or the still for episodes. Only as high as the space above the text. -->
 				<control type="group">
 					<left>0</left><top>0</top><width>1920</width><height>109</height>
+					<!-- Faded, not hidden, for another episode in row 52: the rows stay where they are. -->
+					<animation effect="fade" start="100" end="0" time="160" condition="$EXP[info_row_preview]">Conditional</animation>
 					<control type="group">
 						<left>80</left><top>120</top><width>400</width><height>600</height>
 						<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
@@ -148,9 +151,10 @@
 					</control>
 				</control>
 
-				<!-- Text column. -->
+				<!-- Text column. InfoRowPreview follows its layout: change both together. -->
 				<control type="grouplist" id="9002">
 					<left>540</left><top>0</top><width>1300</width><height max="1500">auto</height>
+					<animation effect="fade" start="100" end="0" time="160" condition="$EXP[info_row_preview]">Conditional</animation>
 					<orientation>vertical</orientation>
 					<itemgap>0</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
@@ -419,87 +423,6 @@
 				<param name="condition" value="$EXP[info_has_set]"/>
 				<param name="onclick" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
 			</include>
-		</control>
-
-		<!--
-			The episode focused in row 52 of an episode's page, in place of the page's
-			details, above the row (which sits at the foot of the screen while focused).
-		-->
-		<control type="group">
-			<visible>!$EXP[info_season_browser] + $EXP[info_row_preview]</visible>
-			<animation effect="fade" time="160">VisibleChange</animation>
-			<control type="group">
-				<left>80</left><top>40</top><width>400</width><height>225</height>
-				<control type="image">
-					<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
-				</control>
-				<control type="image">
-					<aspectratio>scale</aspectratio>
-					<fadetime>200</fadetime>
-					<texture background="true" diffuse="masks/landscape.png">$INFO[Container(52).ListItem.Art(thumb)]</texture>
-				</control>
-				<control type="group">
-					<left>12</left><right>12</right><bottom>14</bottom><height>6</height>
-					<visible>Integer.IsGreater(Container(52).ListItem.PercentPlayed,0)</visible>
-					<include content="ProgressBar"><param name="info" value="Container(52).ListItem.PercentPlayed"/></include>
-				</control>
-			</control>
-			<control type="grouplist">
-				<left>540</left><top>22</top><width>1300</width><height>670</height>
-				<orientation>vertical</orientation>
-				<itemgap>0</itemgap>
-				<usecontrolcoords>true</usecontrolcoords>
-				<control type="textbox">
-					<width>1300</width><height max="200">auto</height>
-					<font>f_hero</font>
-					<textcolor>text</textcolor>
-					<label>$INFO[Container(52).ListItem.Title]</label>
-					<autoscroll>false</autoscroll>
-				</control>
-				<control type="grouplist">
-					<top>12</top><width>1300</width><height>48</height>
-					<orientation>horizontal</orientation>
-					<itemgap>22</itemgap>
-					<usecontrolcoords>true</usecontrolcoords>
-					<control type="label">
-						<width>auto</width><height>48</height>
-						<font>f_body</font>
-						<textcolor>text_2</textcolor>
-						<label>$VAR[info_row_primary]</label>
-					</control>
-					<include content="InfoTag">
-						<param name="label" value="$INFO[Container(52).ListItem.Mpaa]"/>
-						<param name="info" value="Container(52).ListItem.Mpaa"/>
-					</include>
-					<control type="label">
-						<top>4</top><width>auto</width><height>40</height>
-						<font>f_body</font>
-						<textcolor>text_2</textcolor>
-						<label>$INFO[Container(52).ListItem.Duration(mins),, $LOCALIZE[31133]]</label>
-					</control>
-					<control type="label">
-						<width>36</width><height>48</height>
-						<font>ic28</font>
-						<align>right</align>
-						<textcolor>star</textcolor>
-						<label>$VAR[ic_star]</label>
-						<visible>!String.IsEmpty(Container(52).ListItem.Rating)</visible>
-					</control>
-					<control type="label">
-						<left>-14</left><width>auto</width><height>48</height>
-						<font>f_body</font>
-						<textcolor>text_2</textcolor>
-						<label>$INFO[Container(52).ListItem.Rating]</label>
-					</control>
-				</control>
-				<control type="textbox">
-					<top>30</top><width>1240</width><height max="300">auto</height>
-					<font>f_body</font>
-					<textcolor>text_2</textcolor>
-					<label>$INFO[Container(52).ListItem.Plot]</label>
-					<autoscroll delay="8000" time="3000" repeat="8000">true</autoscroll>
-				</control>
-			</control>
 		</control>
 
 		<!-- ============================================ season page -->

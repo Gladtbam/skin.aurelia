@@ -26,11 +26,13 @@
 	-->
 	<!--
 		An episode's page: the row of its season's episodes (52) starts on it, and
-		the details follow the episode focused there, as on the season page. The
-		helper (episodes.py) moves the row and then sets aurelia.info.row to the
-		page's episode; the page clears it when it closes. Up out of the row, or
-		selecting the episode, makes the page that episode's page, with no page more
-		for Back (jump.py); aurelia.info.switch keeps it on screen meanwhile.
+		the page shows the episode focused there, as on the season page: its whole
+		details in place of the page's own (the preview in DialogVideoInfo.xml,
+		with its tracks from the helper in aurelia.row.tracks.*). The helper
+		(episodes.py) moves the row and then sets aurelia.info.row to the page's
+		episode; the page clears it when it closes. Up out of the row, or selecting
+		the episode, makes the page that episode's page, with no page more for Back
+		(jump.py); aurelia.info.switch keeps the preview on screen meanwhile.
 	-->
 	<expression name="info_row_other">!String.IsEmpty(Window(Home).Property(aurelia.info.row)) + !String.IsEmpty(Container(52).ListItem.DBID) + !Integer.IsEqual(Container(52).ListItem.DBID,Window(Home).Property(aurelia.info.row))</expression>
 	<expression name="info_row_preview">[$EXP[info_row_other] + Control.HasFocus(52)] | !String.IsEmpty(Window(Home).Property(aurelia.info.switch))</expression>
@@ -42,6 +44,308 @@
 	<variable name="info_row_primary">
 		<value>$INFO[Container(52).ListItem.Season,S]$INFO[Container(52).ListItem.Episode,:E]$INFO[Container(52).ListItem.Premiered,  •  ]</value>
 	</variable>
+	<!-- The page's media tags (info_resolution and on), for the episode in the preview. -->
+	<variable name="info_row_resolution">
+		<value condition="String.IsEqual(Container(52).ListItem.VideoResolution,4K) | String.IsEqual(Container(52).ListItem.VideoResolution,8K)">$INFO[Container(52).ListItem.VideoResolution]</value>
+		<value condition="String.IsEqual(Container(52).ListItem.VideoResolution,1080) | String.IsEqual(Container(52).ListItem.VideoResolution,720)">$INFO[Container(52).ListItem.VideoResolution,,p]</value>
+		<value>SD</value>
+	</variable>
+	<variable name="info_row_videocodec">
+		<value condition="String.IsEqual(Container(52).ListItem.VideoCodec,hevc) | String.IsEqual(Container(52).ListItem.VideoCodec,h265)">HEVC</value>
+		<value condition="String.IsEqual(Container(52).ListItem.VideoCodec,h264) | String.IsEqual(Container(52).ListItem.VideoCodec,avc1)">H.264</value>
+		<value condition="String.IsEqual(Container(52).ListItem.VideoCodec,av1)">AV1</value>
+		<value condition="String.IsEqual(Container(52).ListItem.VideoCodec,vp9)">VP9</value>
+		<value condition="String.IsEqual(Container(52).ListItem.VideoCodec,mpeg2video)">MPEG-2</value>
+		<value>$INFO[Container(52).ListItem.VideoCodec]</value>
+	</variable>
+	<variable name="info_row_audiocodec">
+		<value condition="String.IsEqual(Container(52).ListItem.AudioCodec,truehd)">TrueHD</value>
+		<value condition="String.StartsWith(Container(52).ListItem.AudioCodec,dtshd)">DTS-HD</value>
+		<value condition="String.IsEqual(Container(52).ListItem.AudioCodec,dts)">DTS</value>
+		<value condition="String.IsEqual(Container(52).ListItem.AudioCodec,eac3)">E-AC3</value>
+		<value condition="String.IsEqual(Container(52).ListItem.AudioCodec,ac3)">AC3</value>
+		<value condition="String.IsEqual(Container(52).ListItem.AudioCodec,aac)">AAC</value>
+		<value condition="String.IsEqual(Container(52).ListItem.AudioCodec,flac)">FLAC</value>
+		<value condition="String.IsEqual(Container(52).ListItem.AudioCodec,opus)">Opus</value>
+		<value condition="String.IsEqual(Container(52).ListItem.AudioCodec,mp3)">MP3</value>
+		<value>$INFO[Container(52).ListItem.AudioCodec]</value>
+	</variable>
+	<variable name="info_row_audio">
+		<value condition="Integer.IsEqual(Container(52).ListItem.AudioChannels,8)">$VAR[info_row_audiocodec] 7.1</value>
+		<value condition="Integer.IsEqual(Container(52).ListItem.AudioChannels,6)">$VAR[info_row_audiocodec] 5.1</value>
+		<value condition="Integer.IsEqual(Container(52).ListItem.AudioChannels,2)">$VAR[info_row_audiocodec] $LOCALIZE[31134]</value>
+		<value>$VAR[info_row_audiocodec]</value>
+	</variable>
+	<variable name="info_row_still">
+		<value condition="!String.IsEmpty(Container(52).ListItem.Art(thumb))">$INFO[Container(52).ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(Container(52).ListItem.Art(landscape))">$INFO[Container(52).ListItem.Art(landscape)]</value>
+		<value condition="!String.IsEmpty(Container(52).ListItem.Art(tvshow.landscape))">$INFO[Container(52).ListItem.Art(tvshow.landscape)]</value>
+		<value condition="!String.IsEmpty(Container(52).ListItem.Art(fanart))">$INFO[Container(52).ListItem.Art(fanart)]</value>
+		<value>$INFO[Container(52).ListItem.Art(tvshow.fanart)]</value>
+	</variable>
+	<!-- The helper's tracks are for the episode focused in the row only once they name it. -->
+	<expression name="info_row_tracks">Integer.IsEqual(Window(Home).Property(aurelia.row.tracks.id),Container(52).ListItem.DBID)</expression>
+	<!-- Their line keeps its place until they come, as most episodes have some. -->
+	<expression name="info_row_has_tracks">!$EXP[info_row_tracks] | Integer.IsGreater(Window(Home).Property(aurelia.row.tracks.videocount),1) | Integer.IsGreater(Window(Home).Property(aurelia.row.tracks.audiocount),0) | Integer.IsGreater(Window(Home).Property(aurelia.row.tracks.subtitlecount),0)</expression>
+
+	<!--
+		The episode focused in row 52, laid out as its own page is: the artwork and
+		the text column (9002) of DialogVideoInfo.xml, at their places in 9001, which
+		holds this first. Its group has no height, so 9001 is laid out as if it were
+		not there, and 9001 cuts off what runs past the page's own details, where the
+		rows begin. The links to the show and season above the title are the page's
+		own, the same for every episode in the row.
+	-->
+	<include name="InfoRowPreview">
+		<control type="group">
+			<left>0</left><top>0</top><width>1920</width><height>0</height>
+			<visible>$EXP[info_row_preview]</visible>
+			<animation effect="fade" time="160">VisibleChange</animation>
+			<control type="group">
+				<left>80</left><top>120</top><width>400</width><height>225</height>
+				<control type="image">
+					<texture border="12" colordiffuse="card_empty">common/box_r12.png</texture>
+				</control>
+				<control type="image">
+					<aspectratio>scale</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true" diffuse="masks/landscape.png">$VAR[info_row_still]</texture>
+				</control>
+				<control type="group">
+					<left>12</left><right>12</right><bottom>14</bottom><height>6</height>
+					<visible>Integer.IsGreater(Container(52).ListItem.PercentPlayed,0)</visible>
+					<include content="ProgressBar"><param name="info" value="Container(52).ListItem.PercentPlayed"/></include>
+				</control>
+			</control>
+			<control type="grouplist">
+				<left>540</left><top>109</top><width>1300</width><height>1500</height>
+				<orientation>vertical</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<!-- The links (5300) above 9002: -3 + 56. -->
+				<control type="group">
+					<width>1300</width><height>53</height>
+					<visible>Control.IsVisible(5300)</visible>
+				</control>
+				<control type="label">
+					<width>1300</width><height>50</height>
+					<font>f_title</font>
+					<textcolor>text_dim</textcolor>
+					<label>$INFO[Container(52).ListItem.TVShowTitle]</label>
+					<visible>!String.IsEmpty(Container(52).ListItem.TVShowTitle) + !$EXP[info_has_links]</visible>
+				</control>
+				<control type="textbox">
+					<width>1300</width><height max="200">auto</height>
+					<font>f_hero</font>
+					<textcolor>text</textcolor>
+					<label>$INFO[Container(52).ListItem.Title]</label>
+					<autoscroll>false</autoscroll>
+				</control>
+				<control type="grouplist">
+					<top>12</top><width>1300</width><height>48</height>
+					<orientation>horizontal</orientation>
+					<itemgap>22</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="label">
+						<width>auto</width><height>48</height>
+						<font>f_body</font>
+						<textcolor>text_2</textcolor>
+						<label>$VAR[info_row_primary]</label>
+					</control>
+					<include content="InfoTag">
+						<param name="label" value="$INFO[Container(52).ListItem.Mpaa]"/>
+						<param name="info" value="Container(52).ListItem.Mpaa"/>
+					</include>
+					<control type="label">
+						<top>4</top><width>auto</width><height>40</height>
+						<font>f_body</font>
+						<textcolor>text_2</textcolor>
+						<label>$INFO[Container(52).ListItem.Duration(mins),, $LOCALIZE[31133]]</label>
+					</control>
+					<control type="label">
+						<width>36</width><height>48</height>
+						<font>ic28</font>
+						<align>right</align>
+						<textcolor>star</textcolor>
+						<label>$VAR[ic_star]</label>
+						<visible>!String.IsEmpty(Container(52).ListItem.Rating)</visible>
+					</control>
+					<control type="label">
+						<left>-14</left><width>auto</width><height>48</height>
+						<font>f_body</font>
+						<textcolor>text_2</textcolor>
+						<label>$INFO[Container(52).ListItem.Rating]</label>
+					</control>
+				</control>
+				<control type="label">
+					<top>4</top><width>1300</width><height>44</height>
+					<font>f_body</font>
+					<textcolor>text_dim</textcolor>
+					<label>$INFO[Container(52).ListItem.Genre]</label>
+					<visible>!String.IsEmpty(Container(52).ListItem.Genre)</visible>
+				</control>
+				<control type="grouplist">
+					<top>10</top><width>1300</width><height>40</height>
+					<orientation>horizontal</orientation>
+					<itemgap>10</itemgap>
+					<visible>!String.IsEmpty(Container(52).ListItem.VideoResolution) | !String.IsEmpty(Container(52).ListItem.AudioCodec)</visible>
+					<include content="InfoTag">
+						<param name="label" value="$VAR[info_row_resolution]"/>
+						<param name="info" value="Container(52).ListItem.VideoResolution"/>
+					</include>
+					<include content="InfoTag">
+						<param name="label" value="$INFO[Container(52).ListItem.HdrType]"/>
+						<param name="info" value="Container(52).ListItem.HdrType"/>
+					</include>
+					<include content="InfoTag">
+						<param name="label" value="$VAR[info_row_videocodec]"/>
+						<param name="info" value="Container(52).ListItem.VideoCodec"/>
+					</include>
+					<include content="InfoTag">
+						<param name="label" value="$VAR[info_row_audio]"/>
+						<param name="info" value="Container(52).ListItem.AudioCodec"/>
+					</include>
+					<include content="InfoTag">
+						<param name="label" value="$INFO[Container(52).ListItem.SubtitleLanguage,CC ]"/>
+						<param name="info" value="Container(52).ListItem.SubtitleLanguage"/>
+					</include>
+				</control>
+				<!-- Buttons: Resume, or Play; from the beginning, trailer, versions, extras. -->
+				<control type="grouplist">
+					<top>34</top><width>1300</width><height>80</height>
+					<orientation>horizontal</orientation>
+					<itemgap>18</itemgap>
+					<include content="InfoPreviewButton">
+						<param name="width" value="250"/><param name="textwidth" value="140"/>
+						<param name="label" value="$LOCALIZE[31031]"/><param name="icon" value="$VAR[ic_play_arrow]"/>
+						<param name="visible" value="Container(52).ListItem.IsResumable"/>
+					</include>
+					<include content="InfoPreviewButton">
+						<param name="width" value="230"/><param name="textwidth" value="120"/>
+						<param name="label" value="$LOCALIZE[31030]"/><param name="icon" value="$VAR[ic_play_arrow]"/>
+						<param name="visible" value="!Container(52).ListItem.IsResumable"/>
+					</include>
+					<include content="InfoPreviewRound">
+						<param name="icon" value="$VAR[ic_replay]"/>
+						<param name="visible" value="Container(52).ListItem.IsResumable"/>
+					</include>
+					<include content="InfoPreviewRound">
+						<param name="icon" value="$VAR[ic_theaters]"/>
+						<param name="visible" value="!String.IsEmpty(Container(52).ListItem.Trailer)"/>
+					</include>
+					<include content="InfoPreviewRound">
+						<param name="icon" value="$VAR[ic_layers]"/>
+						<param name="visible" value="Container(52).ListItem.HasVideoVersions"/>
+					</include>
+					<include content="InfoPreviewRound">
+						<param name="icon" value="$VAR[ic_video_library]"/>
+						<param name="visible" value="Container(52).ListItem.HasVideoExtras"/>
+					</include>
+				</control>
+				<!-- The button hint's line (6 + 36), empty while nothing there is focused. -->
+				<control type="group">
+					<width>1300</width><height>42</height>
+				</control>
+				<control type="grouplist">
+					<top>4</top><width>1300</width><height>60</height>
+					<orientation>horizontal</orientation>
+					<itemgap>14</itemgap>
+					<visible>$EXP[info_row_has_tracks]</visible>
+					<include content="InfoPreviewTrack">
+						<param name="kind" value="video"/><param name="min" value="1"/><param name="title" value="$LOCALIZE[291]"/>
+					</include>
+					<include content="InfoPreviewTrack">
+						<param name="kind" value="audio"/><param name="min" value="0"/><param name="title" value="$LOCALIZE[31161]"/>
+					</include>
+					<include content="InfoPreviewTrack">
+						<param name="kind" value="subtitle"/><param name="min" value="0"/><param name="title" value="$LOCALIZE[287]"/>
+					</include>
+				</control>
+				<control type="group">
+					<width>1240</width><height>14</height>
+					<visible>$EXP[info_row_has_tracks]</visible>
+				</control>
+				<control type="label">
+					<top>6</top><width>1240</width><height>44</height>
+					<font>f_body_m</font>
+					<textcolor>text</textcolor>
+					<label>$INFO[Container(52).ListItem.Tagline]</label>
+					<visible>!String.IsEmpty(Container(52).ListItem.Tagline)</visible>
+				</control>
+				<control type="textbox">
+					<top>6</top><width>1240</width><height max="240">auto</height>
+					<font>f_body</font>
+					<textcolor>text_2</textcolor>
+					<label>$INFO[Container(52).ListItem.Plot]</label>
+					<autoscroll delay="8000" time="3000" repeat="8000">true</autoscroll>
+				</control>
+				<control type="group">
+					<width>1240</width><height>24</height>
+				</control>
+				<include content="InfoCredit"><param name="title" value="31037"/><param name="info" value="Container(52).ListItem.Director"/></include>
+				<include content="InfoCredit"><param name="title" value="31038"/><param name="info" value="Container(52).ListItem.Writer"/></include>
+				<include content="InfoCredit"><param name="title" value="31039"/><param name="info" value="Container(52).ListItem.Studio"/></include>
+			</control>
+		</control>
+	</include>
+	<!-- The page's buttons and track pills as the preview shows them: drawn unfocused, never focused. -->
+	<include name="InfoPreviewButton">
+		<control type="group">
+			<width>$PARAM[width]</width><height>80</height>
+			<visible>$PARAM[visible]</visible>
+			<control type="button">
+				<width>$PARAM[width]</width><height>80</height>
+				<font>f_list_m</font>
+				<textoffsetx>86</textoffsetx>
+				<textwidth>$PARAM[textwidth]</textwidth>
+				<aligny>center</aligny>
+				<textcolor>text</textcolor>
+				<disabledcolor>text</disabledcolor>
+				<texturenofocus border="32" colordiffuse="accent">common/box_r32.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="accent">common/box_r32.png</texturefocus>
+				<enable>false</enable>
+				<label>$PARAM[label]</label>
+			</control>
+			<control type="label">
+				<left>26</left><top>0</top><width>48</width><height>80</height>
+				<font>ic40</font>
+				<align>center</align><aligny>center</aligny>
+				<textcolor>text</textcolor>
+				<label>$PARAM[icon]</label>
+			</control>
+		</control>
+	</include>
+	<include name="InfoPreviewRound">
+		<control type="group">
+			<width>80</width><height>80</height>
+			<visible>$PARAM[visible]</visible>
+			<control type="image">
+				<texture colordiffuse="surface_top">common/circle.png</texture>
+			</control>
+			<control type="label">
+				<font>ic40</font>
+				<align>center</align><aligny>center</aligny>
+				<textcolor>text</textcolor>
+				<label>$PARAM[icon]</label>
+			</control>
+		</control>
+	</include>
+	<!-- Enabled, as Kodi draws a disabled label in one colour; nothing leads here, and a mouse goes back to the row. -->
+	<include name="InfoPreviewTrack">
+		<control type="button">
+			<width min="200" max="620">auto</width><height>60</height>
+			<font>f_body</font>
+			<textoffsetx>26</textoffsetx>
+			<aligny>center</aligny>
+			<textcolor>text</textcolor>
+			<focusedcolor>text</focusedcolor>
+			<texturenofocus border="30" colordiffuse="surface_top">common/box_r32.png</texturenofocus>
+			<texturefocus border="30" colordiffuse="surface_top">common/box_r32.png</texturefocus>
+			<onfocus>SetFocus(52)</onfocus>
+			<label>[COLOR text_dim]$PARAM[title][/COLOR]   $INFO[Window(Home).Property(aurelia.row.tracks.$PARAM[kind])]</label>
+			<visible>$EXP[info_row_tracks] + Integer.IsGreater(Window(Home).Property(aurelia.row.tracks.$PARAM[kind]count),$PARAM[min])</visible>
+		</control>
+	</include>
 
 	<include name="InfoRowHeader">
 		<control type="group" id="$PARAM[id]0">

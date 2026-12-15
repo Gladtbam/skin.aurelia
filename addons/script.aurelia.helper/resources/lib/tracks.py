@@ -310,6 +310,15 @@ def file_streams(streams, path):
     return result
 
 
+def item_streams(item):
+    """A library item's streams, with what its file says where it is read here; None if not in the library."""
+    library = library_streams(item)
+    if not library:
+        return None
+    path, streams = library
+    return file_streams(streams, path) or streams
+
+
 def listitem_streams():
     """Add-on items (JellyCon) are not in the library; Kodi still exposes their streams."""
     audio, subtitle = [], []
@@ -329,7 +338,7 @@ def listitem_streams():
     return {"video": [], "audio": audio, "subtitle": subtitle}
 
 
-def publish(data, choice):
+def publish(data, choice, prefix="aurelia.tracks"):
     choice = choice or {}
     for kind in KINDS:
         streams = data["streams"][kind]
@@ -344,8 +353,8 @@ def publish(data, choice):
             label = names[0]
         else:
             label = tr(32000)
-        set_prop("aurelia.tracks.%s" % kind, label)
-        set_prop("aurelia.tracks.%scount" % kind, str(len(streams)))
+        set_prop("%s.%s" % (prefix, kind), label)
+        set_prop("%s.%scount" % (prefix, kind), str(len(streams)))
 
 
 def clear():
@@ -360,10 +369,8 @@ def load():
     if item["dbtype"] not in PLAYABLE:
         clear()
         return
-    library = library_streams(item)
-    if library:
-        path, streams = library
-        streams = file_streams(streams, path) or streams
+    streams = item_streams(item)
+    if streams is not None:
         if not same_item(current_item(), item):
             return  # another page opened meanwhile
     else:
