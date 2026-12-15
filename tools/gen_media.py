@@ -291,7 +291,7 @@ def helper_icon(n: int = 512) -> Image.Image:
 def main() -> None:
     # Solid and rounded boxes. Use with <texture border="N"> where N = radius.
     save(Image.new("RGBA", (16, 16), WHITE), "common/white.png")
-    for r in (4, 8, 12, 16, 24, 32):
+    for r in (4, 6, 8, 12, 16, 24, 32):
         save(rounded(max(64, r * 2 + 8), max(64, r * 2 + 8), r), f"common/box_r{r}.png")
     save(frame(64, 64, 16, 4), "common/frame_r16.png")
     save(frame(64, 64, 32, 3), "common/frame_pill.png")

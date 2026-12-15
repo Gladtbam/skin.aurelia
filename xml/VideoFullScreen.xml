@@ -15,24 +15,6 @@
 			<control type="label" id="11"><top>46</top><width>1400</width><height>44</height><font>f_small</font><textcolor>text</textcolor></control>
 			<control type="label" id="12"><top>92</top><width>1400</width><height>44</height><font>f_small</font><textcolor>text</textcolor></control>
 		</control>
-		<!-- Buffering. -->
-		<control type="group">
-			<centerleft>50%</centerleft><centertop>50%</centertop><width>160</width><height>160</height>
-			<visible>Player.Caching</visible>
-			<control type="image">
-				<texture colordiffuse="CC000000">common/circle.png</texture>
-			</control>
-			<control type="group">
-				<left>36</left><top>36</top>
-				<include content="Spinner"><param name="size" value="88"/></include>
-			</control>
-			<control type="label">
-				<top>0</top><width>160</width><height>160</height>
-				<align>center</align><aligny>center</aligny>
-				<font>f_tiny_m</font><textcolor>text</textcolor>
-				<label>$INFO[Player.CacheLevel,,%]</label>
-				<visible>Integer.IsGreater(Player.CacheLevel,0)</visible>
-			</control>
-		</control>
+		<!-- The buffering spinner is in DialogSeekBar.xml, where the video frame cannot cover it. -->
 	</controls>
 </window>
